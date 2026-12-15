@@ -342,7 +342,8 @@
      의뢰서를 보냅니다. FormSubmit 무료 플랜은 하루 50건까지 전달합니다.
      ENDPOINT 는 메일 주소 대신 FormSubmit 이 인증 후 발급하는 해시 주소를 씁니다.
      ========================================================================== */
-  var REQUEST_ENDPOINT = 'https://formsubmit.co/ajax/jieumdang@gmail.com';
+  var REQUEST_ENDPOINT = 'https://formsubmit.co/jieumdang@gmail.com';
+  var SENT_PAGE = 'assets/sent.html'; // 전송이 끝나면 FormSubmit 이 되돌려 보내는 페이지(같은 출처)
 
   var reqBtn = document.getElementById('payEmail');
   var reqBtnSub = reqBtn ? reqBtn.querySelector('.paybtn__tx span') : null;
@@ -444,52 +445,63 @@
     showPanel(okPanel, false);
     showPanel(errPanel, false);
 
-    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
-    /* 폼 인코딩(application/x-www-form-urlencoded)으로 보냅니다.
-       JSON 본문은 브라우저가 CORS 사전요청(OPTIONS)을 먼저 보내는데,
-       FormSubmit 앞단(Cloudflare)이 그 요청을 통과시키지 않아 전송이 멈춥니다. */
-    var payload = requestPayload(d);
-    var body = new URLSearchParams();
-    Object.keys(payload).forEach(function (k) { body.append(k, payload[k]); });
-    var options = {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: body
-    };
-    if (ctrl) options.signal = ctrl.signal;
+    /* 브라우저 fetch 대신 숨은 iframe 으로 실제 폼 POST 를 보냅니다.
+       (CORS 사전요청이 없고, FormSubmit 이 성공하면 _next 페이지로 넘겨 줍니다.) */
+    var frameName = 'jieumdang-send-' + Date.now();
+    var frame = document.createElement('iframe');
+    frame.name = frameName;
+    frame.setAttribute('title', '의뢰서 전송');
+    frame.style.cssText = 'position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none';
+    document.body.appendChild(frame);
 
-    fetch(REQUEST_ENDPOINT, options).then(function (res) {
-      clearTimeout(timer);
-      return res.text().then(function (txt) {
-        var json = null;
-        try { json = JSON.parse(txt); } catch (err) { json = null; }
-        var okFlag = json
-          ? (json.success === true || String(json.success) === 'true')
-          : (res.ok && /thank|success|sent|접수|送信/i.test(txt));
-        // 인증 전 주소는 전달 대신 인증 안내를 돌려주므로 그 문구는 실패로 봅니다.
-        var looksDelivered = okFlag && !/activat|confirm your email|verify your email/i.test(txt);
-        if (!res.ok || !looksDelivered) {
-          throw new Error('formsubmit ' + res.status + ': ' + txt.slice(0, 300));
-        }
-        return json;
-      });
-    }).then(function () {
-      submitting = false;
-      reqState = 'sent';
-      syncReqBtn();
-      showPanel(errPanel, false);
-      showPanel(okPanel, true);
-      if (okPanel && okPanel.scrollIntoView) okPanel.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    })['catch'](function (err) {
-      clearTimeout(timer);
+    var form2 = document.createElement('form');
+    form2.method = 'POST';
+    form2.action = REQUEST_ENDPOINT;
+    form2.target = frameName;
+    form2.acceptCharset = 'UTF-8';
+    form2.style.display = 'none';
+
+    var payload = requestPayload(d);
+    payload._next = new URL(SENT_PAGE, location.href).href;
+    Object.keys(payload).forEach(function (k) {
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = k;
+      input.value = payload[k];
+      form2.appendChild(input);
+    });
+    document.body.appendChild(form2);
+    form2.submit();
+
+    var started = Date.now();
+    var watch = setInterval(function () {
+      var href = null;
+      try { href = frame.contentWindow.location.href; } catch (err) { href = null; } // 아직 formsubmit.co 위에 있음
+      if (href && href.indexOf('sent.html') !== -1) {
+        clearInterval(watch);
+        setTimeout(function () { if (frame.parentNode) frame.parentNode.removeChild(frame); }, 500);
+        if (form2.parentNode) form2.parentNode.removeChild(form2);
+        submitting = false;
+        reqState = 'sent';
+        syncReqBtn();
+        showPanel(errPanel, false);
+        showPanel(okPanel, true);
+        if (okPanel && okPanel.scrollIntoView) okPanel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        clearTimeout(giveUp);
+      }
+    }, 500);
+
+    var giveUp = setTimeout(function () {
+      clearInterval(watch);
+      if (frame.parentNode) frame.parentNode.removeChild(frame);
+      if (form2.parentNode) form2.parentNode.removeChild(form2);
       submitting = false;
       reqState = 'idle';
       syncReqBtn();
       setErrMail(d);
       showPanel(errPanel, true);
-      if (window.console && console.warn) console.warn('[지음당] 의뢰서 전송 실패', err);
-    });
+      if (window.console && console.warn) console.warn('[지음당] 의뢰서 전송 확인 실패', Date.now() - started, 'ms');
+    }, 30000);
   }
 
   var okAgain = document.getElementById('formOkAgain');
