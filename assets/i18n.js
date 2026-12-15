@@ -53,7 +53,7 @@ window.JIEUM_I18N = {
     "trust.2s": "出生時刻が不明でも鑑定できます",
     "trust.3b": "A4 PDF・4ページ",
     "trust.3s": "1枚の要約レポート付き",
-    "trust.4b": "制作期間 2〜4日",
+    "trust.4b": "制作期間 12時間〜1日",
     "trust.4s": "情報を受け取った日から数えます",
 
     "s1.eyebrow": "サービス紹介",
@@ -143,9 +143,9 @@ window.JIEUM_I18N = {
     "s4.spec.period": "制作期間",
     "s4.spec.rev": "修正",
     "s4.spec.q": "ご質問",
-    "s4.p2": "2日",
-    "s4.p3": "3日",
-    "s4.p4": "4日",
+    "s4.p2": "12時間",
+    "s4.p3": "1日",
+    "s4.p4": "1日",
     "s4.rev.none": "なし",
     "s4.r1": "1回",
     "s4.q1": "1件",
@@ -166,7 +166,7 @@ window.JIEUM_I18N = {
     "s5.st2tag": "時刻不明でも可",
     "s5.st3h": "命式の算出・分析",
     "s5.st3p": "万年暦で命式を立て、2027年・丁未の気を重ねて読みます。解釈の下書きを作り、人が校閲します。",
-    "s5.st3tag": "2〜4日",
+    "s5.st3tag": "12時間〜1日",
     "s5.st4h": "PDFのお届け・確定",
     "s5.st4p": "完成したPDFをKmongの作業物としてお受け取りください。ご確認のうえ購入を確定してください。ご返答がない場合は7日後に自動確定します。",
     "s5.band": "「一年の運は決まった答えではなく、<br><em>どこに力を注ぐかを決める材料</em>に近いものです。」",
@@ -202,6 +202,7 @@ window.JIEUM_I18N = {
 
     "pay.title": "お支払い方法",
     "pay.chip1": "クレジットカード",
+    "pay.chip5": "トスカード",
     "pay.chip2": "トスペイ",
     "pay.chip3": "カカオペイ",
     "pay.chip4": "ネイバーペイ",
@@ -269,7 +270,7 @@ window.JIEUM_I18N = {
     "ft.biz.reg": "000-00-00000",
     "ft.biz.mail": "第2026-○○○-0000号",
     "ft.biz.addr": "ソウル特別市 ○○区 ○○路 00, 0階",
-    "ft.paym": "お支払い方法 · クレジットカード、トスペイ、カカオペイ、ネイバーペイ",
+    "ft.paym": "お支払い方法 · トスカード、クレジットカード、トスペイ、カカオペイ、ネイバーペイ",
     "ft.terms": "利用規約",
     "ft.privacy": "個人情報保護方針",
     "ft.refund": "返金規定",
@@ -301,7 +302,7 @@ window.JIEUM_I18N = {
       <h4>第3条（規約の掲示・変更）</h4>
       <p>当社は本規約をサイトに掲示します。変更する場合は施行日の7日前に告知し、利用者に不利となる変更は30日前に告知します。</p>
       <h4>第4条（サービスの内容）</h4>
-      <p>当社は、利用者が申し込んだパッケージに応じて1枚要約または4ページの詳細レポートをPDFで作成・納品します。制作期間は情報を受け取った日から起算し、2〜4日です。</p>
+      <p>当社は、利用者が申し込んだパッケージに応じて1枚要約または4ページの詳細レポートをPDFで作成・納品します。制作期間は情報を受け取った日から起算し、スタンダード12時間・デラックス／プレミアム1日です。</p>
       <h4>第5条（申し込みと契約の成立）</h4>
       <p>利用者は氏名・生年月日・連絡先などの必須情報を提供し、個人情報の収集・利用に同意することで申し込みます。契約は、当社が決済を確認し受付を通知した時に成立します。</p>
       <h4>第6条（決済）</h4>
@@ -405,7 +406,7 @@ window.JIEUM_I18N = {
     "trust.2s": "A reading is possible without a birth time",
     "trust.3b": "A4 PDF · 4 pages",
     "trust.3s": "One-page summary included",
-    "trust.4b": "2–4 day turnaround",
+    "trust.4b": "12-hour to 1-day turnaround",
     "trust.4s": "Counted from the day we receive your details",
 
     "s1.eyebrow": "About",
@@ -495,9 +496,9 @@ window.JIEUM_I18N = {
     "s4.spec.period": "Turnaround",
     "s4.spec.rev": "Revisions",
     "s4.spec.q": "Questions",
-    "s4.p2": "2 days",
-    "s4.p3": "3 days",
-    "s4.p4": "4 days",
+    "s4.p2": "12 hours",
+    "s4.p3": "1 day",
+    "s4.p4": "1 day",
     "s4.rev.none": "None",
     "s4.r1": "Once",
     "s4.q1": "1",
@@ -518,7 +519,7 @@ window.JIEUM_I18N = {
     "s5.st2tag": "Time unknown is fine",
     "s5.st3h": "Chart and reading",
     "s5.st3p": "We cast the chart from the calendar and read the energy of 2027 against it, then a person reviews the draft.",
-    "s5.st3tag": "2–4 days",
+    "s5.st3tag": "12 hours to 1 day",
     "s5.st4h": "Delivery and confirmation",
     "s5.st4p": "Receive the finished PDF on Kmong, check it, and confirm the purchase. Without a reply it confirms automatically after seven days.",
     "s5.band": "“The year ahead is not a fixed answer;<br><em>it is material for deciding where to put your strength</em>.”",
@@ -554,6 +555,7 @@ window.JIEUM_I18N = {
 
     "pay.title": "Payment",
     "pay.chip1": "Credit card",
+    "pay.chip5": "Toss Card",
     "pay.chip2": "Toss Pay",
     "pay.chip3": "Kakao Pay",
     "pay.chip4": "Naver Pay",
@@ -621,7 +623,7 @@ window.JIEUM_I18N = {
     "ft.biz.reg": "000-00-00000",
     "ft.biz.mail": "No. 2026-○○○-0000",
     "ft.biz.addr": "00, ○○-ro, ○○-gu, Seoul, 0F, Korea",
-    "ft.paym": "Payment · credit card, Toss Pay, Kakao Pay, Naver Pay",
+    "ft.paym": "Payment · Toss Card, credit card, Toss Pay, Kakao Pay, Naver Pay",
     "ft.terms": "Terms of service",
     "ft.privacy": "Privacy policy",
     "ft.refund": "Refund policy",
@@ -653,7 +655,7 @@ window.JIEUM_I18N = {
       <h4>3. Posting and changes</h4>
       <p>These terms are posted on the site. Changes are announced seven days before they take effect, and thirty days before if they disadvantage the customer.</p>
       <h4>4. What the Service provides</h4>
-      <p>The Company produces and delivers a one-page summary or a four-page detailed report as a PDF, according to the package ordered. Turnaround counts from the day the details are received and is two to four days.</p>
+      <p>The Company produces and delivers a one-page summary or a four-page detailed report as a PDF, according to the package ordered. Turnaround counts from the day the details are received: 12 hours for Standard, one day for Deluxe and Premium.</p>
       <h4>5. Ordering and formation of the contract</h4>
       <p>The customer orders by providing the required information — name, date of birth, contact — and agreeing to the collection and use of personal data. The contract forms when the Company confirms payment and notifies acceptance.</p>
       <h4>6. Payment</h4>
