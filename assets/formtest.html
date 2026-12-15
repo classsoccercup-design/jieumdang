@@ -51,13 +51,13 @@ document.getElementById('b').onclick = function () {
 
 function postNewTab(fields) {
   var form = document.createElement('form');
-  form.method = 'POST'; form.action = HTML_ENDPOINT; form.target = '_blank'; form.acceptCharset = 'UTF-8';
+  form.method = 'POST'; form.action = HTML_ENDPOINT; form.target = '_self'; form.acceptCharset = 'UTF-8';
   Object.keys(fields).forEach(function (k) {
     var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = fields[k]; form.appendChild(i);
   });
   document.body.appendChild(form);
   form.submit();
-  show('새 탭으로 전송했습니다: ' + JSON.stringify(fields));
+  show('같은 탭으로 전송합니다: ' + JSON.stringify(fields));
 }
 
 document.getElementById('d').onclick = function () {
