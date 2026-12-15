@@ -245,7 +245,7 @@ window.JIEUM_I18N = {
     "form.sending": "送信中…",
     "form.sent": "送信しました",
     "form.errSendTitle": "依頼書を送信できませんでした",
-    "form.errSend": "しばらくしてからもう一度お試しいただくか、pcflex@kakao.com までご連絡ください。",
+    "form.errSend": "しばらくしてからもう一度お試しいただくか、jieumdang@gmail.com までご連絡ください。",
     "form.errMail": "メールで直接送る",
     "form.agree": "<b>個人情報の収集・利用に同意します。</b>生年月日時と連絡先はレポート作成の目的にのみ使用し、作業完了後に破棄します。",
     "form.note": "決済情報はPG社（トスペイメンツ）を通じて暗号化して処理され、カード情報が当方に保存されることはありません。お申し込み内容はレポート作成の目的にのみ使用します。",
@@ -346,11 +346,11 @@ window.JIEUM_I18N = {
       <h4>5. 処理の委託</h4>
       <p>決済：トスペイメンツ／メール送信：カカオ（カカオメール）など、業務に必要な範囲で委託します。</p>
       <h4>6. 情報主体の権利</h4>
-      <p>開示・訂正・削除・処理停止を求めることができます。ご依頼は pcflex@kakao.com まで。</p>
+      <p>開示・訂正・削除・処理停止を求めることができます。ご依頼は jieumdang@gmail.com まで。</p>
       <h4>7. 破棄の方法</h4>
       <p>電子ファイルは復元できない方法で削除します。</p>
       <h4>8. 個人情報保護責任者</h4>
-      <p>知音堂 イ・ソクミン / pcflex@kakao.com</p>
+      <p>知音堂 イ・ソクミン / jieumdang@gmail.com</p>
       <h4>9. 告知義務</h4>
       <p>本方針を変更する場合は施行日の7日前に告知します。</p>
     `,
@@ -368,7 +368,7 @@ window.JIEUM_I18N = {
       <h4>6. 手続き</h4>
       <p>ご依頼を受けてから3営業日以内に検討し、承認時は決済手段により3〜7営業日以内に返金します。</p>
       <h4>7. お問い合わせ</h4>
-      <p>pcflex@kakao.com</p>
+      <p>jieumdang@gmail.com</p>
     `
   },
 
@@ -608,7 +608,7 @@ window.JIEUM_I18N = {
     "form.sending": "Sending…",
     "form.sent": "Sent",
     "form.errSendTitle": "Your request could not be sent",
-    "form.errSend": "Please try again in a moment, or write to pcflex@kakao.com.",
+    "form.errSend": "Please try again in a moment, or write to jieumdang@gmail.com.",
     "form.errMail": "Send it by email instead",
     "form.agree": "<b>I agree to the collection and use of my personal data.</b> Birth details and contact are used only to write the report and destroyed when the work is done.",
     "form.note": "Payment is processed encrypted through the PG (Toss Payments); card details are never stored by us. Your details are used only to write the report.",
@@ -709,11 +709,11 @@ window.JIEUM_I18N = {
       <h4>5. Processing entrusted to others</h4>
       <p>Payment: Toss Payments. Email delivery: Kakao (KakaoMail). Only to the extent the work requires.</p>
       <h4>6. Your rights</h4>
-      <p>You may request access, correction, deletion or suspension of processing at pcflex@kakao.com.</p>
+      <p>You may request access, correction, deletion or suspension of processing at jieumdang@gmail.com.</p>
       <h4>7. Destruction</h4>
       <p>Electronic files are deleted in a way that cannot be recovered.</p>
       <h4>8. Data protection officer</h4>
-      <p>JIEUMDANG, Lee Seokmin / pcflex@kakao.com</p>
+      <p>JIEUMDANG, Lee Seokmin / jieumdang@gmail.com</p>
       <h4>9. Notice of changes</h4>
       <p>Changes to this policy are announced seven days before they take effect.</p>
     `,
@@ -731,7 +731,7 @@ window.JIEUM_I18N = {
       <h4>6. How refunds are handled</h4>
       <p>We review a request within three business days and, once approved, refund through the original payment method within three to seven business days.</p>
       <h4>7. Contact</h4>
-      <p>pcflex@kakao.com</p>
+      <p>jieumdang@gmail.com</p>
     `
   }
 };

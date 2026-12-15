@@ -338,11 +338,11 @@
   /* ==========================================================================
      4-b. 무료 의뢰서 이메일 접수 — FormSubmit
      --------------------------------------------------------------------------
-     정적 페이지(GitHub Pages)에서 서버 없이 classsoccercup@gmail.com 으로
+     정적 페이지(GitHub Pages)에서 서버 없이 jieumdang@gmail.com 으로
      의뢰서를 보냅니다. FormSubmit 무료 플랜은 하루 50건까지 전달합니다.
      ENDPOINT 는 메일 주소 대신 FormSubmit 이 인증 후 발급하는 해시 주소를 씁니다.
      ========================================================================== */
-  var REQUEST_ENDPOINT = 'https://formsubmit.co/ajax/classsoccercup@gmail.com';
+  var REQUEST_ENDPOINT = 'https://formsubmit.co/ajax/jieumdang@gmail.com';
 
   var reqBtn = document.getElementById('payEmail');
   var reqBtnSub = reqBtn ? reqBtn.querySelector('.paybtn__tx span') : null;
@@ -433,7 +433,7 @@
       '궁금한 점: ' + (d.note || '(적지 않음)')
     ];
     var subject = '지음당 의뢰서 — ' + d.customerName;
-    errMail.setAttribute('href', 'mailto:pcflex@kakao.com?subject=' + encodeURIComponent(subject) +
+    errMail.setAttribute('href', 'mailto:jieumdang@gmail.com?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\n')));
   }
 
