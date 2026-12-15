@@ -613,6 +613,15 @@ body.no-scroll{overflow:hidden}
 .textarea{min-height:96px; resize:vertical; line-height:1.7}
 .err{font-size:.72rem; color:#B4513F; min-height:0}
 .err:empty{display:none}
+.formok{display:grid; gap:8px; padding:18px 20px; background:#FBF7EC; border:1px solid rgba(200,162,83,.45); border-left:3px solid var(--gold-deep)}
+.formok[hidden]{display:none}
+.formok b{font-family:var(--serif); font-size:.98rem; font-weight:600; color:var(--ink); letter-spacing:-.01em}
+.formok p{font-size:.78rem; line-height:1.75; color:var(--muted); font-weight:300}
+.formok--err{background:#FCF5F3; border-color:rgba(180,81,63,.4); border-left-color:#B4513F}
+.formok--err b{color:#8E3A2B}
+.formok--err p{color:#8A564B}
+.formok__again{margin-top:2px; justify-self:start; font-size:.74rem; color:var(--gold-deep); border-bottom:1px solid rgba(200,162,83,.5); padding-bottom:2px; cursor:pointer; background:none; font-family:inherit}
+.paybtn[disabled]{opacity:.55; cursor:default; transform:none !important; box-shadow:none}
 
 .seg{display:inline-flex; border:1px solid var(--line-strong); border-radius:2px; overflow:hidden; background:#FEFCF7}
 .seg__opt{position:relative}
@@ -1497,6 +1506,16 @@ html[lang="ja"] .hero__title .accent{white-space:normal}
           </div>
 
           <div class="form__body">
+            <div class="formok" id="formOk" role="status" aria-live="polite" hidden>
+              <b data-t="form.okTitle">접수 완료! 지음당으로 의뢰서가 전송되었습니다</b>
+              <p data-th="form.okBody">남겨 주신 사연을 확인한 뒤, 영업일 기준 24시간 안에 적어 주신 연락처로 답장드립니다. 결제는 상담 후에 진행하셔도 됩니다.</p>
+              <button class="formok__again" id="formOkAgain" type="button" data-t="form.okAgain">새 의뢰서 작성하기</button>
+            </div>
+            <div class="formok formok--err" id="formErr" role="alert" hidden>
+              <b data-t="form.errSendTitle">의뢰서를 보내지 못했습니다</b>
+              <p data-th="form.errSend">잠시 후 다시 시도해 주시거나, pcflex@kakao.com 으로 내용을 보내 주세요.</p>
+              <a class="formok__again" id="formErrMail" href="mailto:pcflex@kakao.com" data-t="form.errMail">메일로 직접 보내기</a>
+            </div>
             <div class="form__row form__row--2">
               <div class="field">
                 <label for="f-name"><span data-t="form.name">이름 / 호칭</span> <span class="req">*</span></label>
@@ -1571,7 +1590,14 @@ html[lang="ja"] .hero__title .accent{white-space:normal}
             <div class="pay">
               <p class="pay__title" data-t="pay.title">결제 방법</p>
               <div class="pay__btns">
-                <button class="paybtn paybtn--gold" type="submit" id="payDirect" data-pay="direct" data-state="coming-soon">
+                <button class="paybtn paybtn--gold" type="submit" id="payEmail" data-pay="email">
+                  <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-lock"/></svg>
+                  <span class="paybtn__tx">
+                    <b data-t="pay.email">무료 의뢰서 먼저 접수하기</b>
+                    <span data-t="pay.emailSub">이메일 접수 · 결제 없이 상담</span>
+                  </span>
+                </button>
+                <button class="paybtn paybtn--line" type="submit" id="payDirect" data-pay="direct" data-state="coming-soon">
                   <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-card"/></svg>
                   <span class="paybtn__tx">
                     <b><span data-t="pay.direct">홈페이지 바로 결제</span> <span class="soon" data-t="pay.soon">준비 중</span></b>

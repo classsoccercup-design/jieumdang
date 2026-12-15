@@ -95,6 +95,7 @@
     // 언어가 바뀌면 열려 있는 라이트박스 캡션·결제 모달도 다시 그립니다.
     if (lb && !lb.hidden) refreshLbCaption();
     if (payModal && !payModal.hidden) renderPaySummary(lastRequest);
+    syncReqBtn();
   }
 
   function t(key) {
@@ -301,10 +302,8 @@
     return ok;
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!validate()) return;
-    startPayment({
+  function readForm() {
+    return {
       planId: planSel.value,
       method: 'card',
       customerName: form.name.value.trim(),
@@ -314,8 +313,189 @@
       leap: leapBox.checked,
       birthTime: document.getElementById('f-time').value,
       note: document.getElementById('f-q').value.trim()
-    });
+    };
+  }
+
+  /* 어떤 버튼으로 제출했는지. 엔터키처럼 submitter가 없는 경우에는
+     결제 없이 끝나는 '무료 의뢰서 접수'를 기본으로 합니다. */
+  var submitMode = 'email';
+  ['payEmail', 'payDirect'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function () { submitMode = b.getAttribute('data-pay'); });
   });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting) return;
+    if (!validate()) return;
+    var mode = (e.submitter && e.submitter.getAttribute('data-pay')) || submitMode;
+    var data = readForm();
+    if (mode === 'email') { sendRequest(data); return; }
+    startPayment(data);
+  });
+
+  /* ==========================================================================
+     4-b. 무료 의뢰서 이메일 접수 — FormSubmit
+     --------------------------------------------------------------------------
+     정적 페이지(GitHub Pages)에서 서버 없이 classsoccercup@gmail.com 으로
+     의뢰서를 보냅니다. FormSubmit 무료 플랜은 하루 50건까지 전달합니다.
+     ENDPOINT 는 메일 주소 대신 FormSubmit 이 인증 후 발급하는 해시 주소를 씁니다.
+     ========================================================================== */
+  var REQUEST_ENDPOINT = 'https://formsubmit.co/ajax/classsoccercup@gmail.com';
+
+  var reqBtn = document.getElementById('payEmail');
+  var reqBtnSub = reqBtn ? reqBtn.querySelector('.paybtn__tx span') : null;
+  var reqBtnSubKo = reqBtnSub ? reqBtnSub.textContent : '';
+  var okPanel = document.getElementById('formOk');
+  var errPanel = document.getElementById('formErr');
+  var reqState = 'idle'; // idle | sending | sent
+  var submitting = false;
+
+  function messageFor(key, ko) {
+    return current === 'ko' ? ko : (t(key) || ko);
+  }
+
+  function syncReqBtn() {
+    if (!reqBtn || !reqBtnSub) return;
+    if (reqState === 'sending') {
+      reqBtn.disabled = true;
+      reqBtn.setAttribute('aria-busy', 'true');
+      reqBtnSub.textContent = messageFor('form.sending', '전송 중…');
+    } else if (reqState === 'sent') {
+      reqBtn.disabled = true;
+      reqBtn.removeAttribute('aria-busy');
+      reqBtnSub.textContent = messageFor('form.sent', '접수 완료');
+    } else {
+      reqBtn.disabled = false;
+      reqBtn.removeAttribute('aria-busy');
+      reqBtnSub.textContent = messageFor('pay.emailSub', reqBtnSubKo);
+    }
+  }
+
+  function planLabel(planId) {
+    var plan = PLANS[planId] || PLANS.deluxe;
+    return (plan.name[current] || plan.name.ko) + ' — ' + money(plan.amount);
+  }
+
+  function timeLabel(v) {
+    if (!v || v === 'unknown') return messageFor('form.timeUnknown', '모름 — 삼주로 풀이');
+    return v;
+  }
+
+  function calLabel(cal, leap) {
+    if (cal === 'lunar') {
+      return current === 'ko' ? (leap ? '음력 (윤달)' : '음력') : messageFor('form.lunar', '음력') + (leap ? (current === 'ja' ? '（閏月）' : ' (leap month)') : '');
+    }
+    return messageFor('form.solar', '양력');
+  }
+
+  function requestPayload(d) {
+    var langName = { ko: '한국어 (ko)', ja: '日本語 (ja)', en: 'English (en)' }[current] || current;
+    var payload = {
+      '받는 곳': '지음당 의뢰서 (홈페이지 폼)',
+      '이름 / 호칭': d.customerName,
+      '생년월일': d.birth,
+      '양력 / 음력': calLabel(d.calendar, d.leap),
+      '태어난 시간': timeLabel(d.birthTime),
+      '연락처 / 이메일': d.customerContact,
+      '선택 상품': planLabel(d.planId),
+      '궁금한 점': d.note || '(적지 않음)',
+      '접수 언어': langName,
+      '접수 경로': '홈페이지 무료 의뢰서 접수 (결제 없음)',
+      '_subject': '지음당 의뢰서 — ' + d.customerName + ' · ' + (PLANS[d.planId] || PLANS.deluxe).name.ko,
+      '_template': 'table',
+      '_captcha': 'false',
+      '_honey': ''
+    };
+    // 연락처가 이메일이면 그 주소로 바로 답장할 수 있게 합니다.
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.customerContact)) payload._replyto = d.customerContact;
+    return payload;
+  }
+
+  function showPanel(el, show) {
+    if (!el) return;
+    el.hidden = !show;
+  }
+
+  /* 전송이 막혔 때 손님의 의뢰서가 버려지지 않도록, 적어 둔 내용을
+     그대로 담은 메일 쓰기 링크를 만듭니다(공개된 문의 주록). */
+  var errMail = document.getElementById('formErrMail');
+  function setErrMail(d) {
+    if (!errMail || !d) return;
+    var lines = [
+      '이름 / 호칭: ' + d.customerName,
+      '생년월일: ' + d.birth,
+      '양력 / 음력: ' + calLabel(d.calendar, d.leap),
+      '태어난 시간: ' + timeLabel(d.birthTime),
+      '연락처 / 이메일: ' + d.customerContact,
+      '선택 상품: ' + planLabel(d.planId),
+      '궁금한 점: ' + (d.note || '(적지 않음)')
+    ];
+    var subject = '지음당 의뢰서 — ' + d.customerName;
+    errMail.setAttribute('href', 'mailto:pcflex@kakao.com?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(lines.join('\n')));
+  }
+
+  function sendRequest(d) {
+    reqState = 'sending';
+    submitting = true;
+    syncReqBtn();
+    showPanel(okPanel, false);
+    showPanel(errPanel, false);
+
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    var options = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(requestPayload(d))
+    };
+    if (ctrl) options.signal = ctrl.signal;
+
+    fetch(REQUEST_ENDPOINT, options).then(function (res) {
+      clearTimeout(timer);
+      return res.text().then(function (txt) {
+        var json = null;
+        try { json = JSON.parse(txt); } catch (err) { json = null; }
+        var okFlag = !!json && (json.success === true || String(json.success) === 'true');
+        // 인증 전 주소는 성공처럼 보이는 다른 문구를 돌려주므로, 전달 문구까지 확인합니다.
+        var looksDelivered = okFlag && !/activat|confirm your email|verify/i.test(txt);
+        if (!res.ok || !looksDelivered) {
+          throw new Error('formsubmit ' + res.status + ': ' + txt.slice(0, 300));
+        }
+        return json;
+      });
+    }).then(function () {
+      submitting = false;
+      reqState = 'sent';
+      syncReqBtn();
+      showPanel(errPanel, false);
+      showPanel(okPanel, true);
+      if (okPanel && okPanel.scrollIntoView) okPanel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    })['catch'](function (err) {
+      clearTimeout(timer);
+      submitting = false;
+      reqState = 'idle';
+      syncReqBtn();
+      setErrMail(d);
+      showPanel(errPanel, true);
+      if (window.console && console.warn) console.warn('[지음당] 의뢰서 전송 실패', err);
+    });
+  }
+
+  var okAgain = document.getElementById('formOkAgain');
+  if (okAgain) {
+    okAgain.addEventListener('click', function () {
+      form.reset();
+      syncLeap();
+      reqState = 'idle';
+      syncReqBtn();
+      showPanel(okPanel, false);
+      showPanel(errPanel, false);
+      form.name.focus();
+    });
+  }
 
   /* ==========================================================================
      5. 결제 — PG 연동 준비
