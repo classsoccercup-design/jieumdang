@@ -446,10 +446,16 @@
 
     var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    /* 폼 인코딩(application/x-www-form-urlencoded)으로 보냅니다.
+       JSON 본문은 브라우저가 CORS 사전요청(OPTIONS)을 먼저 보내는데,
+       FormSubmit 앞단(Cloudflare)이 그 요청을 통과시키지 않아 전송이 멈춥니다. */
+    var payload = requestPayload(d);
+    var body = new URLSearchParams();
+    Object.keys(payload).forEach(function (k) { body.append(k, payload[k]); });
     var options = {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(requestPayload(d))
+      headers: { 'Accept': 'application/json' },
+      body: body
     };
     if (ctrl) options.signal = ctrl.signal;
 
@@ -458,9 +464,11 @@
       return res.text().then(function (txt) {
         var json = null;
         try { json = JSON.parse(txt); } catch (err) { json = null; }
-        var okFlag = !!json && (json.success === true || String(json.success) === 'true');
-        // 인증 전 주소는 성공처럼 보이는 다른 문구를 돌려주므로, 전달 문구까지 확인합니다.
-        var looksDelivered = okFlag && !/activat|confirm your email|verify/i.test(txt);
+        var okFlag = json
+          ? (json.success === true || String(json.success) === 'true')
+          : (res.ok && /thank|success|sent|접수|送信/i.test(txt));
+        // 인증 전 주소는 전달 대신 인증 안내를 돌려주므로 그 문구는 실패로 봅니다.
+        var looksDelivered = okFlag && !/activat|confirm your email|verify your email/i.test(txt);
         if (!res.ok || !looksDelivered) {
           throw new Error('formsubmit ' + res.status + ': ' + txt.slice(0, 300));
         }
