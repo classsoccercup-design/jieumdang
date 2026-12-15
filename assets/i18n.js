@@ -119,7 +119,7 @@ window.JIEUM_I18N = {
 
     "s4.eyebrow": "料金案内",
     "s4.h2": "構成と料金",
-    "s4.sub": "Kmong（クロモン）でお支払いいただく場合と同じ金額です。制作期間は<b>情報をお送りいただいた日</b>から数え、すべてのパッケージに1枚要約が付きます。",
+    "s4.sub": "制作期間は<b>情報をお送りいただいた日</b>から数え、すべてのパッケージに1枚要約が付きます。",
     "s4.std.name": "スタンダード",
     "s4.std.for": "一枚で要点だけ、手早く",
     "s4.std.li1": "1枚要約レポート <em>（A4 PDF）</em>",
@@ -154,7 +154,7 @@ window.JIEUM_I18N = {
     "s4.won": "ウォン",
     "s4.badge": "おすすめ",
     "s4.cta": "このパッケージで申し込む",
-    "s4.note": "表示価格はKmong販売価格に基づきます。決済画面に表示される金額が最終的な基準です。販売者の誤り（情報の取り違え・誤字）は、すべてのパッケージで無償で作り直します。",
+    "s4.note": "決済画面に表示される金額が最終的な基準です。販売者の誤り（情報の取り違え・誤字）は、すべてのパッケージで無償で作り直します。",
 
     "s5.eyebrow": "手続き",
     "s5.h2": "お申し込みから受け取りまで、4ステップ",
@@ -472,7 +472,7 @@ window.JIEUM_I18N = {
 
     "s4.eyebrow": "Pricing",
     "s4.h2": "Packages and pricing",
-    "s4.sub": "The same price as ordering through Kmong. Turnaround counts from <b>the day you send your details</b>, and every package includes the one-page summary.",
+    "s4.sub": "Turnaround counts from <b>the day you send your details</b>, and every package includes the one-page summary.",
     "s4.std.name": "Standard",
     "s4.std.for": "The essentials on one page, quickly",
     "s4.std.li1": "One-page summary <em>(A4 PDF)</em>",
@@ -507,7 +507,7 @@ window.JIEUM_I18N = {
     "s4.won": "KRW",
     "s4.badge": "Recommended",
     "s4.cta": "Order this package",
-    "s4.note": "Prices follow the Kmong listing. The amount shown on the payment screen is final. If we make a mistake — wrong details, a typo — we redo the report free of charge in every package.",
+    "s4.note": "The amount shown on the payment screen is final. If we make a mistake — wrong details, a typo — we redo the report free of charge in every package.",
 
     "s5.eyebrow": "How it works",
     "s5.h2": "Four steps, from request to delivery",
