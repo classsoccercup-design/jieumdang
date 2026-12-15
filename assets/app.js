@@ -342,7 +342,7 @@
      의뢰서를 보냅니다. FormSubmit 무료 플랜은 하루 50건까지 전달합니다.
      ENDPOINT 는 메일 주소 대신 FormSubmit 이 인증 후 발급하는 해시 주소를 씁니다.
      ========================================================================== */
-  var REQUEST_ENDPOINT = 'https://formsubmit.co/jieumdang@gmail.com';
+  var REQUEST_ENDPOINT = 'https://formsubmit.co/64e8d0265acfb6d1e3ef06ef15a7c643'; // jieumdang@gmail.com 의 FormSubmit 발급 문자열(주소 노출 최소화)
 
   var reqBtn = document.getElementById('payEmail');
   var reqBtnSub = reqBtn ? reqBtn.querySelector('.paybtn__tx span') : null;
@@ -393,16 +393,15 @@
   function requestPayload(d) {
     var langName = { ko: '한국어 (ko)', ja: '日本語 (ja)', en: 'English (en)' }[current] || current;
     var payload = {
-      '받는 곳': '지음당 의뢰서 (홈페이지 폼)',
-      '이름 / 호칭': d.customerName,
+      '접수경로': '지음당 의뢰서 (홈페이지 폼)',
+      '이름': d.customerName,
       '생년월일': d.birth,
-      '양력 / 음력': calLabel(d.calendar, d.leap),
-      '태어난 시간': timeLabel(d.birthTime),
-      '연락처 / 이메일': d.customerContact,
-      '선택 상품': planLabel(d.planId),
-      '궁금한 점': d.note || '(적지 않음)',
-      '접수 언어': langName,
-      '접수 경로': '홈페이지 무료 의뢰서 접수 (결제 없음)',
+      '양력/음력': calLabel(d.calendar, d.leap),
+      '태어난시간': timeLabel(d.birthTime),
+      '연락처': d.customerContact,
+      '선택상품': planLabel(d.planId),
+      '궁금한점': d.note || '(적지 않음)',
+      '언어': langName,
       '_subject': '지음당 의뢰서 — ' + d.customerName + ' · ' + (PLANS[d.planId] || PLANS.deluxe).name.ko,
       '_template': 'table',
       '_captcha': 'false',
