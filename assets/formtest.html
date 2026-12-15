@@ -16,6 +16,8 @@
 <button id="a">A. AJAX(JSON)</button>
 <button id="b">B. AJAX(폼 인코딩)</button>
 <button id="c">C. iframe 폼 POST</button>
+<button id="d">D. 최소 필드(영문) 새 탭</button>
+<button id="e">E. 한글 필드 + 템플릿 새 탭</button>
 <pre id="out">-</pre>
 <script>
 var EMAIL = 'jieumdang@gmail.com';
@@ -45,6 +47,25 @@ document.getElementById('b').onclick = function () {
     .then(function (r) {
       return r.text().then(function (t) { show('B ' + r.status + ' ' + r.headers.get('content-type') + '\n' + t.slice(0, 1500)); });
     }).catch(function (e) { show('B 실패: ' + e); });
+};
+
+function postNewTab(fields) {
+  var form = document.createElement('form');
+  form.method = 'POST'; form.action = HTML_ENDPOINT; form.target = '_blank'; form.acceptCharset = 'UTF-8';
+  Object.keys(fields).forEach(function (k) {
+    var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = fields[k]; form.appendChild(i);
+  });
+  document.body.appendChild(form);
+  form.submit();
+  show('새 탭으로 전송했습니다: ' + JSON.stringify(fields));
+}
+
+document.getElementById('d').onclick = function () {
+  postNewTab({ name: 'diagnostic D', email: EMAIL, message: 'minimal ascii fields' });
+};
+
+document.getElementById('e').onclick = function () {
+  postNewTab({ '이름': '진단 E', '연락처': EMAIL, '_subject': '[지음당] 진단 E', '_captcha': 'false', '_template': 'table' });
 };
 
 document.getElementById('c').onclick = function () {
