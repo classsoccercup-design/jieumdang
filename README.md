@@ -16,6 +16,8 @@ HTML/CSS/JS 만으로 만들었고 외부 라이브러리·CDN을 쓰지 않습�
 두고, 웹 빌드만 이 폴더의 `mini/` 로 나옵니다. **이 폴더는 빌드 산출물이므로 직접 고치지 마세요.**
 
 ```bash
+# 이 작업 환경엔 node가 PATH에 없어서, 받아 둔 런타임을 앞에 붙입니다.
+export PATH=/workspace/.node/x/node-v26.15.0-linux-x64/bin:$PATH
 cd /workspace/apps-in-toss-jieumdang
 npm run build:web     # vite build --config vite.web.config.ts --mode web → ../saju-deploy/mini/
 cd /workspace/saju-deploy && git add mini && git commit -m "미니사주 웹 빌드" && git push origin main
