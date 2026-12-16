@@ -9,6 +9,23 @@ HTML/CSS/JS 만으로 만들었고 외부 라이브러리·CDN을 쓰지 않습�
 - 결제: **홈페이지 바로 결제(카드·간편결제)는 "준비 중"** 상태로 표시하고, 지금은 **크몽 안전결제**로 연결
 - 푸터: 사업자 정보 + **이용약관 · 개인정보처리방침 · 환불규정** 모달 (PG 심사 요건 반영)
 
+## `/mini/` — 사주 미니앱 웹 버전
+
+`https://jieumdang.vercel.app/mini/` 는 앱인토스 미니앱 「지음당 사주운세」를 일반 웹에서도 쓰도록
+다시 빌드한 것입니다(와플 `waffleweb.co` 등록용). 소스는 `/workspace/apps-in-toss-jieumdang/` 에 하나로
+두고, 웹 빌드만 이 폴더의 `mini/` 로 나옵니다. **이 폴더는 빌드 산출물이므로 직접 고치지 마세요.**
+
+```bash
+cd /workspace/apps-in-toss-jieumdang
+npm run build:web     # vite build --config vite.web.config.ts --mode web → ../saju-deploy/mini/
+cd /workspace/saju-deploy && git add mini && git commit -m "미니사주 웹 빌드" && git push origin main
+```
+
+- 앱인토스 SDK(`@apps-in-toss/web-framework`)는 `src/web/bridge-shim.ts` 로 대체됩니다
+  (Storage→localStorage, SafeArea/Screen/Analytics/graniteEvent→브라우저 no-op).
+- `base` 는 `/mini/` 이고, 리포트 탭의 토스 안내 문구 대신 지음당 홈페이지·메일 안내가 나옵니다.
+- 만세력 계산은 미니앱과 같은 `manseryeok` 2.0.0 (KASI 데이터) 입니다.
+
 ## 여는 방법
 
 - `index.html` 을 더블클릭하면 바로 열립니다. (이미지·폰트·스크립트가 `assets/` 안에 함께 있음)
