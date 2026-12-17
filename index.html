@@ -8,7 +8,9 @@
 <meta property="og:title" content="지음당 · 사주 PDF 리포트 — 네 주제, 5,000원부터">
 <meta property="og:description" content="2027 신년운세 · 관계·2인 궁합 · 재물·이직·사업·이사운 · 학업·대학 진학운. 절기 기준 만세력 원국 산출 + AI 초안 + 사람 검수.">
 <meta property="og:image" content="assets/img/sample-cover.png">
-<link rel="icon" href="assets/img/logo-eden.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <style>
 @font-face{
   font-family:'Noto Serif KR';
@@ -115,8 +117,13 @@ ul,ol{padding:0;margin:0;list-style:none}
 }
 .brand{display:flex;align-items:center;gap:11px;flex:none}
 .brand__mark{
-  width:32px;height:32px;border-radius:10px;background:var(--pine);color:#F2EFE6;
-  display:grid;place-items:center;font-family:var(--serif);font-size:1rem;line-height:1;
+  width:32px;height:32px;border-radius:10px;flex:none;display:block;
+  box-shadow:0 4px 10px -6px rgba(18,41,35,.5);
+}
+.brand__seal{
+  width:16px;height:22px;flex:none;display:block;
+  transform:rotate(-5deg);transform-origin:50% 60%;opacity:.96;
+  margin-left:-1px;
 }
 .brand__txt{display:flex;align-items:baseline;gap:7px;line-height:1}
 .brand__txt b{font-size:.96rem;font-weight:700;letter-spacing:-.02em}
@@ -178,6 +185,20 @@ body.no-scroll{overflow:hidden}
 }
 .hero__badge i{width:6px;height:6px;background:var(--clay);border-radius:50%;display:block}
 .hero__badge em{font-style:normal;font-family:var(--serif);font-weight:500;color:var(--muted-2);letter-spacing:.06em;font-size:.68rem}
+/* 히어로 상단 브랜드 심볼 + 낙관 */
+.hero__brand{
+  position:relative;display:inline-flex;margin-bottom:clamp(16px,2.2vw,24px);
+  filter:drop-shadow(0 22px 26px rgba(18,41,35,.16));
+}
+.hero__brand-sym{
+  width:clamp(62px,7vw,80px);height:auto;display:block;border-radius:50%;
+  box-shadow:0 0 0 1px rgba(226,189,120,.25),0 16px 30px -20px rgba(18,41,35,.75);
+}
+.hero__brand-seal{
+  position:absolute;right:-10px;bottom:-8px;width:clamp(19px,2.2vw,24px);height:auto;display:block;
+  transform:rotate(-6deg);
+  filter:drop-shadow(0 4px 6px rgba(18,41,35,.22));
+}
 .hero h1{
   margin-top:clamp(18px,2.2vw,26px);max-width:16em;
   font-size:clamp(2.5rem,6vw,4.35rem);
@@ -539,9 +560,11 @@ body.no-scroll{overflow:hidden}
 /* ---------- 푸터 ---------- */
 .ft{background:var(--pine);color:#DCE4DA;margin-top:clamp(20px,3vw,40px);border-radius:36px 36px 0 0;padding:clamp(34px,4.6vw,56px) 0 26px}
 .ft__top{display:grid;grid-template-columns:1.5fr .9fr .9fr 1.2fr;gap:clamp(20px,3vw,40px)}
-.ft__word{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;letter-spacing:-.045em;color:#FAF8F1;line-height:1}
+.ft__word{display:flex;align-items:center;gap:11px;font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;letter-spacing:-.045em;color:#FAF8F1;line-height:1}
 .ft__word b{font-weight:inherit}
-.ft__word span{font-family:var(--serif);font-size:.9rem;font-weight:500;letter-spacing:.14em;color:rgba(237,241,234,.45);margin-left:8px;vertical-align:middle}
+.ft__word span{font-family:var(--serif);font-size:.9rem;font-weight:500;letter-spacing:.14em;color:rgba(237,241,234,.45);margin-left:-2px;vertical-align:middle}
+.ft__word-sym{width:clamp(38px,3.4vw,46px);height:auto;display:block;flex:none;margin-right:2px;border-radius:50%;box-shadow:0 0 0 1px rgba(226,189,120,.22)}
+.ft__word-seal{width:clamp(19px,1.8vw,23px);height:auto;display:block;flex:none;margin-left:4px;transform:rotate(-5deg);opacity:.95}
 .ft p{margin-top:14px;font-size:.78rem;line-height:1.85;color:rgba(237,241,234,.52);max-width:26em}
 .ft h4{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,241,234,.4);margin-bottom:12px}
 .ft ul{display:grid;gap:8px;font-size:.78rem;color:rgba(237,241,234,.78)}
@@ -646,7 +669,9 @@ body.no-scroll{overflow:hidden}
   html{scroll-padding-top:84px}
   .hdr{padding-top:10px}
   .hdr__pill{height:56px;padding:0 8px 0 14px;gap:8px}
-  .brand__mark{width:28px;height:28px;border-radius:9px;font-size:.9rem}
+  .brand{gap:8px}
+  .brand__mark{width:28px;height:28px;border-radius:9px}
+  .brand__seal{width:14px;height:19px}
   .brand__txt b{font-size:.88rem}
   .brand__txt span{display:none}
   .hdr__cta{display:none}
@@ -743,8 +768,9 @@ body.no-scroll{overflow:hidden}
 <header class="hdr" id="hdr">
   <div class="hdr__pill">
     <a class="brand" href="#top" data-t-aria="brand.aria">
-      <span class="brand__mark" aria-hidden="true">知</span>
+      <img class="brand__mark" src="assets/img/mark-tile.svg" alt="" width="32" height="32" aria-hidden="true">
       <span class="brand__txt"><b data-t="brand.name">지음당</b><span data-t="brand.sub">知音堂</span></span>
+      <img class="brand__seal" src="assets/img/seal-jieum.svg" alt="" width="16" height="22" aria-hidden="true">
     </a>
     <nav class="nav" data-t-aria="nav.aria">
       <a class="nav__link" href="#topic-newyear" data-t="nav.n1">신년운세</a>
@@ -782,6 +808,10 @@ body.no-scroll{overflow:hidden}
 <!-- ================= 히어로 ================= -->
 <section class="hero" id="top">
   <div class="wrap hero__in">
+    <span class="hero__brand" aria-hidden="true">
+      <img class="hero__brand-sym" src="assets/img/mark-emblem.svg" alt="" width="80" height="80">
+      <img class="hero__brand-seal" src="assets/img/seal-jieum.svg" alt="" width="24" height="33">
+    </span>
     <span class="hero__badge"><i></i><span data-t="hero.badge">2027 정미년 사주 리포트</span> <em data-t="hero.badgeEm">PDF · A4</em></span>
     <h1 data-th="hero.title">2027년의 흐름을,<br><span class="u clay">내 사주</span>로 먼저.</h1>
     <p class="hero__lead" data-th="hero.lead">만세력으로 세운 원국 위에 정미년(丁未年)의 기운을 얹어 읽습니다. <b>한 장의 요약</b>과 <b>실속 있는 본문</b>을, 신년운세부터 궁합·재물·학업까지 네 주제의 리포트로. 필요한 만큼만, 5쪽에서 30쪽까지.</p>
@@ -1554,7 +1584,11 @@ body.no-scroll{overflow:hidden}
   <div class="wrap">
     <div class="ft__top">
       <div>
-        <div class="ft__word"><b data-t="ft.word">지음당</b><span>知音堂</span></div>
+        <div class="ft__word">
+          <img class="ft__word-sym" src="assets/img/mark-emblem.svg" alt="" width="46" height="46" aria-hidden="true">
+          <b data-t="ft.word">지음당</b><span>知音堂</span>
+          <img class="ft__word-seal" src="assets/img/seal-jieum.svg" alt="" width="23" height="32" aria-hidden="true">
+        </div>
         <p data-t="ft.tag">정통 명리학의 원국 산출 위에 주제별 풀이를 얹어, 읽고 쓸 수 있는 리포트로 정리합니다.</p>
       </div>
       <div>
