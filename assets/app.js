@@ -237,6 +237,9 @@
      ========================================================================== */
   var form = document.getElementById('orderForm');
   var planSel = document.getElementById('f-plan');
+  var topicSel = document.getElementById('f-topic');
+  var partnerWrap = document.getElementById('f-partner-wrap');
+  var partnerInput = document.getElementById('f-partner');
   var birth = document.getElementById('f-birth');
   var leapWrap = document.getElementById('f-leap-wrap');
   var leapBox = document.getElementById('f-leap');
@@ -248,6 +251,26 @@
       setTimeout(function () { planSel.classList.remove('is-flash'); }, 1200);
     });
   });
+
+  /* 5대 주제 카드의 '이 주제로 의뢰하기' — 폼의 주제 값을 바꾸고 의뢰 칸으로 이동합니다. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-topic]'), function (a) {
+    a.addEventListener('click', function () {
+      if (!topicSel) return;
+      topicSel.value = a.getAttribute('data-topic');
+      topicSel.classList.add('is-flash');
+      setTimeout(function () { topicSel.classList.remove('is-flash'); }, 1200);
+      setErr('f-topic', '');
+      syncTopic();
+    });
+  });
+
+  /* 연애·2인 궁합을 고르면 상대방 생년월일시 선택 칸을 보여 줍니다. */
+  function syncTopic() {
+    if (!topicSel || !partnerWrap) return;
+    var isLove = topicSel.value === 'love';
+    partnerWrap.classList.toggle('hidden', !isLove);
+  }
+  if (topicSel) topicSel.addEventListener('change', function () { setErr('f-topic', ''); syncTopic(); });
 
   birth.addEventListener('input', function () {
     var v = birth.value.replace(/[^0-9]/g, '').slice(0, 8);
@@ -266,6 +289,76 @@
     r.addEventListener('change', syncLeap);
   });
 
+  /* --------------------------------------------------------------------------
+     미니사주에서 넘어온 신청 링크로 폼을 미리 채우기
+     예) /?from=mini&name=이석민&birth=1974-03-11&cal=solar&time=12:00&plan=deluxe#order
+     주소에 from=mini 가 없거나 값이 형식에 맞지 않으면 아무것도 하지 않습니다.
+     -------------------------------------------------------------------------- */
+  function prefillFromQuery() {
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+    if (!q || q.get('from') !== 'mini') return;
+
+    var filled = false;
+
+    var nameInput = document.getElementById('f-name');
+    var name = (q.get('name') || '').trim().slice(0, 20);
+    if (nameInput && name && !nameInput.value.trim()) {
+      nameInput.value = name;
+      filled = true;
+    }
+
+    var rawBirth = (q.get('birth') || '').replace(/[^0-9]/g, '').slice(0, 8);
+    if (rawBirth.length === 8 && !birth.value.trim()) {
+      birth.value = rawBirth.slice(0, 4) + '-' + rawBirth.slice(4, 6) + '-' + rawBirth.slice(6, 8);
+      filled = true;
+    }
+
+    if (q.get('cal') === 'lunar') {
+      var lunar = form.querySelector('input[name="cal"][value="lunar"]');
+      if (lunar && !lunar.checked) { lunar.checked = true; syncLeap(); filled = true; }
+    }
+
+    var timeSel = document.getElementById('f-time');
+    var wantTime = q.get('time') || '';
+    if (timeSel && wantTime) {
+      var hasOption = Array.prototype.some.call(timeSel.options, function (o) {
+        return o.value === wantTime;
+      });
+      if (hasOption) { timeSel.value = wantTime; filled = true; }
+    }
+
+    /* 미니사주(구버전 링크 포함)의 plan 값: deluxe 는 새 스탠다드로 이어 줍니다. */
+    var plan = q.get('plan');
+    var planMap = { lite: 'lite', standard: 'standard', deluxe: 'standard', premium: 'premium' };
+    if (plan && planMap[plan] && planSel) {
+      planSel.value = planMap[plan];
+      filled = true;
+    }
+
+    if (topicSel) {
+      var topic = q.get('topic');
+      if (topic && ['newyear', 'life', 'love', 'money', 'study'].indexOf(topic) >= 0) {
+        topicSel.value = topic;
+        filled = true;
+      }
+    }
+
+    /* 폼에 성별 칸이 생겨서 라디오 버튼에 바로 체크합니다. */
+    var gender = q.get('gender');
+    if (gender === 'male' || gender === 'female') {
+      var gRadio = form.querySelector('input[name="gender"][value="' + gender + '"]');
+      if (gRadio) { gRadio.checked = true; filled = true; }
+    }
+
+    syncTopic();
+
+    if (filled) {
+      var note = document.getElementById('miniPrefill');
+      if (note) note.hidden = false;
+    }
+  }
+
   function setErr(id, msg) {
     var el = form.querySelector('[data-err="' + id + '"]');
     var input = document.getElementById(id);
@@ -278,8 +371,22 @@
   function validate() {
     var ok = true;
 
+    if (!topicSel || !topicSel.value) { setErr('f-topic', t('err.topic') || '원하는 주제를 선택해 주세요.'); ok = false; }
+    else setErr('f-topic', '');
+
     if (!form.name.value.trim()) { setErr('f-name', t('err.name') || '이름 또는 호칭을 적어 주세요.'); ok = false; }
     else setErr('f-name', '');
+
+    var gErr = form.querySelector('[data-err="f-gender"]');
+    var seg = form.querySelector('.seg[data-seg="gender"]');
+    if (!form.querySelector('input[name="gender"]:checked')) {
+      if (gErr) gErr.textContent = t('err.gender') || '성별을 선택해 주세요. 대운(순행·역행) 계산에 꼭 필요합니다.';
+      if (seg) seg.setAttribute('aria-invalid', 'true');
+      ok = false;
+    } else {
+      if (gErr) gErr.textContent = '';
+      if (seg) seg.removeAttribute('aria-invalid');
+    }
 
     var bv = form.birth.value.trim();
     if (!bv) { setErr('f-birth', t('err.birthReq') || '생년월일을 적어 주세요.'); ok = false; }
@@ -305,6 +412,9 @@
   function readForm() {
     return {
       planId: planSel.value,
+      topicId: topicSel ? topicSel.value : '',
+      gender: (form.querySelector('input[name="gender"]:checked') || {}).value || '',
+      partner: partnerInput && !partnerWrap.classList.contains('hidden') ? partnerInput.value.trim() : '',
       method: 'card',
       customerName: form.name.value.trim(),
       customerContact: form.contact.value.trim(),
@@ -373,8 +483,24 @@
     }
   }
 
+  /* 운영(의뢰 메일 파이프라인)에서 읽기 쉬운 한국어 기준 이름 */
+  var TOPIC_KO = {
+    newyear: '2027 정미년 신년운세',
+    life: '평생 사주·대운 총정리',
+    love: '연애·2인 궁합 리포트',
+    money: '재물·이직/사업운',
+    study: '학업·대학 진학운'
+  };
+  var TOPIC_LABEL = {
+    newyear: { ko: '2027 정미년 신년운세', ja: '2027年 丁未 新年の運勢', en: '2027 Jeongmi New Year' },
+    life: { ko: '평생 사주·대운 총정리', ja: '一生の四柱推命・大運総まとめ', en: 'Life chart & Daeun' },
+    love: { ko: '연애·2인 궁합 리포트', ja: '恋愛・二人の相性レポート', en: 'Love & two-person match' },
+    money: { ko: '재물·이직/사업운', ja: '財運・転職／事業運', en: 'Wealth & career/business' },
+    study: { ko: '학업·대학 진학운', ja: '学業・大学進学運', en: 'Study & university admission' }
+  };
+
   function planLabel(planId) {
-    var plan = PLANS[planId] || PLANS.deluxe;
+    var plan = PLANS[planId] || PLANS.standard;
     return (plan.name[current] || plan.name.ko) + ' — ' + money(plan.amount);
   }
 
@@ -392,21 +518,27 @@
 
   function requestPayload(d) {
     var langName = { ko: '한국어 (ko)', ja: '日本語 (ja)', en: 'English (en)' }[current] || current;
+    var topicName = TOPIC_LABEL[d.topicId] ? (current === 'ko' ? TOPIC_LABEL[d.topicId].ko : (TOPIC_LABEL[d.topicId][current] || TOPIC_LABEL[d.topicId].ko)) : '(선택 안 함)';
+    var plan = PLANS[d.planId] || PLANS.standard;
     var payload = {
       '접수경로': '지음당 의뢰서 (홈페이지 폼)',
       '이름': d.customerName,
+      '성별': d.gender === 'male' ? '남성' : '여성',
       '생년월일': d.birth,
       '양력/음력': calLabel(d.calendar, d.leap),
       '태어난시간': timeLabel(d.birthTime),
-      '연락처': d.customerContact,
+      '주제': d.topicId ? (TOPIC_KO[d.topicId] || topicName) : '(선택 안 함)',
       '선택상품': planLabel(d.planId),
+      '연락처': d.customerContact,
       '궁금한점': d.note || '(적지 않음)',
       '언어': langName,
-      '_subject': '지음당 의뢰서 — ' + d.customerName + ' · ' + (PLANS[d.planId] || PLANS.deluxe).name.ko,
+      '_subject': '지음당 의뢰서 — ' + d.customerName + ' · ' + (TOPIC_KO[d.topicId] || '주제 미선택') + ' · ' + plan.name.ko,
       '_template': 'table',
       '_captcha': 'false',
       '_honey': ''
     };
+    // 연애·2인 궁합일 때 적어 준 상대방 생년월일시 (선택)
+    if (d.partner) payload['상대방생년월일시'] = d.partner;
     // 연락처가 이메일이면 그 주소로 바로 답장할 수 있게 합니다.
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.customerContact)) payload._replyto = d.customerContact;
     return payload;
@@ -424,14 +556,17 @@
     if (!errMail || !d) return;
     var lines = [
       '이름 / 호칭: ' + d.customerName,
+      '성별: ' + (d.gender === 'male' ? '남성' : '여성'),
       '생년월일: ' + d.birth,
       '양력 / 음력: ' + calLabel(d.calendar, d.leap),
       '태어난 시간: ' + timeLabel(d.birthTime),
       '연락처 / 이메일: ' + d.customerContact,
+      '원하는 주제: ' + (TOPIC_KO[d.topicId] || '(선택 안 함)'),
       '선택 상품: ' + planLabel(d.planId),
       '궁금한 점: ' + (d.note || '(적지 않음)')
     ];
-    var subject = '지음당 의뢰서 — ' + d.customerName;
+    if (d.partner) lines.push('상대방 생년월일시: ' + d.partner);
+    var subject = '지음당 의뢰서 — ' + d.customerName + ' · ' + (TOPIC_KO[d.topicId] || '주제 미선택');
     errMail.setAttribute('href', 'mailto:jieumdang@gmail.com?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\n')));
   }
@@ -485,6 +620,12 @@
     okAgain.addEventListener('click', function () {
       form.reset();
       syncLeap();
+      syncTopic();
+      ['f-topic', 'f-name', 'f-birth', 'f-contact', 'f-agree'].forEach(function (id) { setErr(id, ''); });
+      var gErr = form.querySelector('[data-err="f-gender"]');
+      if (gErr) gErr.textContent = '';
+      var seg = form.querySelector('.seg[data-seg="gender"]');
+      if (seg) seg.removeAttribute('aria-invalid');
       reqState = 'idle';
       syncReqBtn();
       showPanel(okPanel, false);
@@ -502,9 +643,9 @@
      buildPaymentRequest() 에서 만들어 둡니다.)
      ========================================================================== */
   var PLANS = {
-    standard: { amount: 14900, name: { ko: '스탠다드 · 1장 요약', ja: 'スタンダード・1枚要約', en: 'Standard · 1-page summary' } },
-    deluxe:   { amount: 26900, name: { ko: '디럭스 · 4페이지 정밀', ja: 'デラックス・4ページ精密', en: 'Deluxe · 4-page detailed' } },
-    premium:  { amount: 44900, name: { ko: '프리미엄 · 4페이지 + 12개월', ja: 'プレミアム・4ページ＋12か月', en: 'Premium · 4 pages + 12 months' } }
+    lite:     { amount: 9900,  name: { ko: '라이트 · 1장 요약', ja: 'ライト・1枚要約', en: 'Lite · 1-page summary' } },
+    standard: { amount: 24900, name: { ko: '스탠다드 · 4~5쪽 심층', ja: 'スタンダード・4〜5ページ深掘り', en: 'Standard · 4–5 page deep report' } },
+    premium:  { amount: 49000, name: { ko: '프리미엄 · 대운·3년 포함', ja: 'プレミアム・大運・3年込み', en: 'Premium · Daeun + 3 years' } }
   };
 
   var PG = {
@@ -531,10 +672,10 @@
   }
 
   function buildPaymentRequest(input) {
-    var plan = PLANS[input.planId] || PLANS.deluxe;
+    var plan = PLANS[input.planId] || PLANS.standard;
     return {
       orderId: 'JIEUM-' + Date.now(),                  // 주문번호 (PG 규격: 6~64자)
-      orderName: '지음당 2027 정미년 사주 리포트 — ' + (plan.name.ko || ''),
+      orderName: '지음당 사주 리포트 — ' + (plan.name.ko || '') + (input.topicId && TOPIC_KO[input.topicId] ? ' · ' + TOPIC_KO[input.topicId] : ''),
       planId: input.planId,
       amount: plan.amount,
       currency: 'KRW',
@@ -542,6 +683,9 @@
       customerName: input.customerName || '',
       customerContact: input.customerContact || '',
       meta: {
+        topic: input.topicId || '',
+        gender: input.gender || '',
+        partner: input.partner || '',
         birth: input.birth,
         calendar: input.calendar,
         leap: !!input.leap,
@@ -598,7 +742,7 @@
 
   function renderPaySummary(req) {
     if (!req) return;
-    var plan = PLANS[req.planId] || PLANS.deluxe;
+    var plan = PLANS[req.planId] || PLANS.standard;
     payPlanName.textContent = plan.name[current] || plan.name.ko;
     payPlanAmount.textContent = money(plan.amount);
     payMethodEl.textContent = methodLabel();
@@ -685,6 +829,8 @@
   captureMeta();
   initLang();
   syncLeap();
+  syncTopic();
+  prefillFromQuery();
   checkSent();
 
   /* 바깥(검증 스크립트 등)에서 언어·결제 상태를 확인할 수 있게 열어 둡니다. */

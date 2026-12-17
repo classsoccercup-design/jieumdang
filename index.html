@@ -3,20 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>지음당 · 2027 정미년 맞춤 사주풀이 PDF 리포트 | 知音堂 JIEUMDANG</title>
-<meta name="description" content="만세력으로 세운 사주 원국 위에 2027 정미년의 기운을 겹쳐 읽습니다. 1장 요약과 4페이지 상세 PDF 리포트. 지음당(知音堂).">
-<meta property="og:title" content="지음당 · 2027 정미년 맞춤 사주풀이 PDF 리포트">
-<meta property="og:description" content="절기 기준 만세력 교차 검증 · 1장 요약 + 4페이지 상세 · AI 분석 + 수작업 검수">
+<title>지음당 · 사주 PDF 리포트 | 2027 신년운세 · 대운 · 궁합 · 재물 · 학업 — 知音堂</title>
+<meta name="description" content="만세력으로 세운 사주 원국 위에 주제별 풀이를 얹은 맞춤 PDF 리포트. 2027 정미년 신년운세, 평생 사주·대운, 연애·2인 궁합, 재물·이직/사업운, 학업·대학 진학운 — 다섯 주제, 9,900원부터. 지음당(知音堂).">
+<meta property="og:title" content="지음당 · 사주 PDF 리포트 — 다섯 주제, 9,900원부터">
+<meta property="og:description" content="2027 신년운세 · 평생 사주·대운 · 연애·2인 궁합 · 재물·이직/사업운 · 학업·대학 진학운. 절기 기준 만세력 원국 산출 + AI 초안 + 사람 검수.">
 <meta property="og:image" content="assets/img/sample-cover.png">
 <link rel="icon" href="assets/img/logo-eden.png">
 <style>
-/* ==========================================================================
-   지음당 (知音堂 · JIEUMDANG) · 2027 정미년 사주풀이 홈페이지 / KR · JP · EN
-   - 단독 파일: index.html + assets/ (폰트 woff2, 이미지)
-   - 외부 라이브러리 없음 (vanilla HTML/CSS/JS)
-   ========================================================================== */
-
-/* ---------- 0. 폰트 ---------- */
 @font-face{
   font-family:'Noto Serif KR';
   src:url('assets/fonts/NotoSerifKR.woff2') format('woff2');
@@ -27,7 +20,6 @@
   src:url('assets/fonts/NotoSansKR.woff2') format('woff2');
   font-weight:100 900; font-style:normal; font-display:swap;
 }
-/* 일본어·한자 보조 서체 (한국어 서브셋에 없는 가나·한자를 채움) */
 @font-face{
   font-family:'Noto Serif JP';
   src:url('assets/fonts/NotoSerifJP-subset.woff2') format('woff2');
@@ -39,991 +31,696 @@
   font-weight:200 900; font-style:normal; font-display:swap;
 }
 
-/* ---------- 1. 토큰 ---------- */
+/* ============================================================
+   안 C — 송림 그린 · 모던 부티크
+   pine #122923 / stone #EFECE4 / terracotta #C66B44
+   ============================================================ */
 :root{
-  --navy-950:#070D18;
-  --navy-900:#0B1424;
-  --navy:#0F172A;
-  --navy-800:#16213A;
-  --navy-700:#1E293B;
-
-  --gold:#C8A253;
-  --gold-2:#D4AF37;
-  --gold-soft:#E0C88C;
-  --gold-deep:#9A7832;
-
-  --ivory:#FAF8F3;
-  --ivory-2:#F4EFE4;
-  --ivory-3:#EDE5D4;
-  --white:#FFFDF8;
-
-  --ink:#1A2030;
-  --ink-2:#39415A;
-  --muted:#6F6E69;
-  --muted-2:#8C8A84;
-
-  --line:rgba(200,162,83,.30);
-  --line-soft:rgba(26,32,48,.10);
-  --line-strong:rgba(26,32,48,.22);
-
-  --serif:'Noto Serif KR', 'Noto Serif JP', 'Songti SC', serif;
-  --sans:'Noto Sans KR', 'Noto Sans JP', 'Apple SD Gothic Neo', 'Hiragino Sans', system-ui, sans-serif;
-
-  --wrap:1180px;
-  --ease:cubic-bezier(.22,.61,.36,1);
+  --pine:#122923;
+  --pine-2:#1B3A31;
+  --pine-3:#0C1D18;
+  --stone:#EFECE4;
+  --stone-2:#E6E1D6;
+  --stone-3:#F7F5EF;
+  --clay:#C66B44;
+  --clay-2:#D8835C;
+  --clay-deep:#B85E39;
+  --ink:#16211C;
+  --muted:#5F6B62;
+  --muted-2:#8A948C;
+  --line:rgba(18,41,35,.12);
+  --line-2:rgba(18,41,35,.2);
+  --serif:'Noto Serif KR','Noto Serif JP',serif;
+  --sans:'Noto Sans KR','Noto Sans JP',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,56px);
+  --r:20px;
+  --ease:cubic-bezier(.2,.7,.3,1);
 }
-
-/* ---------- 2. 기본 ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:88px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
 body{
-  margin:0; background:var(--ivory); color:var(--ink);
-  font-family:var(--sans); font-size:16px; font-weight:400;
-  line-height:1.75; letter-spacing:-0.01em;
-  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-  word-break:keep-all; overflow-wrap:break-word;
-  overflow-x:hidden;
+  margin:0;background:var(--stone);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.75;letter-spacing:-0.015em;
+  word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
-img{display:block; max-width:100%; height:auto}
-a{color:inherit; text-decoration:none}
-button{font:inherit; color:inherit; cursor:pointer}
-h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0}
-ul,ol{padding:0; margin:0; list-style:none}
-:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
-::selection{background:rgba(200,162,83,.28)}
-
-.wrap{width:min(var(--wrap), 100% - 48px); margin-inline:auto}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--gold);color:var(--navy-900);padding:10px 18px;border-radius:2px;transition:top .2s}
-.skip:focus{top:16px}
-
-/* ---------- 3. 공통 요소 ---------- */
-.eyebrow{
-  display:flex; align-items:center; gap:14px;
-  font-family:var(--sans); font-size:.68rem; font-weight:500;
-  letter-spacing:.34em; text-transform:uppercase; color:var(--gold-deep);
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;margin:0;list-style:none}
+::selection{background:rgba(198,107,68,.22)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.wrap{width:min(1240px,100% - (var(--pad) * 2));margin-inline:auto}
+.label{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
 }
-.eyebrow::before{content:""; width:26px; height:1px; background:var(--gold); opacity:.8}
-.eyebrow .no{font-family:var(--serif); letter-spacing:.1em; opacity:.65}
-
-.btn{
-  --btn-bg:transparent; --btn-fg:var(--ink); --btn-bd:var(--line-strong);
-  display:inline-flex; align-items:center; justify-content:center; gap:.65em;
-  padding:1.02em 1.9em; border:1px solid var(--btn-bd); border-radius:2px;
-  background:var(--btn-bg); color:var(--btn-fg);
-  font-size:.93rem; font-weight:500; letter-spacing:.04em; line-height:1;
-  transition:background .35s var(--ease), color .35s var(--ease),
-             border-color .35s var(--ease), transform .35s var(--ease),
-             box-shadow .35s var(--ease);
-  white-space:nowrap;
+.label i{width:5px;height:5px;background:var(--clay);border-radius:50%;display:block}
+.serif{font-family:var(--serif)}
+.nowrap{white-space:nowrap}
+.hidden{display:none !important}
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{
+  position:fixed;left:16px;top:-60px;z-index:200;
+  background:var(--pine);color:#F5F2E9;font-size:.8rem;font-weight:600;
+  padding:10px 16px;border-radius:12px;transition:top .2s;
 }
-.btn .arw{transition:transform .35s var(--ease)}
-.btn:hover .arw{transform:translateX(4px)}
-.btn--gold{
-  --btn-bg:linear-gradient(135deg,#E4CC92 0%,var(--gold) 46%,#B9913F 100%);
-  --btn-fg:#1B1508; --btn-bd:transparent;
-  box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 10px 26px -14px rgba(200,162,83,.9);
-}
-.btn--gold:hover{filter:brightness(1.05); box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 16px 34px -16px rgba(200,162,83,1)}
-.btn--ghost{--btn-bg:transparent; --btn-fg:var(--ivory); --btn-bd:rgba(200,162,83,.5)}
-.btn--ghost:hover{--btn-bg:rgba(200,162,83,.10); --btn-bd:rgba(200,162,83,.85)}
-.btn--navy{--btn-bg:var(--navy); --btn-fg:var(--ivory); --btn-bd:transparent}
-.btn--navy:hover{--btn-bg:var(--navy-800)}
-.btn--sm{padding:.82em 1.4em; font-size:.85rem}
-.btn--block{display:flex; width:100%}
-
-/* ---------- 4. 헤더 ---------- */
-.hdr{
-  position:fixed; inset:0 0 auto 0; z-index:100;
-  transition:background .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
-  border-bottom:1px solid transparent;
-}
-.hdr__in{
-  width:min(var(--wrap), 100% - 48px); margin-inline:auto;
-  height:82px; display:flex; align-items:center; justify-content:space-between; gap:24px;
-}
-.brand{display:flex; align-items:center; gap:12px; color:var(--ivory); transition:color .4s var(--ease)}
-.brand__mark{width:38px; height:38px; flex:none}
-.brand__name{display:flex; flex-direction:column; line-height:1.15}
-.brand__name b{font-family:var(--serif); font-size:1.06rem; font-weight:600; letter-spacing:.02em}
-.brand__name span{font-size:.55rem; letter-spacing:.36em; opacity:.6; margin-top:3px}
-.nav{display:flex; align-items:center; gap:30px}
-.nav__link{
-  position:relative; font-size:.9rem; color:rgba(250,248,243,.82);
-  letter-spacing:.01em; padding:6px 0; transition:color .3s var(--ease);
-}
-.nav__link::after{
-  content:""; position:absolute; left:0; right:100%; bottom:0; height:1px;
-  background:var(--gold); transition:right .4s var(--ease);
-}
-.nav__link:hover::after,.nav__link[aria-current="true"]::after{right:0}
-.nav__link:hover,.nav__link[aria-current="true"]{color:var(--ivory)}
-
-/* 스크롤 후 */
-.hdr.is-solid{background:rgba(250,248,243,.92); backdrop-filter:blur(14px) saturate(1.1); border-bottom-color:var(--line-soft); box-shadow:0 10px 30px -24px rgba(15,23,42,.5)}
-.hdr.is-solid .brand,.hdr.is-solid .nav__link{color:var(--ink)}
-.hdr.is-solid .nav__link:hover,.hdr.is-solid .nav__link[aria-current="true"]{color:var(--ink)}
-.hdr.is-solid .brand__mark .ring{stroke:var(--gold-deep)}
-.hdr.is-solid .brand__mark .disc{fill:var(--navy)}
-
-.burger{display:none; width:44px; height:44px; border:1px solid rgba(200,162,83,.45); border-radius:2px; background:transparent; position:relative}
-.burger span{position:absolute; left:12px; right:12px; height:1px; background:var(--ivory); transition:transform .35s var(--ease), opacity .25s}
-.burger span:nth-child(1){top:17px}
-.burger span:nth-child(2){top:22px}
-.burger span:nth-child(3){top:27px}
-.hdr.is-solid .burger span{background:var(--ink)}
-.burger[aria-expanded="true"]{border-color:rgba(200,162,83,.6)}
-.burger[aria-expanded="true"] span{background:var(--ivory)}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
-
-/* 모바일 메뉴 */
-.mmenu{
-  position:fixed; inset:0; z-index:99; display:flex; flex-direction:column;
-  background:linear-gradient(170deg,#0B1424,#0F172A 60%,#070D18);
-  padding:110px 32px 40px;
-  opacity:0; visibility:hidden; transform:translateY(-8px);
-  transition:opacity .4s var(--ease), transform .4s var(--ease), visibility .4s;
-}
-.mmenu.is-open{opacity:1; visibility:visible; transform:none}
-.mmenu a{
-  font-family:var(--serif); font-size:1.5rem; color:var(--ivory); padding:18px 0;
-  border-bottom:1px solid rgba(200,162,83,.18); display:flex; justify-content:space-between; align-items:baseline;
-}
-.mmenu a em{font-family:var(--sans); font-size:.65rem; letter-spacing:.3em; color:var(--gold); font-style:normal; opacity:.7}
-.mmenu .btn{margin-top:32px; color:#1B1508}
-body.no-scroll{overflow:hidden}
-
-/* ---------- 5. 히어로 ---------- */
-.hero{
-  position:relative; isolation:isolate; overflow:hidden;
-  color:var(--ivory);
-  background:
-    radial-gradient(120% 85% at 72% -10%, rgba(200,162,83,.20), transparent 58%),
-    radial-gradient(70% 60% at 6% 108%, rgba(37,54,88,.85), transparent 68%),
-    linear-gradient(158deg,#0B1424 0%,#0F172A 46%,#080E1A 100%);
-  padding:150px 0 84px;
-  min-height:100svh; display:flex; align-items:center;
-}
-.hero__noise{
-  position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.20; mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.5'/></svg>");
-}
-.hero__frame{
-  position:absolute; inset:22px; border:1px solid rgba(200,162,83,.32);
-  pointer-events:none; z-index:1;
-}
-.hero__frame::before{
-  content:""; position:absolute; inset:7px; border:1px solid rgba(200,162,83,.12);
-}
-.hero__in{
-  position:relative; z-index:2;
-  display:grid; grid-template-columns:1.06fr .94fr; gap:56px; align-items:center;
-}
-.hero__eyebrow{
-  display:flex; align-items:center; gap:16px;
-  font-size:.66rem; letter-spacing:.4em; text-transform:uppercase; color:var(--gold-soft);
-  opacity:.9;
-}
-.hero__eyebrow::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(200,162,83,.55),transparent)}
-.hero__title{
-  margin-top:26px;
-  font-family:var(--serif); font-weight:500;
-  font-size:clamp(2.15rem, 4.05vw, 3.55rem); line-height:1.42; letter-spacing:-.025em;
-  color:#FBF8F1;
-}
-.hero__title .accent{
-  position:relative; white-space:nowrap;
-  background:linear-gradient(180deg,#F2E3BA,#D8B96E 62%,#B8913D);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-}
-.hero__title .thin{font-weight:300; color:rgba(250,248,243,.9)}
-.hero__lead{
-  margin-top:24px; max-width:34em;
-  font-size:.98rem; line-height:1.85; color:rgba(250,248,243,.72); font-weight:300;
-}
-.hero__points{
-  margin-top:38px; display:grid; grid-template-columns:repeat(3,1fr); gap:0;
-  border-top:1px solid rgba(200,162,83,.28);
-}
-.hero__points li{
-  padding:18px 18px 0 0; position:relative;
-}
-.hero__points li + li{padding-left:18px; border-left:1px solid rgba(200,162,83,.18)}
-.hero__points b{
-  display:block; font-family:var(--serif); font-size:.92rem; font-weight:600;
-  color:var(--ivory); letter-spacing:.005em;
-}
-.hero__points span{
-  display:block; margin-top:6px; font-size:.74rem; line-height:1.6;
-  color:rgba(250,248,243,.55); font-weight:300;
-}
-.hero__actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:40px}
-.hero__note{
-  margin-top:26px; font-size:.72rem; letter-spacing:.02em; color:rgba(250,248,243,.38);
-  display:flex; align-items:center; gap:10px;
-}
-.hero__note::before{content:""; width:5px; height:5px; border:1px solid rgba(200,162,83,.6); transform:rotate(45deg)}
-
-/* 히어로 비주얼 (샘플 스택) */
-.hero__visual{position:relative; display:flex; justify-content:center; align-items:center}
-.stack{
-  position:relative; width:min(390px,100%); aspect-ratio:4/3;
-  /* 뒤에 한 장 더 놓인 느낌을 그림자 층으로 표현 */
-  box-shadow:
-    15px -15px 0 -1px #0C1526,
-    15px -15px 0 0 rgba(200,162,83,.30),
-    34px 46px 80px -42px rgba(0,0,0,.95);
-}
-.stack figure{
-  position:absolute; inset:0; overflow:hidden;
-  border:1px solid rgba(200,162,83,.55);
-  background:var(--navy-900);
-  box-shadow:0 30px 60px -40px rgba(0,0,0,.9);
-}
-.stack .sheet--front{transform:rotate(-1.4deg); z-index:2}
-.stack figure::after{
-  content:""; position:absolute; inset:8px; border:1px solid rgba(200,162,83,.22); pointer-events:none;
-}
-.hero__seal{
-  position:absolute; right:-6px; bottom:-26px; z-index:3;
-  width:88px; height:88px; border-radius:50%;
-  border:1px solid rgba(200,162,83,.7);
-  background:radial-gradient(circle at 30% 25%, #16203A, #0B1424 70%);
-  display:grid; place-items:center; text-align:center;
-  box-shadow:0 18px 40px -20px rgba(0,0,0,.95);
-}
-.hero__seal::before{content:""; position:absolute; inset:5px; border:1px solid rgba(200,162,83,.28); border-radius:50%}
-.hero__seal i{font-style:normal; font-family:var(--serif); font-size:1.35rem; line-height:1.05; color:var(--gold-soft); letter-spacing:.02em}
-.hero__seal em{display:block; font-family:var(--sans); font-style:normal; font-size:.5rem; letter-spacing:.26em; color:rgba(200,162,83,.65); margin-top:4px}
-
-.hero__scroll{
-  position:absolute; left:50%; bottom:26px; transform:translateX(-50%); z-index:3;
-  font-size:.58rem; letter-spacing:.42em; color:rgba(200,162,83,.75);
-  display:flex; flex-direction:column; align-items:center; gap:10px;
-}
-.hero__scroll::after{content:""; width:1px; height:34px; background:linear-gradient(180deg,rgba(200,162,83,.8),transparent); animation:drop 2.6s var(--ease) infinite}
-@keyframes drop{0%,100%{transform:scaleY(.4); opacity:.4} 50%{transform:scaleY(1); opacity:1}}
-
-/* ---------- 6. 신뢰 스트립 ---------- */
-.trust{background:var(--navy-800); border-top:1px solid rgba(200,162,83,.35); border-bottom:1px solid rgba(200,162,83,.16); color:var(--ivory)}
-.trust__in{display:grid; grid-template-columns:repeat(4,1fr)}
-.trust__in > div{
-  padding:26px 26px 26px 0; display:flex; flex-direction:column; gap:4px;
-}
-.trust__in > div + div{padding-left:26px; border-left:1px solid rgba(200,162,83,.16)}
-.trust b{font-family:var(--serif); font-size:.94rem; font-weight:600; color:#F7F2E6; letter-spacing:.01em}
-.trust span{font-size:.72rem; color:rgba(250,248,243,.5); font-weight:300; letter-spacing:.01em}
-
-/* ---------- 7. 섹션 공통 ---------- */
-.section{padding-block:clamp(66px, 8.2vw, 118px); position:relative}
-.section--alt{background:linear-gradient(180deg,var(--ivory-2),#F7F3EA)}
-.section--alt::before{
-  content:""; position:absolute; inset:0 0 auto 0; height:1px;
-  background:linear-gradient(90deg,transparent,rgba(200,162,83,.45),transparent);
-}
-.sec-head{
-  display:grid; grid-template-columns:1.15fr .85fr; gap:22px 56px; align-items:end;
-  padding-bottom:30px; border-bottom:1px solid var(--line-soft); margin-bottom:clamp(36px,4vw,60px);
-}
-.sec-head h2{
-  margin-top:18px; font-family:var(--serif); font-weight:600;
-  font-size:clamp(1.62rem, 2.55vw, 2.3rem); line-height:1.45; letter-spacing:-.025em; color:var(--ink);
-}
-.sec-head__sub{
-  font-size:.9rem; line-height:1.85; color:var(--muted); font-weight:300;
-  padding-bottom:6px;
-}
-.sec-head__sub b{color:var(--ink-2); font-weight:500}
+.skip:focus{top:14px}
 
 /* 등장 애니메이션 */
-[data-reveal]{opacity:0; transform:translateY(20px); transition:opacity .9s var(--ease), transform .9s var(--ease)}
-[data-reveal].is-in{opacity:1; transform:none}
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
 
-/* ---------- 8. 추천 대상 ---------- */
-.fit{display:grid; grid-template-columns:repeat(2,1fr); gap:0; border-top:1px solid var(--line-soft)}
-.fit li{
-  position:relative; padding:34px 46px 34px 0; border-bottom:1px solid var(--line-soft);
-  display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:start;
+/* ---------- 헤더 (플로팅 필) ---------- */
+.hdr{position:sticky;top:0;z-index:60;padding:14px 0 0}
+.hdr__pill{
+  width:min(1240px,100% - (var(--pad) * 2));margin-inline:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  height:64px;padding:0 10px 0 20px;
+  background:rgba(247,245,239,.86);backdrop-filter:blur(14px) saturate(1.1);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  border:1px solid rgba(18,41,35,.09);border-radius:999px;
+  box-shadow:0 12px 30px -24px rgba(18,41,35,.45);
+  transition:background .3s var(--ease),box-shadow .3s var(--ease);
 }
-.fit li:nth-child(even){padding-left:46px; border-left:1px solid var(--line-soft)}
-.fit__no{
-  font-family:var(--serif); font-size:.82rem; color:var(--gold-deep); letter-spacing:.1em;
-  padding-top:6px;
+.hdr.is-solid .hdr__pill{
+  background:rgba(250,248,244,.95);
+  box-shadow:0 18px 36px -26px rgba(18,41,35,.55);
 }
-.fit h3{font-family:var(--serif); font-size:1.16rem; font-weight:600; letter-spacing:-.015em; line-height:1.5}
-.fit p{margin-top:9px; font-size:.87rem; line-height:1.8; color:var(--muted); font-weight:300}
-.quote-band{
-  margin-top:clamp(40px,5vw,64px);
-  display:grid; grid-template-columns:1fr auto; gap:14px 36px; align-items:end;
-  padding:32px 36px;
-  background:var(--white); border:1px solid var(--line-soft); border-left:2px solid var(--gold);
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand__mark{
+  width:32px;height:32px;border-radius:10px;background:var(--pine);color:#F2EFE6;
+  display:grid;place-items:center;font-family:var(--serif);font-size:1rem;line-height:1;
 }
-.quote-band p{font-family:var(--serif); font-size:clamp(1rem,1.5vw,1.18rem); line-height:1.8; color:var(--ink-2); letter-spacing:-.015em}
-.quote-band span{font-size:.66rem; letter-spacing:.26em; color:var(--muted-2); white-space:nowrap; text-transform:uppercase; padding-bottom:6px}
+.brand__txt{display:flex;align-items:baseline;gap:7px;line-height:1}
+.brand__txt b{font-size:.96rem;font-weight:700;letter-spacing:-.02em}
+.brand__txt span{font-family:var(--serif);font-size:.72rem;letter-spacing:.1em;color:var(--muted-2)}
+.nav{display:flex;align-items:center;gap:clamp(14px,1.8vw,24px);font-size:.81rem;font-weight:500;color:var(--muted)}
+.nav a{transition:color .25s;white-space:nowrap}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--pine);font-weight:600}
+.hdr__right{display:flex;align-items:center;gap:10px;flex:none}
+.lang{display:flex;align-items:center;gap:2px;padding:3px;background:rgba(18,41,35,.055);border-radius:999px}
+.lang__btn{
+  border:0;background:transparent;cursor:pointer;
+  font-size:.66rem;font-weight:700;letter-spacing:.04em;color:var(--muted);
+  padding:5px 8px;border-radius:999px;line-height:1.2;transition:background .2s,color .2s;
+}
+.lang__btn.is-on{background:#FFFDF8;color:var(--pine);box-shadow:0 2px 6px -3px rgba(18,41,35,.4)}
+.hdr__cta{
+  display:inline-flex;align-items:center;gap:8px;
+  height:44px;padding:0 20px;border-radius:999px;
+  background:var(--pine);color:#F5F2E9;font-size:.82rem;font-weight:600;letter-spacing:-.01em;
+  transition:background .3s var(--ease),transform .3s var(--ease);white-space:nowrap;
+}
+.hdr__cta:hover{background:var(--pine-2);transform:translateY(-1px)}
+.burger{
+  display:none;width:38px;height:38px;border:0;background:transparent;cursor:pointer;
+  place-items:center;align-content:center;gap:4px;border-radius:999px;
+}
+.burger span{display:block;width:18px;height:1.6px;background:var(--pine);border-radius:2px;transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+.mmenu{
+  position:fixed;inset:0;z-index:55;background:rgba(12,29,24,.97);color:#EDF1EA;
+  padding:104px 28px 32px;display:flex;flex-direction:column;gap:2px;
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;
+}
+.mmenu.is-open{opacity:1;visibility:visible;transform:none}
+.mmenu a:not(.btn){
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.1);
+  font-family:var(--serif);font-size:1.18rem;font-weight:600;letter-spacing:-.02em;color:#F3EFE4;
+}
+.mmenu a:not(.btn) em{font-style:normal;font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;color:rgba(237,241,234,.4)}
+.mmenu .btn{margin-top:22px;background:var(--clay);color:#FFF6F0}
+body.no-scroll{overflow:hidden}
 
-/* ---------- 9. 제공 구성 ---------- */
-.compose{display:grid; grid-template-columns:.92fr 1.08fr; gap:clamp(24px,3vw,44px); align-items:stretch}
-.compose__card{
-  position:relative; overflow:hidden;
-  background:linear-gradient(160deg,#101A2E,#0B1424 60%,#080E1A);
-  color:var(--ivory); padding:clamp(30px,3.4vw,44px);
-  border:1px solid rgba(200,162,83,.35);
-  display:flex; flex-direction:column;
+/* ---------- 히어로 ---------- */
+.hero{position:relative;padding:clamp(26px,4vw,54px) 0 clamp(40px,5vw,70px);overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero__badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:7px 14px 7px 11px;border-radius:999px;
+  background:rgba(255,255,255,.72);border:1px solid var(--line);
+  font-size:.72rem;font-weight:600;color:var(--pine);letter-spacing:-.005em;
 }
-.compose__emblem{
-  position:absolute; right:-84px; bottom:-84px; width:340px; height:340px;
-  opacity:.10; pointer-events:none; color:var(--gold);
+.hero__badge i{width:6px;height:6px;background:var(--clay);border-radius:50%;display:block}
+.hero__badge em{font-style:normal;font-family:var(--serif);font-weight:500;color:var(--muted-2);letter-spacing:.06em;font-size:.68rem}
+.hero h1{
+  margin-top:clamp(16px,2vw,22px);
+  font-size:clamp(2.25rem,4.6vw,3.75rem);
+  font-weight:800;line-height:1.12;letter-spacing:-.055em;
 }
-.compose__tag{
-  display:inline-flex; align-self:flex-start; align-items:center; gap:8px;
-  font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-soft);
-  border:1px solid rgba(200,162,83,.4); padding:6px 12px;
+.hero h1 .s{font-family:var(--serif);font-weight:600;letter-spacing:-.03em}
+.hero h1 .clay{color:var(--clay)}
+.hero h1 .u{display:inline-block;position:relative;font-family:var(--serif);font-weight:600}
+.hero h1 .u::after{
+  content:"";position:absolute;left:0;right:0;bottom:.03em;height:.26em;
+  background:rgba(198,107,68,.15);z-index:-1;border-radius:3px;
 }
-.compose__card h3{margin-top:24px; font-family:var(--serif); font-size:clamp(1.35rem,2vw,1.72rem); font-weight:600; line-height:1.5; letter-spacing:-.02em}
-.compose__card > p{margin-top:12px; font-size:.83rem; line-height:1.8; color:rgba(250,248,243,.6); font-weight:300}
-.compose__sumlist{margin-top:auto; padding-top:28px; display:grid; gap:0}
-.compose__sumlist li{
-  display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:baseline;
-  padding:13px 0; border-top:1px solid rgba(200,162,83,.18); font-size:.85rem; color:rgba(250,248,243,.86);
+.hero__lead{
+  margin-top:clamp(16px,2vw,22px);max-width:34em;
+  font-size:clamp(.9rem,1.05vw,.98rem);line-height:1.9;color:var(--muted);font-weight:400;
 }
-.compose__sumlist li b{font-weight:500; color:#F7F2E6}
-.compose__sumlist li span{display:block; margin-top:3px; color:rgba(250,248,243,.5); font-size:.76rem; font-weight:300}
-.compose__sumlist li i{
-  font-style:normal; font-family:var(--serif); font-size:.68rem; color:var(--gold); letter-spacing:.14em;
+.hero__lead b{color:var(--ink);font-weight:600}
+.hero__actions{display:flex;align-items:center;gap:16px;margin-top:clamp(22px,3vw,32px);flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  background:var(--pine);color:#F5F2E9;font-size:.88rem;font-weight:600;letter-spacing:-.01em;
+  transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
 }
-.pages{display:grid; gap:0; border-top:1px solid var(--line-soft)}
-.pages li{
-  display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:start;
-  padding:26px 0; border-bottom:1px solid var(--line-soft);
+.btn:hover{background:var(--pine-2);transform:translateY(-2px);box-shadow:0 16px 30px -22px rgba(18,41,35,.9)}
+.btn--clay,.btn--gold{background:var(--clay)}
+.btn--clay:hover,.btn--gold:hover{background:var(--clay-deep)}
+.btn--navy{background:var(--pine)}
+.btn--ghost{background:transparent;border-color:var(--line-2);color:var(--pine)}
+.btn--ghost:hover{background:rgba(18,41,35,.05);box-shadow:none}
+.btn--sm{height:42px;padding:0 18px;font-size:.8rem}
+.btn--block{width:100%}
+.link-more{
+  display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;color:var(--pine);
+  border-bottom:1px solid rgba(18,41,35,.3);padding-bottom:3px;
 }
-.pages__no{
-  font-family:var(--serif); font-size:1.02rem; color:var(--gold-deep);
-  width:44px; height:44px; border:1px solid var(--line); border-radius:50%;
-  display:grid; place-items:center; letter-spacing:.02em; flex:none;
+.link-more:hover{color:var(--clay);border-color:var(--clay)}
+.hero__proof{
+  margin-top:clamp(24px,3vw,34px);display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);flex-wrap:wrap;
+  font-size:.74rem;color:var(--muted);
 }
-.pages h4{font-family:var(--serif); font-size:1.06rem; font-weight:600; letter-spacing:-.015em}
-.pages p{margin-top:6px; font-size:.85rem; line-height:1.75; color:var(--muted); font-weight:300}
-.compose__note{
-  grid-column:1 / -1; margin-top:8px; padding:20px 24px; background:var(--white);
-  border:1px solid var(--line-soft); display:flex; gap:14px; align-items:center;
-  font-size:.83rem; color:var(--ink-2); line-height:1.7;
-}
-.compose__note b{font-weight:500; color:var(--gold-deep); letter-spacing:.02em; white-space:nowrap}
+.hero__proof span{display:inline-flex;align-items:center;gap:7px}
+.hero__proof span::before{content:"";width:14px;height:1px;background:var(--muted-2)}
 
-/* ---------- 10. 샘플 ---------- */
-.gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(14px,2vw,26px)}
-.shot{
-  position:relative; display:block; width:100%; padding:0; border:0; background:none;
-  text-align:left; transition:transform .5s var(--ease);
+/* ---------- 위젯 카드 ---------- */
+.widget{
+  position:relative;background:var(--stone-3);
+  border:1px solid rgba(18,41,35,.08);border-radius:30px;
+  padding:20px;
+  box-shadow:0 40px 70px -52px rgba(18,41,35,.7),0 2px 0 rgba(255,255,255,.8) inset;
 }
-.shot__frame{
-  position:relative; overflow:hidden; background:var(--white); aspect-ratio:900/1273;
-  border:1px solid var(--line-soft); box-shadow:0 22px 40px -34px rgba(15,23,42,.55);
-  transition:box-shadow .5s var(--ease), border-color .5s var(--ease);
+.widget::before{
+  content:"";position:absolute;inset:-14px -14px auto auto;width:120px;height:120px;
+  background:radial-gradient(circle,rgba(198,107,68,.22),transparent 70%);
+  border-radius:50%;filter:blur(6px);z-index:-1;
 }
-.shot__frame img{width:100%; height:100%; object-fit:cover; object-position:top center}
-.shot__frame::after{
-  content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(11,20,36,.5));
-  opacity:0; transition:opacity .5s var(--ease);
+.widget__head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.widget__title{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--pine)}
+.widget__dot{width:7px;height:7px;border-radius:50%;background:#4E9E72;box-shadow:0 0 0 3px rgba(78,158,114,.16)}
+.widget__han{font-family:var(--serif);font-size:.68rem;letter-spacing:.18em;color:var(--muted-2)}
+.tabs{display:flex;gap:4px;margin-top:14px;padding:4px;background:rgba(18,41,35,.055);border-radius:12px}
+.tabs a,.tabs span{
+  flex:1;text-align:center;font-size:.72rem;font-weight:600;color:var(--muted);
+  padding:8px 4px;border-radius:9px;letter-spacing:-.01em;
 }
-.shot:hover{transform:translateY(-8px)}
-.shot:hover .shot__frame{box-shadow:0 30px 60px -34px rgba(15,23,42,.7); border-color:var(--line)}
-.shot:hover .shot__frame::after{opacity:1}
-.shot__zoom{
-  position:absolute; inset:auto 0 0 0; padding:16px; color:var(--ivory); font-size:.72rem;
-  letter-spacing:.22em; text-transform:uppercase; opacity:0; transform:translateY(6px);
-  transition:opacity .4s var(--ease), transform .4s var(--ease); z-index:2; text-align:center;
+.tabs a:hover{color:var(--pine)}
+.tabs .on{background:#FFFDF8;color:var(--pine);box-shadow:0 2px 6px -3px rgba(18,41,35,.4)}
+.widget__body{margin-top:16px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pillar{background:#FFFDF8;border:1px solid rgba(18,41,35,.07);border-radius:12px;padding:9px 6px;text-align:center}
+.pillar span{display:block;font-size:.56rem;letter-spacing:.1em;color:var(--muted-2);font-weight:600}
+.pillar b{display:block;font-family:var(--serif);font-size:1.02rem;font-weight:600;color:var(--pine);letter-spacing:.02em;margin-top:2px;line-height:1.25}
+.pillar em{display:block;font-style:normal;font-size:.54rem;color:var(--muted-2);margin-top:1px}
+.ohang{margin-top:14px;display:grid;gap:7px}
+.ohang div{display:grid;grid-template-columns:22px 1fr 54px;gap:8px;align-items:center;font-size:.62rem;color:var(--muted)}
+.ohang i{height:5px;border-radius:3px;display:block;background:linear-gradient(90deg,var(--clay) var(--w),rgba(18,41,35,.1) var(--w))}
+.ohang b{font-weight:600;color:var(--pine);text-align:right;font-size:.6rem;white-space:nowrap;letter-spacing:-.02em}
+.widget__row{
+  margin-top:14px;padding-top:14px;border-top:1px solid rgba(18,41,35,.1);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.shot:hover .shot__zoom{opacity:1; transform:none}
-.shot figcaption{margin-top:14px; font-size:.78rem; color:var(--muted); letter-spacing:.02em}
-.shot figcaption b{display:block; font-family:var(--serif); font-size:.9rem; color:var(--ink); font-weight:600; margin-bottom:2px}
-.gallery__hint{display:none; margin:-6px 0 18px; font-size:.75rem; letter-spacing:.02em; color:var(--muted-2)}
-.gallery__note{
-  margin-top:30px; font-size:.76rem; color:var(--muted-2); letter-spacing:.01em;
-  display:flex; align-items:center; gap:10px;
+.widget__row p{font-size:.68rem;color:var(--muted);line-height:1.5}
+.widget__row b{display:block;font-size:.86rem;font-weight:700;color:var(--pine);letter-spacing:-.02em}
+.widget__row .btn{height:38px;padding:0 14px;font-size:.72rem;white-space:nowrap}
+.widget__foot{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.widget__foot a{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 6px;border-radius:10px;background:rgba(18,41,35,.055);
+  font-size:.68rem;font-weight:600;color:var(--pine);transition:background .25s;
 }
-.gallery__note::before{content:""; width:5px; height:5px; border:1px solid var(--gold-deep); transform:rotate(45deg); flex:none}
+.widget__foot a:hover{background:rgba(18,41,35,.1)}
+.widget__foot em{font-style:normal;font-size:.54rem;background:var(--clay);color:#FFF;padding:1px 5px;border-radius:4px;letter-spacing:.04em}
 
-/* ---------- 11. 가격 ---------- */
-.plans{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,1.6vw,22px); align-items:stretch}
+/* ---------- 마퀴 ---------- */
+.marquee{background:var(--pine);color:#DCE4DA;overflow:hidden;padding:16px 0;margin-top:clamp(10px,2vw,24px)}
+.marquee__in{display:flex;gap:0;width:max-content;animation:slide 38s linear infinite}
+.marquee ul{display:flex;align-items:center}
+.marquee li{
+  display:flex;align-items:center;gap:clamp(18px,3vw,40px);padding-right:clamp(18px,3vw,40px);
+  font-family:var(--serif);font-size:.92rem;letter-spacing:.06em;white-space:nowrap;color:rgba(236,242,233,.86);
+}
+.marquee li::after{content:"◆";font-size:.42rem;color:var(--clay-2)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee__in{animation:none}}
+
+/* ---------- 섹션 ---------- */
+.sec{padding:clamp(52px,7vw,100px) 0}
+.sec--tight{padding-top:0}
+.sec__head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,60px);align-items:end}
+.sec__head h2{margin-top:14px;font-size:clamp(1.7rem,3.2vw,2.55rem);font-weight:800;line-height:1.2;letter-spacing:-.045em}
+.sec__head h2 .s{font-family:var(--serif);font-weight:600;letter-spacing:-.025em}
+.sec__head h2 .clay{color:var(--clay)}
+.sec__head p{font-size:.9rem;line-height:1.9;color:var(--muted);padding-bottom:6px}
+.sec__head p b{color:var(--ink);font-weight:600}
+
+/* ---------- 구성 카드 ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,18px);margin-top:clamp(28px,4vw,44px)}
+.card{
+  background:#FFFDF8;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,30px);display:block;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 26px 50px -44px rgba(18,41,35,.8);border-color:var(--line-2)}
+.card__ic{
+  width:46px;height:46px;border-radius:14px;background:rgba(18,41,35,.06);
+  display:grid;place-items:center;color:var(--pine);flex:none;margin-bottom:16px;
+}
+.card__ic svg{width:22px;height:22px}
+.card h3{font-size:1.02rem;font-weight:700;letter-spacing:-.03em}
+.card p{margin-top:6px;font-size:.83rem;line-height:1.8;color:var(--muted)}
+.card__tag{display:inline-block;margin-top:10px;font-size:.62rem;font-weight:600;letter-spacing:.08em;color:var(--clay);background:rgba(198,107,68,.1);padding:4px 9px;border-radius:6px}
+.card--wide{grid-column:1 / -1;background:var(--pine);color:#EDF1EA;border-color:var(--pine);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.card--wide .card__ic{grid-row:1;margin-bottom:0;background:rgba(255,255,255,.1);color:#F5F2E9}
+.card--wide p{color:rgba(237,241,234,.66)}
+.card--wide h3{color:#FAF8F1}
+.card--wide .card__tag{color:#F0C4AB;background:rgba(198,107,68,.2)}
+
+/* ---------- 5대 주제 ---------- */
+.topics{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.6vw,18px);margin-top:clamp(28px,4vw,44px)}
+.topic{grid-column:span 2;display:flex;flex-direction:column;position:relative}
+.topic:nth-child(4),.topic:nth-child(5){grid-column:span 3}
+.topic .card__ic{margin-bottom:14px}
+.topic__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.topic__no{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--clay);letter-spacing:.04em}
+.topic__en{font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
+.topic h3{font-size:clamp(1.05rem,1.5vw,1.18rem);font-weight:800;letter-spacing:-.035em}
+.topic p{margin-top:8px;font-size:.82rem;line-height:1.8;color:var(--muted)}
+.topic__go{
+  margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  font-size:.8rem;font-weight:700;color:var(--pine);border-bottom:1px solid rgba(18,41,35,.28);padding-bottom:2px;
+  transition:color .25s,border-color .25s;
+}
+.topic:hover .topic__go{color:var(--clay);border-color:var(--clay)}
+
+/* ---------- 판본 ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,18px);margin-top:clamp(28px,4vw,44px);align-items:stretch}
 .plan{
-  display:flex; flex-direction:column; background:var(--white);
-  border:1px solid var(--line-soft); padding:clamp(26px,2.6vw,36px);
-  position:relative; transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s;
+  display:flex;flex-direction:column;background:#FFFDF8;border:1px solid var(--line);
+  border-radius:24px;padding:clamp(20px,2.4vw,28px);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
 }
-.plan:hover{transform:translateY(-6px); box-shadow:0 34px 60px -44px rgba(15,23,42,.6); border-color:var(--line)}
-.plan__en{font-size:.6rem; letter-spacing:.34em; color:var(--gold-deep); text-transform:uppercase}
-.plan h3{margin-top:12px; font-family:var(--serif); font-size:1.36rem; font-weight:600; letter-spacing:-.02em}
-.plan__for{margin-top:6px; font-size:.8rem; color:var(--muted); font-weight:300}
-.plan__price{display:flex; align-items:baseline; gap:3px; margin-top:22px; padding-top:22px; border-top:1px solid var(--line-soft)}
-.plan__price .num{font-family:var(--serif); font-size:2.05rem; font-weight:600; letter-spacing:-.02em; line-height:1}
-.plan__price .won{font-size:.85rem; color:var(--muted); margin-left:2px}
-.plan__list{margin-top:22px; display:grid; gap:11px}
-.plan__list li{position:relative; padding-left:16px; font-size:.855rem; line-height:1.65; color:var(--ink-2)}
+.plan:hover{transform:translateY(-4px);box-shadow:0 30px 60px -50px rgba(18,41,35,.85)}
+.plan__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plan__en{font-size:.58rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}
+.plan__badge{font-size:.6rem;font-weight:700;letter-spacing:.02em;color:#FFF6F0;background:var(--clay);padding:4px 9px;border-radius:6px}
+.plan h3{margin-top:12px;font-size:1.3rem;font-weight:800;letter-spacing:-.04em}
+.plan__for{margin-top:2px;font-size:.78rem;color:var(--muted)}
+.plan__price{display:flex;align-items:baseline;gap:3px;margin-top:18px}
+.plan__price b{font-size:2.1rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+.plan__price span{font-size:.78rem;color:var(--muted);font-weight:500}
+.plan__list{margin-top:18px;display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.plan__list li{position:relative;padding-left:20px;font-size:.8rem;line-height:1.7;color:#33443B}
 .plan__list li::before{
-  content:""; position:absolute; left:0; top:.62em; width:5px; height:5px;
-  background:var(--gold); transform:rotate(45deg);
+  content:"";position:absolute;left:2px;top:.6em;width:9px;height:5px;
+  border-left:1.6px solid var(--clay);border-bottom:1.6px solid var(--clay);transform:rotate(-45deg);
 }
-.plan__list li em{font-style:normal; color:var(--muted-2); font-size:.78rem}
-.plan__spec{margin-top:24px; padding-top:18px; border-top:1px dashed var(--line-soft); display:grid; gap:9px}
-.plan__spec div{display:flex; justify-content:space-between; font-size:.78rem; gap:10px}
+.plan__spec{margin-top:16px;display:grid;gap:6px}
+.plan__spec div{display:flex;justify-content:space-between;font-size:.74rem}
 .plan__spec dt{color:var(--muted-2)}
-.plan__spec dd{color:var(--ink-2); font-weight:500}
-.plan__cta{margin-top:auto; padding-top:26px}
+.plan__spec dd{font-weight:600;color:var(--pine)}
+.plan__cta{margin-top:auto;padding-top:20px}
 .plan__cta .btn{width:100%}
+.plan--pick{background:var(--pine);border-color:var(--pine);color:#EDF1EA;box-shadow:0 34px 60px -44px rgba(18,41,35,.85)}
+.plan--pick h3{color:#FAF8F1}
+.plan--pick .plan__for{color:rgba(237,241,234,.6)}
+.plan--pick .plan__price b{color:#FAF8F1}
+.plan--pick .plan__price span{color:rgba(237,241,234,.6)}
+.plan--pick .plan__list{border-top-color:rgba(255,255,255,.14)}
+.plan--pick .plan__list li{color:rgba(237,241,234,.82)}
+.plan--pick .plan__list li::before{border-color:var(--clay-2)}
+.plan--pick .plan__spec dt{color:rgba(237,241,234,.5)}
+.plan--pick .plan__spec dd{color:#EDF1EA}
+.plan--pick .btn{background:var(--clay)}
+.plan--pick .btn:hover{background:var(--clay-deep)}
+.plans__note{margin-top:18px;font-size:.72rem;color:var(--muted-2);text-align:center;line-height:1.8}
 
-.plan--featured{
-  background:linear-gradient(165deg,#111C31,#0B1424 62%,#0A1120);
-  border-color:rgba(200,162,83,.5); color:var(--ivory);
-  box-shadow:0 40px 70px -50px rgba(11,20,36,.95);
+/* ---------- 무료 (그린 패널) ---------- */
+.free{background:var(--pine);color:#EDF1EA;border-radius:36px;padding:clamp(26px,4.4vw,56px);position:relative;overflow:hidden}
+.free::before{content:"";position:absolute;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(198,107,68,.28),transparent 65%)}
+.free__head{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(16px,3vw,40px);align-items:end}
+.free__head h2{margin-top:14px;font-size:clamp(1.6rem,2.9vw,2.3rem);font-weight:800;line-height:1.24;letter-spacing:-.045em;color:#FAF8F1}
+.free__head h2 .s{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+.free__head p{font-size:.86rem;line-height:1.85;color:rgba(237,241,234,.62)}
+.free__head .label{color:rgba(237,241,234,.5)}
+.free__head .label i{background:var(--clay-2)}
+.free__grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,16px);margin-top:clamp(24px,3.4vw,38px)}
+.mini{
+  display:flex;flex-direction:column;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;padding:clamp(18px,2.4vw,26px);position:relative;overflow:hidden;
+  transition:background .3s var(--ease),border-color .3s;
 }
-.plan--featured:hover{border-color:rgba(200,162,83,.8)}
-.plan--featured h3{color:#FBF8F1}
-.plan--featured .plan__for{color:rgba(250,248,243,.55)}
-.plan--featured .plan__price{border-top-color:rgba(200,162,83,.28)}
-.plan--featured .plan__price .num{color:var(--gold-soft)}
-.plan--featured .plan__price .won{color:rgba(250,248,243,.5)}
-.plan--featured .plan__list li{color:rgba(250,248,243,.82)}
-.plan--featured .plan__list li em{color:rgba(250,248,243,.45)}
-.plan--featured .plan__spec{border-top-color:rgba(200,162,83,.22)}
-.plan--featured .plan__spec dt{color:rgba(250,248,243,.45)}
-.plan--featured .plan__spec dd{color:#F2ECDF}
-.plan__badge{
-  position:absolute; top:0; right:22px; transform:translateY(-50%);
-  background:linear-gradient(135deg,#E4CC92,var(--gold)); color:#1B1508;
-  font-size:.62rem; font-weight:600; letter-spacing:.2em; padding:7px 14px;
-}
-.plans__note{margin-top:28px; font-size:.76rem; color:var(--muted-2); line-height:1.8; text-align:center}
+.mini:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.mini__no{font-family:var(--serif);font-size:.8rem;letter-spacing:.16em;color:var(--clay-2)}
+.mini__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mini__free{font-size:.56rem;font-weight:700;letter-spacing:.1em;color:#FFF6F0;background:rgba(198,107,68,.9);padding:3px 7px;border-radius:5px}
+.mini h3{margin-top:12px;font-size:clamp(1.06rem,1.7vw,1.24rem);font-weight:700;letter-spacing:-.03em;color:#FAF8F1;display:flex;align-items:center;gap:8px}
+.mini p{margin-top:6px;font-size:.78rem;line-height:1.8;color:rgba(237,241,234,.62)}
+.mini__go{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:600;color:#F3C4AC;align-self:flex-start}
+.mini__go span{transition:transform .3s var(--ease)}
+.mini:hover .mini__go span{transform:translateX(4px)}
+.mini__web{display:inline-block;margin-top:6px;font-size:.68rem;color:rgba(237,241,234,.5);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.mini__web:hover{color:#F3C4AC}
+.mini--tarot{padding-right:clamp(88px,11vw,150px)}
+.free__foot{position:relative;margin-top:16px;font-size:.68rem;color:rgba(237,241,234,.42);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* ---------- 12. 절차 ---------- */
-.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:0; counter-reset:s}
-.steps li{position:relative; padding:0 clamp(14px,2vw,30px) 0 0}
-.steps li:last-child{padding-right:0}
-.steps__top{display:flex; align-items:center; gap:12px; padding-bottom:22px; border-bottom:1px solid var(--line-soft); position:relative}
-.steps__top::after{content:""; position:absolute; left:0; bottom:-1px; width:34px; height:1px; background:var(--gold)}
-.steps__no{
-  font-family:var(--serif); font-size:.9rem; color:var(--gold-deep); letter-spacing:.06em;
+/* CSS 카드 팬 (미니타로) */
+.cardfan{position:absolute;right:-14px;bottom:-6px;width:132px;height:104px;pointer-events:none}
+.cardfan i{
+  position:absolute;left:50%;bottom:0;width:52px;height:82px;border-radius:8px;
+  background:linear-gradient(160deg,#FBEFE2,#EFD9C4);border:1px solid rgba(18,41,35,.18);
+  box-shadow:0 12px 22px -14px rgba(0,0,0,.55);display:grid;place-items:center;
+  font-family:var(--serif);font-style:normal;font-size:.84rem;color:var(--clay);
 }
-.steps h3{margin-top:20px; font-family:var(--serif); font-size:1.1rem; font-weight:600; letter-spacing:-.015em}
-.steps p{margin-top:8px; font-size:.84rem; line-height:1.8; color:var(--muted); font-weight:300}
-.steps .tag{
-  display:inline-block; margin-top:14px; font-size:.68rem; letter-spacing:.12em;
-  color:var(--gold-deep); border:1px solid var(--line); padding:4px 10px;
-}
+.cardfan i:nth-child(1){transform:translateX(-50%) rotate(-18deg) translate(-26px,2px)}
+.cardfan i:nth-child(2){transform:translateX(-50%) rotate(0deg);z-index:2;background:linear-gradient(160deg,#FFF8EE,#F3E3CF);border-color:rgba(198,107,68,.4)}
+.cardfan i:nth-child(3){transform:translateX(-50%) rotate(18deg) translate(26px,2px)}
 
-/* 인용 밴드 */
-.band{
-  margin-top:clamp(50px,6vw,84px); padding-block:clamp(48px,6vw,72px);
-  background:linear-gradient(150deg,#101A2E,#0B1424 55%,#080E1A); color:var(--ivory);
-  position:relative; overflow:hidden; border-top:1px solid rgba(200,162,83,.22); border-bottom:1px solid rgba(200,162,83,.22);
-  text-align:center;
-}
-.band .inner{width:min(760px,100% - 48px); margin-inline:auto; position:relative; z-index:1}
-.band blockquote{margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(1.15rem,2.1vw,1.62rem); line-height:1.8; letter-spacing:-.015em; color:#F5EFE2}
-.band blockquote em{font-style:normal; color:var(--gold-soft)}
-.band figcaption{margin-top:18px; font-size:.66rem; letter-spacing:.32em; color:rgba(200,162,83,.7); text-transform:uppercase}
+/* ---------- 절차 ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,20px);margin-top:clamp(26px,3.6vw,40px)}
+.step{border-top:2px solid var(--pine);padding-top:16px}
+.step__no{font-size:.62rem;font-weight:700;letter-spacing:.18em;color:var(--clay)}
+.step h3{margin-top:8px;font-size:1rem;font-weight:700;letter-spacing:-.03em}
+.step p{margin-top:6px;font-size:.78rem;line-height:1.8;color:var(--muted)}
+.step__tag{display:inline-block;margin-top:10px;font-size:.62rem;font-weight:600;color:var(--pine);background:rgba(18,41,35,.07);padding:3px 8px;border-radius:5px}
 
-/* ---------- 13. FAQ ---------- */
-.faq{display:grid; grid-template-columns:.72fr 1.28fr; gap:clamp(24px,4vw,64px); align-items:start}
-.faq__side h2{margin-top:18px; font-family:var(--serif); font-size:clamp(1.6rem,2.4vw,2.1rem); font-weight:600; line-height:1.45; letter-spacing:-.025em}
-.faq__side p{margin-top:16px; font-size:.88rem; line-height:1.85; color:var(--muted); font-weight:300}
-.faq__side .mail{display:inline-flex; align-items:center; gap:8px; margin-top:26px; font-size:.85rem; color:var(--gold-deep); border-bottom:1px solid var(--line); padding-bottom:3px}
-.faq__cta{
-  margin-top:44px; padding:24px 26px; background:var(--white);
-  border:1px solid var(--line-soft); border-top:2px solid var(--gold);
-  display:grid; gap:14px; justify-items:start;
+/* ---------- 샘플 갤러리 ---------- */
+.gallery__hint{margin-top:clamp(20px,3vw,30px);font-size:.74rem;color:var(--muted-2)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,18px);margin-top:12px}
+.shot{
+  display:block;background:none;border:0;padding:0;text-align:left;cursor:zoom-in;min-width:0;
+  transition:transform .35s var(--ease);
 }
-.faq__cta p{margin-top:0; font-family:var(--serif); font-size:.96rem; line-height:1.7; color:var(--ink-2); letter-spacing:-.01em}
-.faq__list{border-top:1px solid var(--line-soft)}
-.faq__item{border-bottom:1px solid var(--line-soft)}
+.shot:hover{transform:translateY(-3px)}
+.shot__frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#FFFDF8;box-shadow:0 24px 44px -38px rgba(18,41,35,.7)}
+.shot__frame img{width:100%;height:auto;display:block}
+.shot__zoom{
+  position:absolute;right:10px;bottom:10px;font-size:.6rem;font-weight:600;letter-spacing:.02em;
+  background:rgba(18,41,35,.82);color:#F5F2E9;padding:5px 10px;border-radius:999px;
+  opacity:0;transition:opacity .25s;
+}
+.shot:hover .shot__zoom,.shot:focus-visible .shot__zoom{opacity:1}
+.shot figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:10px;padding:0 2px}
+.shot figcaption b{font-size:.82rem;font-weight:700;letter-spacing:-.02em;color:var(--pine)}
+.shot figcaption span{font-size:.66rem;color:var(--muted-2)}
+.gallery__note{margin-top:16px;font-size:.7rem;line-height:1.8;color:var(--muted-2)}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,60px);align-items:start}
+.faq__side h2{margin-top:14px;font-size:clamp(1.6rem,2.9vw,2.3rem);font-weight:800;line-height:1.24;letter-spacing:-.045em}
+.faq__side h2 .s{font-family:var(--serif);font-weight:600}
+.faq__side>p{margin-top:14px;font-size:.86rem;line-height:1.85;color:var(--muted)}
+.mail{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.84rem;font-weight:600;color:var(--pine);border-bottom:1px solid rgba(18,41,35,.3);padding-bottom:3px}
+.mail:hover{color:var(--clay);border-color:var(--clay)}
+.faq__cta{margin-top:26px;padding:20px 22px;border-radius:20px;background:var(--pine);color:#EDF1EA}
+.faq__cta p{font-family:var(--serif);font-size:.92rem;line-height:1.7;color:rgba(237,241,234,.82)}
+.faq__cta .btn{margin-top:14px}
+.faq__list{display:grid;gap:10px}
+.faq__item{background:#FFFDF8;border:1px solid var(--line);border-radius:16px;padding:0 20px;transition:border-color .25s}
+.faq__item[open]{border-color:var(--line-2)}
 .faq__item summary{
-  display:flex; align-items:flex-start; gap:18px; padding:24px 0; cursor:pointer; list-style:none;
-  font-size:.95rem; font-weight:500; color:var(--ink); transition:color .3s var(--ease);
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:17px 0;font-size:.9rem;font-weight:600;letter-spacing:-.02em;color:var(--pine);
 }
 .faq__item summary::-webkit-details-marker{display:none}
-.faq__item summary:hover{color:var(--gold-deep)}
-.faq__item summary .q{flex:1; line-height:1.65}
-.faq__item summary .ic{
-  flex:none; width:22px; height:22px; position:relative; margin-top:2px;
-}
-.faq__item summary .ic::before,.faq__item summary .ic::after{
-  content:""; position:absolute; background:var(--gold-deep); transition:transform .35s var(--ease), opacity .3s;
-}
-.faq__item summary .ic::before{left:0; right:0; top:10px; height:1px}
-.faq__item summary .ic::after{top:0; bottom:0; left:10px; width:1px}
-.faq__item[open] summary .ic::after{transform:scaleY(0); opacity:0}
-.faq__item .a{padding:0 40px 26px 0; font-size:.88rem; line-height:1.9; color:var(--muted); font-weight:300}
-.faq__item .a b{color:var(--ink-2); font-weight:500}
+.faq__item .ic{position:relative;width:18px;height:18px;flex:none}
+.faq__item .ic::before,.faq__item .ic::after{content:"";position:absolute;left:50%;top:50%;background:var(--clay);border-radius:2px;transition:transform .25s}
+.faq__item .ic::before{width:12px;height:1.6px;transform:translate(-50%,-50%)}
+.faq__item .ic::after{width:1.6px;height:12px;transform:translate(-50%,-50%)}
+.faq__item[open] .ic::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq__item .a{padding:14px 0 18px;border-top:1px solid var(--line);font-size:.82rem;line-height:1.85;color:var(--muted)}
+.faq__item .a b{color:var(--ink);font-weight:600}
 
-/* ---------- 14. 의뢰 ---------- */
-.order{display:grid; grid-template-columns:.82fr 1.18fr; gap:clamp(28px,4vw,60px); align-items:start}
-.order__side .eyebrow{margin-bottom:0}
-.order__side h2{margin-top:18px; font-family:var(--serif); font-size:clamp(1.6rem,2.5vw,2.2rem); font-weight:600; line-height:1.45; letter-spacing:-.025em}
-.order__side > p{margin-top:16px; font-size:.9rem; line-height:1.9; color:var(--muted); font-weight:300}
-.order__check{margin-top:32px; display:grid; gap:0; border-top:1px solid var(--line-soft)}
-.order__check li{
-  display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:baseline;
-  padding:15px 0; border-bottom:1px solid var(--line-soft); font-size:.87rem; color:var(--ink-2);
-}
-.order__check li span{font-size:.76rem; color:var(--muted-2); display:block; margin-top:2px; font-weight:300}
-.order__check li i{
-  font-style:normal; width:6px; height:6px; border:1px solid var(--gold-deep); transform:rotate(45deg) translateY(-1px);
-}
-.order__kmong{
-  margin-top:32px; padding:24px; background:var(--navy); color:var(--ivory);
-  border:1px solid rgba(200,162,83,.35); display:grid; gap:14px;
-}
-.order__kmong p{font-size:.82rem; line-height:1.75; color:rgba(250,248,243,.65); font-weight:300}
-.order__kmong .btn{align-self:start}
+/* ---------- 의뢰 폼 ---------- */
+.order{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,56px);align-items:start}
+.order__side h2{margin-top:14px;font-size:clamp(1.6rem,2.9vw,2.3rem);font-weight:800;line-height:1.24;letter-spacing:-.045em}
+.order__side h2 .s{font-family:var(--serif);font-weight:600}
+.order__side>p{margin-top:14px;font-size:.86rem;line-height:1.85;color:var(--muted)}
+.order__check{margin-top:22px;display:grid;gap:10px}
+.order__check li{display:flex;align-items:flex-start;gap:10px;font-size:.82rem;line-height:1.65;color:#33443B}
+.order__check i{width:6px;height:6px;border-radius:50%;background:var(--clay);margin-top:.55em;flex:none}
+.order__check li span{color:var(--muted-2);font-size:.72rem}
+.order__pay{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.order__pay-t{font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+.paychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.paychips li{font-size:.68rem;font-weight:500;color:#33443B;border:1px solid var(--line);background:rgba(255,255,255,.5);border-radius:999px;padding:4px 10px}
+.order__pay-n{margin-top:12px;font-size:.74rem;line-height:1.8;color:var(--muted)}
+.order__pay-ov{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:.72rem;color:var(--muted-2)}
+.soon{font-size:.56rem;font-weight:700;letter-spacing:.06em;color:#FFF6F0;background:var(--clay);padding:2px 6px;border-radius:5px;white-space:nowrap}
+.soon--line{background:rgba(198,107,68,.12);color:var(--clay)}
 
-.form{
-  background:var(--white); border:1px solid var(--line); padding:clamp(26px,3vw,40px);
-  box-shadow:0 40px 70px -60px rgba(15,23,42,.75); position:relative;
-}
-.form__head{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--line-soft)}
-.form__head h3{font-family:var(--serif); font-size:1.22rem; font-weight:600; letter-spacing:-.02em}
-.form__tag{
-  font-size:.6rem; letter-spacing:.2em; color:var(--gold-deep); border:1px solid var(--line); padding:5px 10px; white-space:nowrap;
-}
-.form__body{margin-top:24px; display:grid; gap:20px}
-.form__row{display:grid; gap:20px}
+.form{background:#FFFDF8;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.6vw,32px);box-shadow:0 40px 70px -56px rgba(18,41,35,.6)}
+.form__head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.form__head h3{font-size:1.12rem;font-weight:800;letter-spacing:-.03em}
+.form__tag{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;color:var(--muted);font-weight:500}
+.ft__ic{width:14px;height:14px;color:var(--clay)}
+.form__body{margin-top:20px;display:grid;gap:16px}
+.form__prefill{font-size:.76rem;line-height:1.7;color:var(--ink);background:#F6F1E4;border:1px solid var(--line-2);border-radius:12px;padding:11px 14px}
+.form__row{display:grid;gap:16px}
 .form__row--2{grid-template-columns:1fr 1fr}
-.field{display:grid; gap:8px}
-.field > label{font-size:.78rem; font-weight:500; letter-spacing:.02em; color:var(--ink-2)}
-.field > label .req{color:var(--gold-deep); margin-left:2px}
-.field > label .hint{font-weight:300; color:var(--muted-2); margin-left:6px; font-size:.72rem; letter-spacing:0}
+.field{display:grid;gap:7px;min-width:0}
+.field>label{font-size:.76rem;font-weight:600;color:#2C3B33;letter-spacing:-.01em}
+.req{color:var(--clay)}
+.hint{font-weight:400;color:var(--muted-2);font-size:.68rem;margin-left:4px}
 .input,.select,.textarea{
-  width:100%; font:inherit; font-size:.9rem; color:var(--ink);
-  background:#FEFCF7; border:1px solid var(--line-strong); border-radius:2px;
-  padding:12px 14px; transition:border-color .3s var(--ease), box-shadow .3s var(--ease), background .3s;
-  appearance:none; -webkit-appearance:none;
+  width:100%;font:inherit;font-size:.84rem;color:var(--ink);background:#FBFAF5;
+  border:1px solid var(--line-2);border-radius:12px;padding:11px 13px;outline:none;
+  transition:border-color .2s,box-shadow .2s;
 }
-.input::placeholder,.textarea::placeholder{color:#A9A79F}
-.input:focus,.select:focus,.textarea:focus{
-  outline:none; border-color:var(--gold); background:#fff;
-  box-shadow:0 0 0 3px rgba(200,162,83,.16);
-}
-.input[aria-invalid="true"]{border-color:#B4513F; background:#FCF5F3}
-.select{
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.2 6 6.4 11 1.2' fill='none' stroke='%239A7832' stroke-width='1.2'/></svg>");
-  background-repeat:no-repeat; background-position:right 14px center; padding-right:38px;
-}
-.textarea{min-height:96px; resize:vertical; line-height:1.7}
-.err{font-size:.72rem; color:#B4513F; min-height:0}
+.input::placeholder,.textarea::placeholder{color:var(--muted-2);opacity:.8}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--clay);box-shadow:0 0 0 3px rgba(198,107,68,.14)}
+.input[aria-invalid="true"],.select[aria-invalid="true"],.textarea[aria-invalid="true"]{border-color:#B4513F;background:#FCF5F3}
+.select.is-flash{border-color:var(--clay);box-shadow:0 0 0 3px rgba(198,107,68,.22)}
+.select{padding-right:34px}
+.textarea{min-height:112px;resize:vertical;line-height:1.7}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:rgba(18,41,35,.055);padding:4px;border-radius:12px}
+.seg__opt{position:relative;display:block;cursor:pointer}
+.seg__opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg__opt span{display:block;text-align:center;font-size:.8rem;font-weight:600;color:var(--muted);padding:8px 6px;border-radius:9px;transition:background .2s,color .2s,box-shadow .2s}
+.seg__opt input:checked + span{background:#FFFDF8;color:var(--pine);box-shadow:0 2px 6px -3px rgba(18,41,35,.4)}
+.seg__opt input:focus-visible + span{outline:2px solid var(--clay);outline-offset:2px}
+.seg[aria-invalid="true"]{box-shadow:0 0 0 1px #B4513F}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:.76rem;line-height:1.7;color:var(--muted);cursor:pointer}
+.check input{margin-top:.3em;accent-color:var(--clay);flex:none;width:15px;height:15px}
+.check b{color:var(--ink);font-weight:600}
+.err{font-size:.7rem;line-height:1.5;color:#B4513F;margin:0}
 .err:empty{display:none}
-.formok{display:grid; gap:8px; padding:18px 20px; background:#FBF7EC; border:1px solid rgba(200,162,83,.45); border-left:3px solid var(--gold-deep)}
-.formok[hidden]{display:none}
-.formok b{font-family:var(--serif); font-size:.98rem; font-weight:600; color:var(--ink); letter-spacing:-.01em}
-.formok p{font-size:.78rem; line-height:1.75; color:var(--muted); font-weight:300}
-.formok--err{background:#FCF5F3; border-color:rgba(180,81,63,.4); border-left-color:#B4513F}
-.formok--err b{color:#8E3A2B}
-.formok--err p{color:#8A564B}
-.formok__again{margin-top:2px; justify-self:start; font-size:.74rem; color:var(--gold-deep); border-bottom:1px solid rgba(200,162,83,.5); padding-bottom:2px; cursor:pointer; background:none; font-family:inherit}
-.paybtn[disabled]{opacity:.55; cursor:default; transform:none !important; box-shadow:none}
-
-.seg{display:inline-flex; border:1px solid var(--line-strong); border-radius:2px; overflow:hidden; background:#FEFCF7}
-.seg__opt{position:relative}
-.seg__opt input{position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; margin:0}
-.seg__opt span{
-  display:block; padding:10px 22px; font-size:.84rem; color:var(--muted);
-  transition:background .3s var(--ease), color .3s var(--ease);
-}
-.seg__opt + .seg__opt span{border-left:1px solid var(--line-strong)}
-.seg__opt input:checked + span{background:var(--navy); color:var(--ivory)}
-.seg__opt input:focus-visible + span{outline:2px solid var(--gold); outline-offset:-2px}
-
-.check{display:flex; align-items:flex-start; gap:10px; font-size:.8rem; color:var(--muted); line-height:1.65; cursor:pointer}
-.check input{
-  appearance:none; -webkit-appearance:none; width:16px; height:16px; flex:none; margin-top:3px;
-  border:1px solid var(--line-strong); border-radius:2px; background:#FEFCF7; position:relative; cursor:pointer;
-}
-.check input:checked{background:var(--navy); border-color:var(--navy)}
-.check input:checked::after{
-  content:""; position:absolute; left:5px; top:1.5px; width:4px; height:8px;
-  border:solid var(--gold-soft); border-width:0 1.5px 1.5px 0; transform:rotate(42deg);
-}
-.check b{color:var(--ink-2); font-weight:500}
-.form__foot{margin-top:26px; padding-top:22px; border-top:1px solid var(--line-soft); display:grid; gap:14px}
-.form__note{font-size:.72rem; line-height:1.7; color:var(--muted-2)}
-.hidden{display:none !important}
-
-/* ---------- 15. 푸터 ---------- */
-.ft{background:linear-gradient(170deg,#0B1424,#070D18); color:rgba(250,248,243,.7); padding-top:clamp(48px,5vw,72px)}
-.ft__top{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; padding-bottom:44px; border-bottom:1px solid rgba(200,162,83,.16)}
-.ft__brand{display:flex; align-items:center; gap:16px; color:var(--ivory)}
-.ft__brand .brand__mark{width:46px; height:46px}
-.ft__brand b{font-family:var(--serif); font-size:1.15rem; font-weight:600; display:block; letter-spacing:.02em}
-.ft__brand span{font-size:.58rem; letter-spacing:.34em; opacity:.55}
-.ft__tag{margin-top:20px; font-size:.82rem; line-height:1.85; color:rgba(250,248,243,.5); font-weight:300; max-width:32em}
-.ft h4{font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; font-weight:500}
-.ft__links{display:grid; gap:11px}
-.ft__links a{font-size:.85rem; color:rgba(250,248,243,.68); transition:color .3s var(--ease)}
-.ft__links a:hover{color:var(--gold-soft)}
-.ft__mail{font-family:var(--serif); font-size:1.02rem; color:var(--gold-soft); letter-spacing:.01em; border-bottom:1px solid rgba(200,162,83,.35); padding-bottom:3px; display:inline-block}
-.ft__disc{margin-top:34px; padding:24px 0 0; border-top:1px solid rgba(200,162,83,.12); display:grid; gap:7px; font-size:.72rem; line-height:1.8; color:rgba(250,248,243,.38); font-weight:300}
-.ft__bottom{
-  display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap;
-  padding:24px 0 30px; font-size:.7rem; letter-spacing:.04em; color:rgba(250,248,243,.3);
-}
-.ft__bottom .mark{color:var(--gold); letter-spacing:.28em; font-size:.6rem; opacity:.75}
-
-/* ---------- 16. 라이트박스 / 모달 ---------- */
-.lb{
-  position:fixed; inset:0; z-index:150; display:grid; place-items:center;
-  background:rgba(7,13,24,.94); padding:clamp(16px,4vw,48px);
-  opacity:0; visibility:hidden; transition:opacity .35s var(--ease), visibility .35s;
-}
-.lb.is-open{opacity:1; visibility:visible}
-.lb img{
-  max-height:84vh; width:auto; max-width:100%; border:1px solid rgba(200,162,83,.4);
-  box-shadow:0 40px 100px -40px #000; background:#fff;
-}
-.lb__cap{margin-top:18px; text-align:center; font-size:.78rem; letter-spacing:.18em; color:rgba(250,248,243,.6); text-transform:uppercase}
-.lb__close,.lb__nav{
-  position:absolute; background:transparent; border:1px solid rgba(200,162,83,.45);
-  color:var(--gold-soft); width:46px; height:46px; display:grid; place-items:center; border-radius:50%;
-  transition:background .3s var(--ease), border-color .3s;
-}
-.lb__close:hover,.lb__nav:hover{background:rgba(200,162,83,.14); border-color:var(--gold)}
-.lb__close{top:26px; right:26px}
-.lb__nav--prev{left:26px; top:50%; transform:translateY(-50%)}
-.lb__nav--next{right:26px; top:50%; transform:translateY(-50%)}
-
-.modal{
-  position:fixed; inset:0; z-index:160; display:grid; place-items:center; padding:24px;
-  background:rgba(7,13,24,.7); backdrop-filter:blur(4px);
-  opacity:0; visibility:hidden; transition:opacity .3s var(--ease), visibility .3s;
-}
-.modal.is-open{opacity:1; visibility:visible}
-.modal__panel{
-  width:min(480px,100%); background:var(--ivory); padding:38px 34px 30px; text-align:center;
-  border:1px solid var(--line); transform:translateY(10px); transition:transform .35s var(--ease);
-  box-shadow:0 40px 90px -40px #000;
-}
-.modal.is-open .modal__panel{transform:none}
-.modal__panel .em{width:44px; height:44px; margin:0 auto 18px}
-.modal__panel h3{font-family:var(--serif); font-size:1.3rem; font-weight:600; letter-spacing:-.02em}
-.modal__panel p{margin-top:12px; font-size:.86rem; line-height:1.8; color:var(--muted); font-weight:300}
-.modal__panel .acts{margin-top:26px; display:grid; gap:10px}
-
-/* ---------- 17. 반응형 ---------- */
-@media (max-width:1080px){
-  .hero__in{grid-template-columns:1fr .8fr; gap:36px}
-  .hero__points{grid-template-columns:1fr; gap:0; border-top:0}
-  .hero__points li{padding:12px 0; border-bottom:1px solid rgba(200,162,83,.16)}
-  .hero__points li + li{padding-left:0; border-left:0}
-  .hero__points b{font-size:.88rem}
-  .trust__in{grid-template-columns:repeat(2,1fr)}
-  .trust__in > div:nth-child(3){border-left:0; padding-left:0}
-  .trust__in > div:nth-child(n+3){border-top:1px solid rgba(200,162,83,.16)}
-  .compose{grid-template-columns:1fr}
-  .gallery{grid-template-columns:repeat(2,1fr); gap:22px}
-  .steps{grid-template-columns:repeat(2,1fr); row-gap:34px}
-  .steps li{padding-right:26px}
-  .faq,.order{grid-template-columns:1fr}
-  .ft__top{grid-template-columns:1fr 1fr}
-}
-@media (max-width:860px){
-  .nav{display:none}
-  .burger{display:block}
-  .hdr__in{height:70px}
-  .hero{padding-top:118px; padding-bottom:70px; min-height:auto}
-  .hero__in{grid-template-columns:1fr; gap:48px}
-  .hero__visual{padding-inline:8px; margin-top:4px}
-  .stack{width:min(300px,82%)}
-  .hero__seal{right:0; bottom:-22px; width:74px; height:74px}
-  .hero__seal i{font-size:1.15rem}
-  .hero__scroll{display:none}
-  .hero__frame{inset:12px}
-  .sec-head{grid-template-columns:1fr; gap:16px; align-items:start}
-  .fit{grid-template-columns:1fr}
-  .fit li:nth-child(even){padding-left:0; border-left:0}
-  .fit li{padding-right:0}
-  .plans{grid-template-columns:1fr; gap:16px}
-  .plan--featured{order:-1}
-  .quote-band{grid-template-columns:1fr; align-items:start; gap:12px; padding:26px 26px}
-  .form__row--2{grid-template-columns:1fr}
-}
-@media (max-width:620px){
-  .wrap,.hdr__in{width:calc(100% - 36px)}
-  .section{padding-block:56px}
-  .hero__title{font-size:clamp(1.85rem,7.4vw,2.4rem); line-height:1.46}
-  .hero__lead{font-size:.9rem}
-  .hero__actions .btn{flex:1}
-  .gallery{
-    display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
-    margin-inline:-18px; padding:0 36px 6px; scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-  }
-  .gallery::-webkit-scrollbar{display:none}
-  .shot{flex:0 0 76%; scroll-snap-align:center; transform:none !important}
-  .shot:first-child{scroll-snap-align:start}
-  .shot:last-child{scroll-snap-align:end}
-  .shot__frame{box-shadow:0 18px 34px -30px rgba(15,23,42,.6)}
-  .gallery__hint{display:block}
-  .gallery__note{display:block}
-  .steps{grid-template-columns:1fr; row-gap:30px}
-  .ft__top{grid-template-columns:1fr; gap:34px}
-  .compose__card{padding:26px}
-  .compose__note{flex-direction:column; align-items:flex-start; gap:6px}
-  .pages li{gap:16px}
-  .pages__no{width:36px; height:36px; font-size:.9rem}
-  .band .inner{width:calc(100% - 36px)}
-  .lb__close{top:14px; right:14px}
-  .lb__nav--prev{left:10px}
-  .lb__nav--next{right:10px}
-}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
-  [data-reveal]{opacity:1; transform:none}
-}
-
-/* ==========================================================================
-   18. 언어 전환 / 결제 / 약관 (jieumdang upgrade)
-   ========================================================================== */
-
-/* ---------- 18.1 헤더 언어 전환 ---------- */
-.nav{margin-left:auto}
-.lang{
-  display:flex; align-items:center; flex:none; padding:2px;
-  border:1px solid rgba(200,162,83,.42); border-radius:2px;
-  transition:border-color .4s var(--ease);
-}
-.lang__btn{
-  background:transparent; border:0; padding:6px 9px; line-height:1;
-  font-family:var(--sans); font-size:.62rem; font-weight:500; letter-spacing:.16em;
-  color:rgba(250,248,243,.6); transition:color .3s var(--ease), background .3s var(--ease);
-}
-.lang__btn + .lang__btn{border-left:1px solid rgba(200,162,83,.22)}
-.lang__btn:hover{color:var(--ivory)}
-.lang__btn.is-on{
-  color:#1B1508;
-  background:linear-gradient(135deg,#E4CC92 0%,var(--gold) 60%,#C09A48 100%);
-}
-.hdr.is-solid .lang{border-color:rgba(154,120,50,.30)}
-.hdr.is-solid .lang__btn{color:rgba(26,32,48,.52)}
-.hdr.is-solid .lang__btn + .lang__btn{border-left-color:rgba(26,32,48,.12)}
-.hdr.is-solid .lang__btn:hover{color:var(--ink)}
-.hdr.is-solid .lang__btn.is-on{color:#1B1508}
-
-/* ---------- 18.2 결제 ---------- */
-.form__tag{display:inline-flex; align-items:center; gap:6px}
-.ft__ic{width:12px; height:12px; flex:none; color:var(--gold-deep)}
-
-.order__pay{
-  margin-top:32px; padding:22px 24px; background:var(--white);
-  border:1px solid var(--line-soft); border-left:2px solid var(--gold);
-}
-.order__pay-t{font-family:var(--serif); font-size:.95rem; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
-.paychips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
-.paychips li{
-  font-size:.68rem; letter-spacing:.03em; color:var(--ink-2);
-  border:1px solid var(--line-soft); background:var(--ivory); padding:4px 9px;
-}
-.order__pay-n{margin-top:14px; font-size:.76rem; line-height:1.75; color:var(--muted); font-weight:300}
-
-.pay__title{font-size:.74rem; font-weight:500; letter-spacing:.06em; color:var(--ink-2); margin-bottom:12px}
-.pay__btns{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.formok{background:#F1F5EF;border:1px solid rgba(18,41,35,.18);border-radius:14px;padding:16px 18px;font-size:.8rem;line-height:1.75}
+.formok b{display:block;font-size:.9rem;font-weight:700;color:var(--pine);margin-bottom:4px}
+.formok p{color:var(--muted)}
+.formok--err{background:#FBF1EC;border-color:rgba(180,81,63,.3)}
+.formok--err b{color:#9A4534}
+.formok__again{display:inline-block;margin-top:8px;font-size:.76rem;font-weight:600;color:var(--pine);border:0;border-bottom:1px solid var(--line-2);background:none;padding:0 0 2px;cursor:pointer}
+.form__foot{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:14px}
+.pay__title{font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);margin-bottom:8px}
+.pay__btns{display:grid;gap:8px}
 .paybtn{
-  display:flex; align-items:center; gap:12px; padding:15px 16px; min-height:68px;
-  border:1px solid var(--line-strong); border-radius:2px; background:#FEFCF7;
-  text-align:left; transition:transform .3s var(--ease), box-shadow .3s var(--ease),
-             background .3s var(--ease), border-color .3s var(--ease);
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:14px;
+  border:1px solid var(--line-2);background:#FFFDF8;padding:11px 14px;cursor:pointer;color:var(--pine);
+  transition:background .25s,border-color .25s,transform .25s;
 }
-.paybtn__ic{width:22px; height:22px; flex:none; color:var(--gold-deep)}
-.paybtn__tx{display:flex; flex-direction:column; gap:3px; min-width:0}
-.paybtn__tx b{font-family:var(--serif); font-size:.9rem; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
-.paybtn__tx span{font-size:.68rem; letter-spacing:.02em; color:var(--muted-2); line-height:1.4}
-.paybtn--gold{
-  background:linear-gradient(135deg,#E4CC92 0%,var(--gold) 46%,#B9913F 100%);
-  border-color:transparent;
-  box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 10px 26px -16px rgba(200,162,83,.95);
-}
-.paybtn--gold .paybtn__ic{color:#2A2007}
-.paybtn--gold .paybtn__tx b{color:#1B1508}
-.paybtn--gold .paybtn__tx span{color:rgba(27,21,8,.6)}
-.paybtn:hover{transform:translateY(-2px); box-shadow:0 16px 32px -22px rgba(15,23,42,.7)}
-.paybtn--line:hover{background:#fff; border-color:var(--gold)}
-.pay__note{margin-top:12px; font-size:.7rem; line-height:1.65; color:var(--muted-2); letter-spacing:.01em}
-.pay__note::before{content:""; display:inline-block; width:4px; height:4px; margin-right:7px; vertical-align:middle;
-  border:1px solid var(--gold-deep); transform:rotate(45deg)}
+.paybtn:hover{transform:translateY(-1px)}
+.paybtn--gold{background:var(--pine);border-color:var(--pine);color:#F5F2E9}
+.paybtn--gold:hover{background:var(--pine-2)}
+.paybtn--line:hover{border-color:var(--pine);background:#F7F5EF}
+.paybtn[disabled]{opacity:.7;cursor:default;transform:none}
+.paybtn__ic{width:20px;height:20px;flex:none}
+.paybtn__tx{display:grid;gap:1px;min-width:0}
+.paybtn__tx b{font-size:.84rem;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.paybtn__tx>span{font-size:.7rem;opacity:.72}
+.pay__note,.form__note{font-size:.68rem;line-height:1.8;color:var(--muted-2)}
 
-/* '준비 중' 상태 배지 */
-.soon{
-  display:inline-block; margin-left:6px; padding:2px 6px; vertical-align:1px;
-  font-family:var(--sans); font-size:.56rem; font-weight:500; letter-spacing:.06em; line-height:1.5;
-  color:#2A2007; border:1px solid rgba(27,21,8,.42); border-radius:2px; white-space:nowrap;
+/* ---------- 푸터 ---------- */
+.ft{background:var(--pine);color:#DCE4DA;margin-top:clamp(20px,3vw,40px);border-radius:36px 36px 0 0;padding:clamp(34px,4.6vw,56px) 0 26px}
+.ft__top{display:grid;grid-template-columns:1.5fr .9fr .9fr 1.2fr;gap:clamp(20px,3vw,40px)}
+.ft__word{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;letter-spacing:-.045em;color:#FAF8F1;line-height:1}
+.ft__word b{font-weight:inherit}
+.ft__word span{font-family:var(--serif);font-size:.9rem;font-weight:500;letter-spacing:.14em;color:rgba(237,241,234,.45);margin-left:8px;vertical-align:middle}
+.ft p{margin-top:14px;font-size:.78rem;line-height:1.85;color:rgba(237,241,234,.52);max-width:26em}
+.ft h4{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,241,234,.4);margin-bottom:12px}
+.ft ul{display:grid;gap:8px;font-size:.78rem;color:rgba(237,241,234,.78)}
+.ft ul a:hover{color:#F3C4AC}
+.ft dl{display:grid;gap:6px;font-size:.74rem;color:rgba(237,241,234,.5)}
+.ft dl div{display:flex;gap:8px}
+.ft dt{min-width:76px;color:rgba(237,241,234,.34)}
+.ft dd{color:rgba(237,241,234,.72)}
+.ft dd a:hover{color:#F3C4AC}
+.ft__paym{margin-top:10px;font-size:.66rem !important;color:rgba(237,241,234,.4) !important;max-width:none !important}
+.ft__legal{margin-top:clamp(22px,3vw,32px);padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;gap:8px 18px;flex-wrap:wrap}
+.ft__lnk{background:none;border:0;padding:0;font-size:.72rem;color:rgba(237,241,234,.72);cursor:pointer;text-decoration:none;letter-spacing:-.01em}
+.ft__lnk:hover{color:#F3C4AC}
+.ft__lnk.is-key{color:#F3C4AC;font-weight:600}
+.ft__disc{margin-top:12px;display:grid;gap:4px}
+.ft__disc p{font-size:.66rem;line-height:1.75;color:rgba(237,241,234,.42);max-width:none;margin:0}
+.ft__bottom{
+  margin-top:clamp(20px,2.6vw,30px);padding-top:16px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:.64rem;color:rgba(237,241,234,.4);letter-spacing:.04em;
 }
-.paybtn--gold .soon{background:rgba(255,253,248,.5); border-color:rgba(27,21,8,.28)}
-.soon--line{color:var(--gold-deep); border-color:rgba(154,120,50,.45); margin-left:0}
-.order__pay-ov{margin-top:10px; display:flex; align-items:center; gap:7px;
-  font-size:.74rem; color:var(--muted); font-weight:300}
-.order__pay-ov .soon{margin-left:0}
-.paybtn__tx b .soon{font-family:var(--sans); font-weight:500}
+.ft__bottom em{font-style:normal;font-family:var(--serif);letter-spacing:.18em;color:rgba(237,241,234,.55)}
 
-.paysum{margin-top:20px; display:grid; border-top:1px solid var(--line-soft); text-align:left}
-.paysum div{display:flex; align-items:baseline; justify-content:space-between; gap:14px;
-  padding:10px 0; border-bottom:1px solid var(--line-soft); font-size:.8rem}
-.paysum dt{color:var(--muted-2); flex:none}
-.paysum dd{margin:0; font-weight:500; color:var(--ink); text-align:right}
+/* ---------- 라이트박스 ---------- */
+.lb{
+  position:fixed;inset:0;z-index:120;background:rgba(8,18,15,.93);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  opacity:0;transition:opacity .3s var(--ease);
+}
+.lb.is-open{opacity:1}
+.lb>div{max-width:min(920px,94vw);text-align:center}
+.lb img{max-width:min(900px,92vw);max-height:80vh;margin-inline:auto;border-radius:8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);background:#fff}
+.lb__cap{margin-top:12px;color:#EDF1EA;font-size:.76rem;letter-spacing:.01em}
+.lb__close,.lb__nav{
+  position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);color:#F5F2E9;cursor:pointer;font-size:1rem;line-height:1;
+  display:grid;place-items:center;transition:background .2s;
+}
+.lb__close:hover,.lb__nav:hover{background:rgba(255,255,255,.18)}
+.lb__close{top:16px;right:18px}
+.lb__nav--prev{left:14px;top:50%;transform:translateY(-50%)}
+.lb__nav--next{right:14px;top:50%;transform:translateY(-50%)}
 
-/* ---------- 18.3 푸터 사업자 정보 / 약관 ---------- */
-.ft__top{grid-template-columns:1.2fr .6fr .78fr 1.18fr; gap:clamp(22px,2.8vw,42px)}
-.biz{display:grid; gap:7px; margin:0}
-.biz div{display:grid; grid-template-columns:auto 1fr; gap:8px; font-size:.74rem; line-height:1.55}
-.biz dt{color:rgba(250,248,243,.4); white-space:nowrap}
-.biz dd{margin:0; color:rgba(250,248,243,.72)}
-.biz dd a{color:var(--gold-soft); border-bottom:1px solid rgba(200,162,83,.35)}
-.ft__paym{margin-top:14px; font-size:.7rem; line-height:1.65; color:rgba(250,248,243,.4)}
-.ft__legal{
-  display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px;
-  padding:20px 0 0;
+/* ---------- 모달 ---------- */
+.modal{
+  position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;
+  background:rgba(8,18,15,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  opacity:0;transition:opacity .25s var(--ease);
 }
-.ft__lnk{
-  background:none; border:0; padding:0; font-family:var(--sans);
-  font-size:.78rem; letter-spacing:.02em; color:rgba(250,248,243,.62);
-  border-bottom:1px solid transparent; transition:color .3s var(--ease), border-color .3s var(--ease);
+.modal.is-open{opacity:1}
+.modal__panel{
+  background:#FFFDF8;border-radius:24px;padding:clamp(22px,3vw,34px);width:min(520px,100%);
+  max-height:88vh;overflow:auto;box-shadow:0 50px 90px -40px rgba(8,18,15,.7);
 }
-.ft__lnk:hover{color:var(--gold-soft); border-bottom-color:rgba(200,162,83,.5)}
-.ft__lnk.is-key{color:var(--ivory); font-weight:500}
-.ft__disc{margin-top:20px; padding-top:0; border-top:0}
-
-/* ---------- 18.4 약관 모달 ---------- */
-.modal__panel--doc{
-  width:min(760px,100%); padding:0; text-align:left; background:var(--ivory);
-  display:flex; flex-direction:column; max-height:88vh; overflow:hidden;
-}
-.doc__head{
-  display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:20px 28px; border-bottom:1px solid var(--line-soft); background:var(--white); flex:none;
-}
-.doc__head h3{font-family:var(--serif); font-size:1.06rem; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
-.doc__close{
-  width:34px; height:34px; flex:none; border:1px solid var(--line-soft); border-radius:50%;
-  background:transparent; color:var(--muted); font-size:.86rem; line-height:1;
-  display:grid; place-items:center; transition:border-color .3s, color .3s;
-}
-.doc__close:hover{border-color:var(--gold); color:var(--ink)}
-.doc__body{
-  padding:22px 28px; overflow-y:auto; font-size:.82rem; line-height:1.85;
-  color:var(--ink-2); font-weight:300; overscroll-behavior:contain;
-}
-.doc__body h4{
-  font-family:var(--serif); font-size:.92rem; font-weight:600; color:var(--ink);
-  margin:22px 0 7px; letter-spacing:-.01em;
-}
+.modal__panel h3{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:var(--pine)}
+.modal__panel>p{margin-top:10px;font-size:.82rem;line-height:1.85;color:var(--muted)}
+.modal__panel>p b{color:var(--ink);font-weight:600}
+.paysum{display:grid;gap:6px;background:#F6F1E4;border-radius:14px;padding:14px 16px;margin:16px 0;font-size:.8rem}
+.paysum div{display:flex;justify-content:space-between;gap:12px}
+.paysum dt{color:var(--muted)}
+.paysum dd{font-weight:600;color:var(--pine);text-align:right}
+.modal .acts{display:grid;gap:8px;margin-top:8px}
+.modal__panel--doc{width:min(780px,100%);height:min(780px,88vh);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.doc__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.doc__head h3{font-size:1.08rem}
+.doc__close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:#FFFDF8;color:var(--pine);cursor:pointer;line-height:1}
+.doc__close:hover{background:#F6F1E4}
+.doc__body{padding:20px 24px;overflow:auto;font-size:.82rem;line-height:1.85;color:#33443B}
+.doc__body h4{margin:16px 0 4px;font-size:.86rem;font-weight:700;color:var(--pine);letter-spacing:-.02em}
 .doc__body h4:first-child{margin-top:0}
-.doc__body p{margin:0 0 9px}
-.doc__body ul{margin:2px 0 10px; display:grid; gap:4px}
-.doc__body li{position:relative; padding-left:13px}
-.doc__body li::before{
-  content:""; position:absolute; left:0; top:.75em; width:4px; height:4px;
-  background:var(--gold); transform:rotate(45deg);
-}
-.doc__body b{color:var(--ink); font-weight:500}
-.doc__foot{
-  padding:13px 28px 18px; font-size:.7rem; color:var(--muted-2);
-  border-top:1px solid var(--line-soft); background:var(--white); flex:none;
-}
+.doc__body p{margin:0 0 6px}
+.doc__body ul{padding-left:18px;list-style:disc;margin:0 0 6px}
+.doc__body li{margin-bottom:2px}
+.doc__foot{padding:12px 24px;border-top:1px solid var(--line);font-size:.66rem;color:var(--muted-2)}
 
-/* ---------- 18.5 언어별 활자 보정 ---------- */
-html[lang="ja"] body{letter-spacing:0; word-break:normal; line-break:strict}
-html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3,html[lang="ja"] h4{letter-spacing:0}
-html[lang="ja"] .hero__title{font-size:clamp(1.9rem,3.05vw,2.7rem); line-height:1.5}
-html[lang="en"] body{letter-spacing:0; word-break:normal; line-height:1.7}
-html[lang="en"] .hero__title{font-size:clamp(2rem,3.7vw,3.2rem); line-height:1.22; letter-spacing:-.02em}
-html[lang="en"] .hero__lead{line-height:1.75}
-html[lang="en"] .sec-head h2,html[lang="en"] .faq__side h2,html[lang="en"] .order__side h2{line-height:1.28}
-html[lang="en"] .hero__title .accent{white-space:normal}
-html[lang="ja"] .hero__title .accent{white-space:normal}
-
-/* ---------- 18.6 반응형 보정 ---------- */
+/* ---------- 반응형 ---------- */
 @media (max-width:1080px){
-  .ft__top{grid-template-columns:1fr 1fr; gap:32px 40px}
-  .pay__btns{gap:10px}
-  .paybtn{padding:14px 14px; min-height:64px}
-  .paybtn__tx b{font-size:.86rem}
+  .nav{display:none}
+  .burger{display:grid}
+  .hero__grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px}
+  .ft__top{grid-template-columns:1.4fr 1fr 1fr}
+  .ft__top>div:last-child{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+  .ft__top>div:last-child h4{grid-column:1 / -1}
+  .faq,.order{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}
 }
-@media (max-width:860px){
-  .hdr__in{gap:12px}
-  .brand{margin-right:auto}
-  .lang{margin-left:auto; padding:1px}
-  .lang__btn{padding:6px 7px; font-size:.58rem; letter-spacing:.1em}
-  .pay__btns{grid-template-columns:1fr}
-  .paybtn{min-height:0}
+@media (max-width:900px){
+  .hero__grid{grid-template-columns:1fr;gap:32px}
+  .widget{max-width:440px}
+  .sec__head{grid-template-columns:1fr;gap:12px}
+  .cards{grid-template-columns:1fr}
+  .topics{grid-template-columns:1fr 1fr}
+  .topic,.topic:nth-child(4),.topic:nth-child(5){grid-column:auto}
+  .topic:nth-child(5){grid-column:1 / -1}
+  .plans{grid-template-columns:1fr}
+  .plan--pick{order:-1}
+  .free__head{grid-template-columns:1fr;gap:12px}
+  .free__grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad) 10px;-webkit-overflow-scrolling:touch}
+  .shot{flex:0 0 66%;scroll-snap-align:start}
+  .faq,.order{grid-template-columns:1fr;gap:26px}
+  .ft__top{grid-template-columns:1fr 1fr}
+  .ft__top>div:last-child{grid-column:auto;display:block}
+  .ft__top>div:last-child h4{margin-top:18px}
 }
-@media (max-width:620px){
-  .hdr__in{gap:8px}
-  .brand__mark{width:32px; height:32px}
-  .brand__name b{font-size:.96rem}
-  .brand__name span{font-size:.47rem; letter-spacing:.2em}
-  .lang__btn{padding:5px 6px; font-size:.55rem; letter-spacing:.06em}
-  .burger{width:40px; height:40px}
-  .burger span{left:10px; right:10px}
-  .ft__top{grid-template-columns:1fr}
-  .doc__head,.doc__body,.doc__foot{padding-inline:20px}
-  .doc__body{font-size:.8rem; padding-block:18px}
-  .order__pay{padding:18px 18px}
-  .paybtn__tx b .soon{display:inline-block; margin-left:4px; font-size:.52rem; padding:1px 5px}
+@media (max-width:640px){
+  body{font-size:15px}
+  html{scroll-padding-top:84px}
+  .hdr{padding-top:10px}
+  .hdr__pill{height:56px;padding:0 8px 0 14px;gap:8px}
+  .brand__mark{width:28px;height:28px;border-radius:9px;font-size:.9rem}
+  .brand__txt b{font-size:.88rem}
+  .brand__txt span{display:none}
+  .hdr__cta{display:none}
+  .lang__btn{padding:5px 7px;font-size:.62rem}
+  .hero{padding-top:22px}
+  .hero h1{font-size:clamp(2rem,9vw,2.6rem);line-height:1.16;letter-spacing:-.05em}
+  .hero__lead{font-size:.87rem;line-height:1.85}
+  .hero__actions{gap:10px}
+  .hero__actions .btn{flex:1 1 100%;height:48px;padding:0 16px;font-size:.82rem}
+  .hero__actions .link-more{flex:0 0 auto;margin-top:2px;font-size:.8rem}
+  .hero__proof{gap:10px 16px;font-size:.68rem}
+  .widget{max-width:none;border-radius:24px;padding:16px}
+  .pillar b{font-size:.92rem}
+  .sec{padding:44px 0}
+  .sec__head h2{font-size:clamp(1.5rem,6.6vw,1.9rem)}
+  .sec__head p{font-size:.84rem}
+  .card{border-radius:20px;padding:20px}
+  .card__ic{width:40px;height:40px;border-radius:12px}
+  .card h3{font-size:.96rem}
+  .topic h3{font-size:1rem}
+  .topics{grid-template-columns:1fr}
+  .topic:nth-child(5){grid-column:auto}
+  .plan{border-radius:20px;padding:20px}
+  .plan__price b{font-size:1.86rem}
+  .free{border-radius:26px;padding:24px 20px}
+  .free__head h2{font-size:1.5rem}
+  .mini{border-radius:18px;padding:18px}
+  .mini--tarot{padding-right:112px}
+  .cardfan{transform:scale(.8);transform-origin:right bottom;right:-8px;bottom:-4px}
+  .steps{grid-template-columns:1fr 1fr;gap:14px}
+  .shot{flex:0 0 76%}
+  .form{border-radius:20px;padding:18px 16px}
+  .form__row--2{grid-template-columns:1fr}
+  .ft{border-radius:26px 26px 0 0}
+  .ft__top{grid-template-columns:1fr 1fr;gap:24px}
+  .ft__top>div:last-child{grid-column:1 / -1}
+  .ft__top>div:last-child h4{margin-top:0}
+  .ft dd{overflow-wrap:anywhere}
+  .ft__word{font-size:1.5rem}
+  .ft__bottom{font-size:.6rem;line-height:1.7}
+  .lb__nav--prev{left:6px}
+  .lb__nav--next{right:6px}
 }
-@media (max-width:430px){
-  .form__head{display:grid; gap:10px; justify-items:start}
-  .form__tag{font-size:.56rem}
-}
-
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">본문으로 건너뛰기</a>
 
-<!-- 엠블럼 심볼 정의 -->
+<!-- 아이콘 심볼 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="emblem" viewBox="0 0 200 200">
-      <circle class="ring" cx="100" cy="100" r="94" fill="none" stroke="#C8A253" stroke-width="1.4"/>
-      <circle cx="100" cy="100" r="86" fill="none" stroke="#C8A253" stroke-width=".6" opacity=".55"/>
-      <g stroke="#C8A253" stroke-width="1.2" opacity=".9">
-        <line x1="100" y1="8" x2="100" y2="18"/><line x1="100" y1="182" x2="100" y2="192"/>
-        <line x1="8" y1="100" x2="18" y2="100"/><line x1="182" y1="100" x2="192" y2="100"/>
-        <line x1="35" y1="35" x2="42" y2="42"/><line x1="158" y1="158" x2="165" y2="165"/>
-        <line x1="165" y1="35" x2="158" y2="42"/><line x1="42" y1="158" x2="35" y2="165"/>
-        <line x1="65" y1="13" x2="69" y2="23"/><line x1="135" y1="13" x2="131" y2="23"/>
-        <line x1="65" y1="187" x2="69" y2="177"/><line x1="135" y1="187" x2="131" y2="177"/>
-        <line x1="13" y1="65" x2="23" y2="69"/><line x1="13" y1="135" x2="23" y2="131"/>
-        <line x1="177" y1="65" x2="187" y2="69"/><line x1="177" y1="135" x2="187" y2="131"/>
-      </g>
-      <path d="M100 6 L106 22 H94 Z" fill="#C8A253"/>
-      <path d="M100 194 L106 178 H94 Z" fill="#C8A253"/>
-      <circle class="disc" cx="100" cy="100" r="64" fill="#FAF8F3"/>
-      <path d="M100 46 a40 40 0 0 1 0 80 a20 20 0 0 1 0 -40 a20 20 0 0 0 0 -40 z" fill="#C8A253"/>
-      <circle cx="100" cy="66" r="6.5" fill="#C8A253"/>
-      <circle cx="100" cy="134" r="6.5" fill="#FAF8F3"/>
-    </symbol>
-    <symbol id="emblem-wm" viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1"/>
-      <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/>
-      <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1"/>
-      <g stroke="currentColor" stroke-width=".9">
-        <line x1="100" y1="8" x2="100" y2="18"/><line x1="100" y1="182" x2="100" y2="192"/>
-        <line x1="8" y1="100" x2="18" y2="100"/><line x1="182" y1="100" x2="192" y2="100"/>
-        <line x1="35" y1="35" x2="42" y2="42"/><line x1="158" y1="158" x2="165" y2="165"/>
-        <line x1="165" y1="35" x2="158" y2="42"/><line x1="42" y1="158" x2="35" y2="165"/>
-      </g>
-      <circle cx="100" cy="100" r="42" fill="none" stroke="currentColor" stroke-width=".8"/>
+    <symbol id="ic-lock" viewBox="0 0 24 24">
+      <rect x="4.5" y="10" width="15" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M8 10V7.6a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="12" cy="15" r="1.2" fill="currentColor"/>
     </symbol>
     <symbol id="ic-card" viewBox="0 0 24 24">
       <rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/>
       <path d="M2 9.5h20" stroke="currentColor" stroke-width="1.3"/>
       <path d="M5.5 15h4" stroke="currentColor" stroke-width="1.3"/>
-    </symbol>
-    <symbol id="ic-lock" viewBox="0 0 24 24">
-      <rect x="4.5" y="10" width="15" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
-      <path d="M8 10V7.6a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.3"/>
-      <circle cx="12" cy="15" r="1.2" fill="currentColor"/>
     </symbol>
     <symbol id="ic-bag" viewBox="0 0 24 24">
       <path d="M5 8h14l-1 12H6L5 8z" fill="none" stroke="currentColor" stroke-width="1.3"/>
@@ -1032,632 +729,699 @@ html[lang="ja"] .hero__title .accent{white-space:normal}
   </defs>
 </svg>
 
-<!-- ============ 헤더 ============ -->
+<!-- ================= 헤더 ================= -->
 <header class="hdr" id="hdr">
-  <div class="hdr__in">
+  <div class="hdr__pill">
     <a class="brand" href="#top" data-t-aria="brand.aria">
-      <svg class="brand__mark" aria-hidden="true"><use href="#emblem"/></svg>
-      <span class="brand__name">
-        <b data-t="brand.name">지음당</b>
-        <span data-t="brand.sub">知音堂 · JIEUMDANG</span>
-      </span>
+      <span class="brand__mark" aria-hidden="true">知</span>
+      <span class="brand__txt"><b data-t="brand.name">지음당</b><span data-t="brand.sub">知音堂</span></span>
     </a>
-
     <nav class="nav" data-t-aria="nav.aria">
-      <a class="nav__link" href="#service" data-t="nav.service">서비스 소개</a>
-      <a class="nav__link" href="#sample" data-t="nav.sample">샘플 미리보기</a>
-      <a class="nav__link" href="#pricing" data-t="nav.pricing">가격 안내</a>
-      <a class="nav__link" href="#faq" data-t="nav.faq">자주 묻는 질문</a>
-      <a class="btn btn--gold btn--sm" href="#order" data-t="nav.cta">의뢰하기</a>
+      <a class="nav__link" href="#topic-newyear" data-t="nav.t1">신년운세</a>
+      <a class="nav__link" href="#topic-life" data-t="nav.t2">평생·대운</a>
+      <a class="nav__link" href="#topic-love" data-t="nav.t3">연애·궁합</a>
+      <a class="nav__link" href="#topic-money" data-t="nav.t4">재물·사업</a>
+      <a class="nav__link" href="#topic-study" data-t="nav.t5">학업·진학</a>
     </nav>
-
-    <!-- 언어 전환 KR / JP / EN -->
-    <div class="lang" role="group" data-t-aria="lang.aria">
-      <button class="lang__btn is-on" type="button" data-lang-btn="ko" lang="ko" aria-pressed="true">KR</button>
-      <button class="lang__btn" type="button" data-lang-btn="ja" lang="ja" aria-pressed="false">JP</button>
-      <button class="lang__btn" type="button" data-lang-btn="en" lang="en" aria-pressed="false">EN</button>
+    <div class="hdr__right">
+      <div class="lang" role="group" data-t-aria="lang.aria">
+        <button class="lang__btn is-on" type="button" data-lang-btn="ko" lang="ko" aria-pressed="true">KR</button>
+        <button class="lang__btn" type="button" data-lang-btn="ja" lang="ja" aria-pressed="false">JP</button>
+        <button class="lang__btn" type="button" data-lang-btn="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="hdr__cta" href="#order"><span data-t="nav.cta">리포트 의뢰</span> <span aria-hidden="true">→</span></a>
+      <button class="burger" id="burger" data-t-aria="nav.menuOpen" aria-expanded="false" aria-controls="mmenu" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-
-    <button class="burger" id="burger" data-t-aria="nav.menuOpen" aria-expanded="false" aria-controls="mmenu">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </header>
 
 <div class="mmenu" id="mmenu" aria-hidden="true">
-  <a href="#service"><span data-t="nav.service">서비스 소개</span> <em>01</em></a>
-  <a href="#sample"><span data-t="nav.sample">샘플 미리보기</span> <em>02</em></a>
-  <a href="#pricing"><span data-t="nav.pricing">가격 안내</span> <em>03</em></a>
-  <a href="#faq"><span data-t="nav.faq">자주 묻는 질문</span> <em>04</em></a>
-  <a class="btn btn--gold" href="#order" data-t="mm.cta">리포트 의뢰하기</a>
+  <a href="#topic-newyear"><span data-t="nav.t1">신년운세</span> <em>01</em></a>
+  <a href="#topic-life"><span data-t="nav.t2">평생·대운</span> <em>02</em></a>
+  <a href="#topic-love"><span data-t="nav.t3">연애·궁합</span> <em>03</em></a>
+  <a href="#topic-money"><span data-t="nav.t4">재물·사업</span> <em>04</em></a>
+  <a href="#topic-study"><span data-t="nav.t5">학업·진학</span> <em>05</em></a>
+  <a href="#plans"><span data-t="nav.plans">가격 안내</span> <em>06</em></a>
+  <a href="#faq"><span data-t="nav.faq">자주 묻는 질문</span> <em>07</em></a>
+  <a class="btn" href="#order" data-t="mm.cta">리포트 의뢰하기</a>
 </div>
 
 <main id="main">
 
-  <!-- ============ 히어로 ============ -->
-  <section class="hero" id="top">
-    <div class="hero__noise" aria-hidden="true"></div>
-    <div class="hero__frame" aria-hidden="true"></div>
-
-    <div class="wrap hero__in">
-      <div class="hero__copy">
-        <p class="hero__eyebrow" data-t="hero.eyebrow">2027 丁未年 · 新年運勢</p>
-        <h1 class="hero__title" data-th="hero.title">
-          정미년, 나에게 맞는<br>
-          <span class="accent">한 해의 사주풀이</span><span class="thin">.</span>
-        </h1>
-        <p class="hero__lead" data-t="hero.lead">
-          만세력으로 세운 사주 원국 위에 2027년 정미년(丁未年)의 기운을 겹쳐 읽습니다.
-          1장 요약과 4페이지 상세, 두 장의 종이에 한 해의 흐름을 담아 드립니다.
-        </p>
-        <ul class="hero__points">
-          <li><b data-t="hero.p1b">만세력 교차 검증</b><span data-t="hero.p1s">절기 기준으로 원국을 두 번 확인</span></li>
-          <li><b data-t="hero.p2b">1장 요약 + 4페이지</b><span data-t="hero.p2s">핵심은 한 장, 근거는 네 페이지</span></li>
-          <li><b data-t="hero.p3b">AI 분석 + 수작업 검수</b><span data-t="hero.p3s">초안은 AI, 판단과 문장은 사람이</span></li>
-        </ul>
-        <div class="hero__actions">
-          <a class="btn btn--gold" href="#sample" data-t="hero.cta1">샘플 미리보기</a>
-          <a class="btn btn--ghost" href="#order"><span data-t="hero.cta2">리포트 의뢰하기</span> <span class="arw">→</span></a>
-        </div>
-        <p class="hero__note" data-t="hero.note">샘플 속 인물(김서연)은 상품 소개용 가상 인물입니다</p>
+<!-- ================= 히어로 ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <span class="hero__badge"><i></i><span data-t="hero.badge">2027 정미년 사주 리포트</span> <em data-t="hero.badgeEm">PDF · A4</em></span>
+      <h1 data-th="hero.title">2027년의 흐름을,<br><span class="u clay">내 사주</span>로 먼저.</h1>
+      <p class="hero__lead" data-th="hero.lead">만세력으로 세운 원국 위에 정미년(丁未年)의 기운을 얹어 읽습니다. <b>한 장의 요약</b>과 <b>네다섯 쪽의 근거</b>를, 신년운세부터 평생 대운·궁합·재물·학업까지 다섯 주제의 리포트로.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#topics"><span data-t="hero.cta1">리포트 보기</span> <span aria-hidden="true">→</span></a>
+        <a class="link-more" href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener" data-t="hero.cta2">무료 미니사주 먼저 해보기</a>
       </div>
-
-      <div class="hero__visual">
-        <div class="stack">
-          <figure class="sheet--front"><img src="assets/img/sample-cover.png" data-t-alt="hero.imgAlt" alt="2027 정미년 신년운세 사주 리포트 표지 샘플"></figure>
-        </div>
-        <div class="hero__seal" aria-hidden="true">
-          <div>
-            <i>丁<br>未</i>
-            <em>2027</em>
-          </div>
-        </div>
+      <div class="hero__proof">
+        <span data-t="hero.proof1">절기 기준 만세력</span>
+        <span data-t="hero.proof2">AI 초안 + 사람 검수</span>
+        <span data-t="hero.proof3">라이트 12시간 ~ 1일</span>
       </div>
     </div>
-    <a class="hero__scroll" href="#service" data-t-aria="hero.scrollAria" aria-label="아래로 스크롤">SCROLL</a>
-  </section>
 
-  <!-- ============ 신뢰 스트립 ============ -->
-  <div class="trust">
-    <div class="wrap trust__in">
-      <div><b data-t="trust.1b">절기 기준 만세력</b><span data-t="trust.1s">연·월·일·시 간지를 절기로 산출</span></div>
-      <div><b data-t="trust.2b">삼주·사주 모두</b><span data-t="trust.2s">태어난 시간을 몰라도 풀이 가능</span></div>
-      <div><b data-t="trust.3b">A4 PDF · 4페이지</b><span data-t="trust.3s">1장 요약 리포트 함께 제공</span></div>
-      <div><b data-t="trust.4b">작업 기간 12시간~1일</b><span data-t="trust.4s">정보를 받은 날부터 계산</span></div>
+    <aside class="widget" data-t-aria="w.aria" aria-label="지음당 사주 위젯 미리보기">
+      <div class="widget__head">
+        <span class="widget__title"><span class="widget__dot"></span><span data-t="w.title">지음당 위젯</span></span>
+        <span class="widget__han" data-t="w.han">知音堂 · 2027</span>
+      </div>
+      <div class="tabs">
+        <a href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener" data-t="w.tab1">미니사주</a>
+        <a href="minitarot/" data-t="w.tab2">미니타로</a>
+        <span class="on" data-t="w.tab3">2027 리포트</span>
+      </div>
+      <div class="widget__body">
+        <div class="pillars">
+          <div class="pillar"><span data-t="w.p1">년주</span><b>壬申</b><em data-t="w.e1">임신</em></div>
+          <div class="pillar"><span data-t="w.p2">월주</span><b>戊申</b><em data-t="w.e2">무신</em></div>
+          <div class="pillar"><span data-t="w.p3">일주</span><b>乙丑</b><em data-t="w.e3">을축</em></div>
+          <div class="pillar"><span data-t="w.p4">시주</span><b>未詳</b><em data-t="w.e4">삼주</em></div>
+        </div>
+        <div class="ohang">
+          <div><span>木</span><i style="--w:17%"></i><b>1 · 17%</b></div>
+          <div><span>火</span><i style="--w:2%"></i><b>0 · 0%</b></div>
+          <div><span>土</span><i style="--w:33%"></i><b>2 · 33%</b></div>
+          <div><span>金</span><i style="--w:33%"></i><b>2 · 33%</b></div>
+          <div><span>水</span><i style="--w:17%"></i><b>1 · 17%</b></div>
+        </div>
+        <div class="widget__row">
+          <p><b data-t="w.reportTitle">정미년 사주 리포트</b><span data-t="w.reportSub">1장 요약 + 4~5쪽 심층</span></p>
+          <a class="btn btn--clay" href="#plans" data-t="w.price">9,900원부터</a>
+        </div>
+        <div class="widget__foot">
+          <a href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener"><span data-t="w.mini1">미니사주</span> <em data-t="w.free">무료</em></a>
+          <a href="minitarot/"><span data-t="w.mini2">미니타로</span> <em data-t="w.free">무료</em></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= 마퀴 ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__in">
+    <ul>
+      <li data-t="mq.1">원국 · 오행</li>
+      <li data-t="mq.2">2027 신년운세</li>
+      <li data-t="mq.3">평생 사주 · 대운</li>
+      <li data-t="mq.4">연애 · 2인 궁합</li>
+      <li data-t="mq.5">재물 · 이직/사업운</li>
+      <li data-t="mq.6">학업 · 대학 진학운</li>
+      <li data-t="mq.7">12개월 흐름</li>
+      <li data-t="mq.8">1장 요약 + 4~5쪽</li>
+      <li data-t="mq.9">절기 기준 만세력</li>
+      <li data-t="mq.10">A4 PDF</li>
+      <li data-t="mq.11">9,900원부터</li>
+    </ul>
+    <ul>
+      <li data-t="mq.1">원국 · 오행</li>
+      <li data-t="mq.2">2027 신년운세</li>
+      <li data-t="mq.3">평생 사주 · 대운</li>
+      <li data-t="mq.4">연애 · 2인 궁합</li>
+      <li data-t="mq.5">재물 · 이직/사업운</li>
+      <li data-t="mq.6">학업 · 대학 진학운</li>
+      <li data-t="mq.7">12개월 흐름</li>
+      <li data-t="mq.8">1장 요약 + 4~5쪽</li>
+      <li data-t="mq.9">절기 기준 만세력</li>
+      <li data-t="mq.10">A4 PDF</li>
+      <li data-t="mq.11">9,900원부터</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= 5대 주제 ================= -->
+<section class="sec" id="topics">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      <div>
+        <span class="label"><i></i><span data-t="topics.eyebrow">Topics · 다섯 갈래 질문</span></span>
+        <h2 data-th="topics.h2">지금 가장 궁금한<br><span class="s">한 가지로.</span></h2>
+      </div>
+      <p data-t="topics.sub">같은 원국이라도 어디에 초점을 맞추느냐에 따라 읽는 법이 달라집니다. 다섯 주제 중 지금 가장 궁금한 한 가지를 골라 주세요.</p>
+    </div>
+
+    <div class="topics">
+      <article class="card topic" id="topic-newyear" data-reveal>
+        <div class="topic__top"><span class="topic__no">01</span><span class="topic__en">New Year</span></div>
+        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v3.6M16 3v3.6"/><path d="M7.5 13.6h2.4M12 13.6h2.4M16.5 13.6H19M7.5 17.2h2.4M12 17.2h2.4"/></svg></span>
+        <h3 data-t="t1.name">2027 정미년 신년운세</h3>
+        <p data-t="t1.desc">정미년(丁未年)의 기운이 내 원국 어디에 닿는지, 한 해 총운과 열두 달의 흐름, 올해 꼭 기억할 핵심 조언을 정리합니다.</p>
+        <span class="card__tag" data-t="t1.tag">한 해 총운 · 월별 흐름 · 핵심 조언</span>
+        <a class="topic__go" href="#order" data-topic="newyear"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card topic" id="topic-life" data-reveal>
+        <div class="topic__top"><span class="topic__no">02</span><span class="topic__en">Life &amp; Daeun</span></div>
+        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 19.5l5.5-9 3.5 5 2.5-3.5 5.5 7.5z"/><circle cx="17" cy="6.5" r="1.8"/></svg></span>
+        <h3 data-t="t2.name">평생 사주 · 대운 총정리</h3>
+        <p data-t="t2.desc">타고난 성향과 적성, 어울리는 직업의 결을 짚고 10년 단위 대운의 흐름을 따라가며 인생의 큰 계절을 그려 드립니다.</p>
+        <span class="card__tag" data-t="t2.tag">성향 · 적성 · 직업 · 10년 대운</span>
+        <a class="topic__go" href="#order" data-topic="life"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card topic" id="topic-love" data-reveal>
+        <div class="topic__top"><span class="topic__no">03</span><span class="topic__en">Love &amp; Match</span></div>
+        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg></span>
+        <h3 data-t="t3.name">연애 · 2인 궁합 리포트</h3>
+        <p data-t="t3.desc">두 사람의 원국을 나란히 놓고 서로에게 편한 지점과 부딪히는 지점, 관계가 움직이는 흐름을 차분히 읽습니다.</p>
+        <span class="card__tag" data-t="t3.tag">상대와의 합 · 갈등 포인트 · 관계 흐름</span>
+        <a class="topic__go" href="#order" data-topic="love"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card topic" id="topic-money" data-reveal>
+        <div class="topic__top"><span class="topic__no">04</span><span class="topic__en">Wealth &amp; Work</span></div>
+        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17l5-5 3.5 3.5L20 8"/><path d="M15 8h5v5"/></svg></span>
+        <h3 data-t="t4.name">재물 · 이직/사업운</h3>
+        <p data-t="t4.desc">돈이 새는 자리와 모이는 시기를 살피고, 이직·창업을 움직여도 좋은 타이밍과 조심해야 할 리스크를 함께 짚습니다.</p>
+        <span class="card__tag" data-t="t4.tag">금전 흐름 · 이직/창업 타이밍 · 리스크</span>
+        <a class="topic__go" href="#order" data-topic="money"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card topic" id="topic-study" data-reveal>
+        <div class="topic__top"><span class="topic__no">05</span><span class="topic__en">Study &amp; Admission</span></div>
+        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9.5l9-4.5 9 4.5-9 4.5z"/><path d="M7 12v4.2c2.8 1.8 7.2 1.8 10 0V12"/><path d="M21 9.5v4.5"/></svg></span>
+        <h3 data-t="t5.name">학업 · 대학 진학운</h3>
+        <p data-t="t5.desc">입시와 시험의 흐름, 전공·진로에 맞는 적성, 집중이 잘 되는 시기를 짚어 수험생과 학부모가 함께 볼 수 있게 정리합니다.</p>
+        <span class="card__tag" data-t="t5.tag">입시 · 시험 · 전공/진로 적성 · 집중 시기</span>
+        <a class="topic__go" href="#order" data-topic="study"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
+      </article>
     </div>
   </div>
+</section>
 
-  <!-- ============ 01 이런 분께 ============ -->
-  <section class="section" id="service">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
+<!-- ================= 구성 ================= -->
+<section class="sec sec--tight" id="contents">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      <div>
+        <span class="label"><i></i><span data-t="c.eyebrow">Report · 이 한 권에 담은 것</span></span>
+        <h2 data-th="c.h2">요약은 한 장,<br><span class="s">근거는 네다섯 쪽.</span></h2>
+      </div>
+      <p data-t="c.sub">바쁜 날에는 한 장 요약을, 시간이 있는 날에는 본문을 펼치세요. 어려운 용어는 쓰되 왜 그런지를 함께 적었습니다. 어떤 주제를 고르셔도 모든 판본에 사주 원국표가 들어갑니다.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card" data-reveal>
+        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M9.5 3.5v17M15 3.5v17M3.5 9.5h17M3.5 15h17"/></svg></span>
         <div>
-          <p class="eyebrow"><span class="no">01</span> <span data-t="s1.eyebrow">서비스 소개</span></p>
-          <h2 data-t="s1.h2">지금의 선택을 점검하고 싶은 분께</h2>
+          <h3 data-t="c.1h">원국표 · 오행 분포</h3>
+          <p data-t="c.1p">태어난 연·월·일·시의 네 기둥과 오행의 치우침을 표로 먼저 확인합니다. 절기 기준 만세력으로 두 번 계산합니다.</p>
+          <span class="card__tag" data-t="c.1tag">만세력 교차 검증</span>
         </div>
-        <p class="sec-head__sub" data-th="s1.sub">
-          사주는 미래를 맞히는 도구가 아니라, 지금 내가 어디에 서 있는지 확인하는 지도에 가깝습니다.
-          <b>2027년의 기운</b>을 내 원국에 겹쳐 읽고, 올해 무엇을 밀고 무엇을 접을지 함께 정리합니다.
-        </p>
-      </div>
+      </article>
 
-      <ul class="fit">
-        <li data-reveal>
-          <span class="fit__no">01</span>
-          <div>
-            <h3 data-t="s1.f1h">2027년 한 해의 흐름을 미리 알고 싶은 분</h3>
-            <p data-t="s1.f1p">정미년의 기운이 내 원국 어디에 닿는지, 그 흐름을 12개월 단위로 살펴봅니다.</p>
-          </div>
-        </li>
-        <li data-reveal>
-          <span class="fit__no">02</span>
-          <div>
-            <h3 data-t="s1.f2h">지금 하는 일을 계속 밀어도 되는지 궁금한 분</h3>
-            <p data-t="s1.f2p">속도를 높일 달과 줄여야 할 달을 구분해, 무리하지 않고 힘을 쓰는 시점을 짚어 드립니다.</p>
-          </div>
-        </li>
-        <li data-reveal>
-          <span class="fit__no">03</span>
-          <div>
-            <h3 data-t="s1.f3h">전화 상담은 부담스럽고, 글로 차분히 읽고 싶은 분</h3>
-            <p data-t="s1.f3p">통화나 실시간 상담 없이 PDF로만 진행합니다. 원하는 때에 몇 번이든 다시 읽으실 수 있습니다.</p>
-          </div>
-        </li>
-        <li data-reveal>
-          <span class="fit__no">04</span>
-          <div>
-            <h3 data-t="s1.f4h">매년 반복되는 같은 실수의 이유를 찾고 싶은 분</h3>
-            <p data-t="s1.f4p">타고난 구조에서 되풀이되는 습관을 찾아, 올해는 다르게 움직일 지점을 제안합니다.</p>
-          </div>
-        </li>
-      </ul>
-
-      <div class="quote-band" data-reveal>
-        <p data-th="s1.quote">“좋은 풀이는 <span style="color:var(--gold-deep)">판단의 재료</span>가 됩니다. 원국에 근거를 두고, 올해 할 수 있는 일로 번역해 드립니다.”</p>
-        <span data-t="s1.quoteby">지음당</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 02 제공 구성 ============ -->
-  <section class="section section--alt" id="compose">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
+      <article class="card" data-reveal>
+        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6.5h16M4 12h11M4 17.5h7"/></svg></span>
         <div>
-          <p class="eyebrow"><span class="no">02</span> <span data-t="s2.eyebrow">제공 구성</span></p>
-          <h2 data-t="s2.h2">한 장의 요약, 네 페이지의 근거</h2>
+          <h3 data-t="c.2h">주제별 심층 해석</h3>
+          <p data-t="c.2p">고르신 주제를 중심으로 성향·흐름·시기·조언을 나누어 읽습니다. 근거가 되는 간지와 십성을 함께 적습니다.</p>
+          <span class="card__tag" data-t="c.2tag">다섯 주제</span>
         </div>
-        <p class="sec-head__sub" data-th="s2.sub">
-          모든 리포트에는 <b>1장 요약</b>이 함께 들어갑니다. 바쁜 날에는 한 장으로, 궁금한 대목은
-          4페이지 상세에서 근거까지 확인하시면 됩니다.
-        </p>
-      </div>
+      </article>
 
-      <div class="compose">
-        <article class="compose__card" data-reveal>
-          <svg class="compose__emblem" aria-hidden="true"><use href="#emblem-wm"/></svg>
-          <span class="compose__tag">SUMMARY · 1 PAGE</span>
-          <h3 data-t="s2.cardH">1장 요약 리포트</h3>
-          <p data-t="s2.cardP">전체 리포트의 결론만 추려 A4 한 장에 담았습니다. 냉장고나 책상에 붙여 두고 한 해 동안 보시기 좋습니다.</p>
-          <ul class="compose__sumlist">
-            <li><i>01</i><div><b data-t="s2.l1b">원국·오행 한눈에</b><span data-t="s2.l1s">연·월·일주 간지와 오행 분포</span></div></li>
-            <li><i>02</i><div><b data-t="s2.l2b">2027 핵심 총운</b><span data-t="s2.l2s">한 줄 키워드와 그 근거</span></div></li>
-            <li><i>03</i><div><b data-t="s2.l3b">영역별 3줄 요약</b><span data-t="s2.l3s">일·재물 / 대인·가족 / 건강</span></div></li>
-            <li><i>04</i><div><b data-t="s2.l4b">분기별 흐름 포인트</b><span data-t="s2.l4s">상반기·하반기 한 줄씩</span></div></li>
-          </ul>
-        </article>
-
-        <div data-reveal>
-          <ul class="pages">
-            <li>
-              <span class="pages__no">01</span>
-              <div>
-                <h4 data-t="s2.p1h">사주 원국(삼주)과 오행의 균형</h4>
-                <p data-t="s2.p1p">태어난 연·월·일(시간을 아시면 시주까지)의 간지를 세우고, 목·화·토·금·수의 분포와 신강·신약의 정도를 짚습니다.</p>
-              </div>
-            </li>
-            <li>
-              <span class="pages__no">02</span>
-              <div>
-                <h4 data-t="s2.p2h">2027 정미년 총운</h4>
-                <p data-t="s2.p2p">정(丁)과 미(未)의 기운이 내 원국에 어떻게 작용하는지, 올해를 한 줄로 말하면 무엇인지 정리합니다.</p>
-              </div>
-            </li>
-            <li>
-              <span class="pages__no">03</span>
-              <div>
-                <h4 data-t="s2.p3h">영역별 운세</h4>
-                <p data-t="s2.p3p">일·재물 / 대인·가족 / 건강, 세 갈래로 나누어 근거와 함께 읽어 드립니다.</p>
-              </div>
-            </li>
-            <li>
-              <span class="pages__no">04</span>
-              <div>
-                <h4 data-t="s2.p4h">월별 흐름과 실천 가이드</h4>
-                <p data-t="s2.p4p">12개월의 기운과 달마다 조심할 점, 분기별 체크리스트로 마무리합니다.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="compose__note" data-reveal>
-          <b data-t="s2.noteTag">프리미엄</b>
-          <span data-th="s2.note">여기에 <b>12개월 달력형 흐름표</b>와 <b>3년(2027~2029) 요약</b>이 더해지고, 궁금한 점을 네 가지까지 담아 드립니다.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 03 샘플 ============ -->
-  <section class="section" id="sample">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
+      <article class="card" data-reveal>
+        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v3.6M16 3v3.6"/><path d="M7.5 13.6h2.4M12 13.6h2.4M16.5 13.6H19M7.5 17.2h2.4M12 17.2h2.4"/></svg></span>
         <div>
-          <p class="eyebrow"><span class="no">03</span> <span data-t="s3.eyebrow">샘플 미리보기</span></p>
-          <h2 data-t="s3.h2">완성본을 먼저 보세요</h2>
+          <h3 data-t="c.3h">12개월 흐름</h3>
+          <p data-t="c.3p">한 해를 달력처럼 펼쳐, 밀어도 되는 달과 줄여야 할 달을 구분합니다. 프리미엄은 3년(2027~2029) 흐름과 대운까지.</p>
+          <span class="card__tag" data-t="c.3tag">스탠다드부터</span>
         </div>
-        <p class="sec-head__sub" data-t="s3.sub">
-          표지부터 1장 요약, 총운, 월별 흐름표까지 — 의뢰하시면 받으실 그대로의 네 장을 실었습니다.
-          이미지를 누르면 크게 볼 수 있습니다.
-        </p>
-      </div>
+      </article>
 
-      <p class="gallery__hint" data-t="s3.hint">옆으로 넘기면 네 장을 모두 보실 수 있습니다.</p>
-      <div class="gallery">
-        <button class="shot" data-reveal data-lg="assets/img/sample-4p-p1.png" data-cap-key="s3.c1cap" data-cap="표지 · 의뢰인 정보 · 목차">
-          <div class="shot__frame"><img src="assets/img/sample-4p-p1.png" data-t-alt="s3.c1alt" alt="샘플 표지 - 2027 정미년 신년운세 사주 맞춤 리포트, 의뢰인 정보와 목차" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></div>
-          <figcaption><b data-t="s3.c1b">표지 · 목차</b><span data-t="s3.c1t">4페이지 리포트</span></figcaption>
-        </button>
-        <button class="shot" data-reveal data-lg="assets/img/sample-summary.png" data-cap-key="s3.c2cap" data-cap="1장 요약 리포트 · 원국과 영역별 요약">
-          <div class="shot__frame"><img src="assets/img/sample-summary.png" data-t-alt="s3.c2alt" alt="샘플 1장 요약 리포트 - 사주 원국과 2027 총운, 영역별 요약" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></div>
-          <figcaption><b data-t="s3.c2b">1장 요약</b><span data-t="s3.c2t">원국 · 총운 · 3영역</span></figcaption>
-        </button>
-        <button class="shot" data-reveal data-lg="assets/img/sample-page3.png" data-cap-key="s3.c3cap" data-cap="본문 3페이지 · 영역별 운세">
-          <div class="shot__frame"><img src="assets/img/sample-page3.png" data-t-alt="s3.c3alt" alt="샘플 본문 3페이지 - 2027 정미년 총운과 영역별 운세" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></div>
-          <figcaption><b data-t="s3.c3b">총운 · 영역별</b><span data-t="s3.c3t">본문 3페이지</span></figcaption>
-        </button>
-        <button class="shot" data-reveal data-lg="assets/img/sample-page4.png" data-cap-key="s3.c4cap" data-cap="본문 4페이지 · 월별 흐름표와 실천 가이드">
-          <div class="shot__frame"><img src="assets/img/sample-page4.png" data-t-alt="s3.c4alt" alt="샘플 본문 4페이지 - 12개월 흐름표와 분기별 실천 가이드" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></div>
-          <figcaption><b data-t="s3.c4b">월별 흐름</b><span data-t="s3.c4t">본문 4페이지</span></figcaption>
-        </button>
-      </div>
-
-      <p class="gallery__note" data-t="s3.note">샘플 속 인물(김서연 · 1992.08.17 · 시간 미상)은 상품 소개를 위한 가상 인물이며, 실제 의뢰인의 자료가 아닙니다.</p>
-    </div>
-  </section>
-
-  <!-- ============ 04 가격 ============ -->
-  <section class="section section--alt" id="pricing">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
+      <article class="card card--wide" data-reveal>
+        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l2.3 5.4 5.7.5-4.3 3.9 1.3 5.7-5-3-5 3 1.3-5.7L4 9.4l5.7-.5z"/></svg></span>
         <div>
-          <p class="eyebrow"><span class="no">04</span> <span data-t="s4.eyebrow">가격 안내</span></p>
-          <h2 data-t="s4.h2">구성과 가격</h2>
+          <h3 data-t="c.aih">해석은 AI 초안, 판단은 사람이.</h3>
+          <p data-t="c.aip">원국(간지·오행·십성)은 만세력 계산으로 산출합니다. 해석 문장은 명리 틀에 따라 AI로 초안을 만들고, 판매자가 원국과 어긋나는 부분을 검수·수정합니다. 표지와 하단에 이 사실을 표기합니다.</p>
+          <span class="card__tag" data-t="c.aitag">투명한 표기</span>
         </div>
-        <p class="sec-head__sub" data-th="s4.sub">
-          작업 기간은 <b>정보를 보내주신 날</b>부터 계산하며,
-          모든 패키지에 1장 요약이 포함됩니다.
-        </p>
-      </div>
-
-      <div class="plans">
-        <article class="plan" data-reveal>
-          <p class="plan__en">Standard</p>
-          <h3 data-t="s4.std.name">스탠다드</h3>
-          <p class="plan__for" data-t="s4.std.for">한 장으로 핵심만 빠르게</p>
-          <p class="plan__price"><span class="num">14,900</span><span class="won" data-t="s4.won">원</span></p>
-          <ul class="plan__list">
-            <li data-th="s4.std.li1">1장 요약 리포트 <em>(A4 PDF)</em></li>
-            <li data-t="s4.std.li2">사주 원국표 · 오행 분포</li>
-            <li data-t="s4.std.li3">2027 총운 + 영역별 요약</li>
-            <li data-t="s4.std.li4">궁금한 점 1가지 답변</li>
-          </ul>
-          <dl class="plan__spec">
-            <div><dt data-t="s4.spec.period">작업 기간</dt><dd data-t="s4.p2">12시간</dd></div>
-            <div><dt data-t="s4.spec.rev">수정</dt><dd data-t="s4.rev.none">없음</dd></div>
-            <div><dt data-t="s4.spec.q">질문</dt><dd data-t="s4.q1">1가지</dd></div>
-          </dl>
-          <div class="plan__cta"><a class="btn btn--navy btn--block" href="#order" data-plan="standard" data-t="s4.cta">이 패키지로 의뢰하기</a></div>
-        </article>
-
-        <article class="plan plan--featured" data-reveal>
-          <span class="plan__badge" data-t="s4.badge">권장</span>
-          <p class="plan__en">Deluxe</p>
-          <h3 data-t="s4.dlx.name">디럭스</h3>
-          <p class="plan__for" data-t="s4.dlx.for">가장 균형 잡힌 구성</p>
-          <p class="plan__price"><span class="num">26,900</span><span class="won" data-t="s4.won">원</span></p>
-          <ul class="plan__list">
-            <li data-t="s4.dlx.li1">4페이지 맞춤 정밀 사주 PDF</li>
-            <li data-t="s4.dlx.li2">1장 요약 리포트 포함</li>
-            <li data-t="s4.dlx.li3">원국 · 총운 · 영역별 · 월별 흐름</li>
-            <li data-t="s4.dlx.li4">궁금한 점 2가지 답변</li>
-            <li data-th="s4.dlx.li5">수정 1회 <em>(오탈자·설명 보완)</em></li>
-          </ul>
-          <dl class="plan__spec">
-            <div><dt data-t="s4.spec.period">작업 기간</dt><dd data-t="s4.p3">1일</dd></div>
-            <div><dt data-t="s4.spec.rev">수정</dt><dd data-t="s4.r1">1회</dd></div>
-            <div><dt data-t="s4.spec.q">질문</dt><dd data-t="s4.q2">2가지</dd></div>
-          </dl>
-          <div class="plan__cta"><a class="btn btn--gold btn--block" href="#order" data-plan="deluxe" data-t="s4.cta">이 패키지로 의뢰하기</a></div>
-        </article>
-
-        <article class="plan" data-reveal>
-          <p class="plan__en">Premium</p>
-          <h3 data-t="s4.prm.name">프리미엄</h3>
-          <p class="plan__for" data-t="s4.prm.for">한 해를 넓게, 길게 보기</p>
-          <p class="plan__price"><span class="num">44,900</span><span class="won" data-t="s4.won">원</span></p>
-          <ul class="plan__list">
-            <li data-t="s4.prm.li1">4페이지 리포트 + 1장 요약</li>
-            <li data-t="s4.prm.li2">12개월 달력형 흐름표</li>
-            <li data-t="s4.prm.li3">3년(2027~2029) 요약</li>
-            <li data-t="s4.prm.li4">궁금한 점 4가지 답변</li>
-            <li data-t="s4.prm.li5">수령 후 7일 내 추가 질문 1회</li>
-          </ul>
-          <dl class="plan__spec">
-            <div><dt data-t="s4.spec.period">작업 기간</dt><dd data-t="s4.p4">1일</dd></div>
-            <div><dt data-t="s4.spec.rev">수정</dt><dd data-t="s4.r1">1회</dd></div>
-            <div><dt data-t="s4.spec.q">질문</dt><dd data-t="s4.q4">4가지</dd></div>
-          </dl>
-          <div class="plan__cta"><a class="btn btn--navy btn--block" href="#order" data-plan="premium" data-t="s4.cta">이 패키지로 의뢰하기</a></div>
-        </article>
-      </div>
-
-      <p class="plans__note" data-t="s4.note">
-        결제 화면에 표시되는 금액이 최종 기준이며,
-        판매자의 실수(정보 오기·오탈자)는 모든 패키지에서 무료로 다시 만들어 드립니다.
-      </p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ 05 진행 절차 ============ -->
-  <section class="section" id="process">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
+<!-- ================= 샘플 ================= -->
+<section class="sec sec--tight" id="sample">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      <div>
+        <span class="label"><i></i><span data-t="s3.eyebrow">Sample · 표본 미리보기</span></span>
+        <h2 data-t="s3.h2">완성본을 먼저 보세요</h2>
+      </div>
+      <p data-t="s3.sub">표지부터 1장 요약, 총운, 월별 흐름표까지 — 의뢰하시면 받으실 그대로의 표본입니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+    </div>
+
+    <p class="gallery__hint" data-t="s3.hint">옆으로 넘기면 네 장을 모두 보실 수 있습니다.</p>
+    <div class="gallery">
+      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-4p-p1.png" data-cap-key="s3.c1cap" data-cap="표지 · 2027 정미년 신년운세 사주 맞춤 리포트 · 의뢰인 정보와 목차">
+        <span class="shot__frame"><img src="assets/img/sample-4p-p1.png" data-t-alt="s3.c1alt" alt="샘플 표지 - 2027 정미년 신년운세 사주 맞춤 리포트, 의뢰인 정보와 목차" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <figcaption><b data-t="s3.c1b">표지 · 목차</b><span data-t="s3.c1t">4페이지 리포트</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-summary.png" data-cap-key="s3.c2cap" data-cap="1장 요약 리포트 · 원국과 영역별 요약">
+        <span class="shot__frame"><img src="assets/img/sample-summary.png" data-t-alt="s3.c2alt" alt="샘플 1장 요약 리포트 - 사주 원국과 2027 총운, 영역별 요약" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <figcaption><b data-t="s3.c2b">1장 요약</b><span data-t="s3.c2t">원국 · 총운 · 3영역</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-page3.png" data-cap-key="s3.c3cap" data-cap="본문 3페이지 · 2027 정미년 총운과 영역별 운세">
+        <span class="shot__frame"><img src="assets/img/sample-page3.png" data-t-alt="s3.c3alt" alt="샘플 본문 3페이지 - 2027 정미년 총운과 영역별 운세" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <figcaption><b data-t="s3.c3b">총운 · 영역별</b><span data-t="s3.c3t">본문 3페이지</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-page4.png" data-cap-key="s3.c4cap" data-cap="본문 4페이지 · 12개월 흐름표와 분기별 실천 가이드">
+        <span class="shot__frame"><img src="assets/img/sample-page4.png" data-t-alt="s3.c4alt" alt="샘플 본문 4페이지 - 12개월 흐름표와 분기별 실천 가이드" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <figcaption><b data-t="s3.c4b">월별 흐름</b><span data-t="s3.c4t">본문 4페이지</span></figcaption>
+      </button>
+    </div>
+
+    <p class="gallery__note" data-t="s3.note">샘플 속 인물(김서연 · 1992.08.17 · 시간 미상)은 상품 소개를 위한 가상 인물이며, 실제 의뢰인의 자료가 아닙니다. 표본은 2027 신년운세 주제로 만든 예시입니다.</p>
+  </div>
+</section>
+
+<!-- ================= 판본 ================= -->
+<section class="sec sec--tight" id="plans">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      <div>
+        <span class="label"><i></i><span data-t="p.eyebrow">Editions · 세 가지 판본</span></span>
+        <h2 data-th="p.h2">같은 원국,<br><span class="s">다른 깊이.</span></h2>
+      </div>
+      <p data-t="p.sub">모든 판본에 1장 요약이 포함됩니다. 작업 기간은 정보를 보내주신 날부터 계산하며, 처음이라면 스탠다드를 권합니다.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan" data-reveal>
+        <div class="plan__top"><span class="plan__en">Lite</span></div>
+        <h3 data-t="p.lite.name">라이트</h3>
+        <p class="plan__for" data-t="p.lite.for">핵심만 가볍게, 12시간</p>
+        <p class="plan__price"><b>9,900</b><span data-t="p.won">원</span></p>
+        <ul class="plan__list">
+          <li data-t="p.lite.li1">핵심 1장 요약 리포트 (A4 PDF)</li>
+          <li data-t="p.lite.li2">사주 원국표 · 오행 분포</li>
+          <li data-t="p.lite.li3">고르신 주제의 핵심 해석</li>
+          <li data-t="p.lite.li4">핵심 질문 1개 답변</li>
+        </ul>
+        <dl class="plan__spec">
+          <div><dt data-t="p.spec.period">작업 기간</dt><dd data-t="p.t12">12시간</dd></div>
+          <div><dt data-t="p.spec.q">질문</dt><dd data-t="p.q1">1개</dd></div>
+        </dl>
+        <div class="plan__cta"><a class="btn btn--ghost btn--sm" href="#order" data-plan="lite" data-t="p.cta">이 판본으로 의뢰하기</a></div>
+      </article>
+
+      <article class="plan plan--pick" data-reveal>
+        <div class="plan__top"><span class="plan__en">Standard</span><span class="plan__badge" data-t="p.badge">추천</span></div>
+        <h3 data-t="p.std.name">스탠다드</h3>
+        <p class="plan__for" data-t="p.std.for">가장 균형 잡힌 주력 구성</p>
+        <p class="plan__price"><b>24,900</b><span data-t="p.won">원</span></p>
+        <ul class="plan__list">
+          <li data-t="p.std.li1">4~5쪽 심층 리포트 (A4 PDF)</li>
+          <li data-t="p.std.li2">1장 요약 리포트 포함</li>
+          <li data-t="p.std.li3">사주 원국표 · 주제별 심층 해석</li>
+          <li data-t="p.std.li4">12개월 흐름</li>
+          <li data-t="p.std.li5">핵심 질문 2개 답변</li>
+        </ul>
+        <dl class="plan__spec">
+          <div><dt data-t="p.spec.period">작업 기간</dt><dd data-t="p.t1d">1일</dd></div>
+          <div><dt data-t="p.spec.q">질문</dt><dd data-t="p.q2">2개</dd></div>
+        </dl>
+        <div class="plan__cta"><a class="btn btn--sm" href="#order" data-plan="standard" data-t="p.cta">이 판본으로 의뢰하기</a></div>
+      </article>
+
+      <article class="plan" data-reveal>
+        <div class="plan__top"><span class="plan__en">Premium</span></div>
+        <h3 data-t="p.prm.name">프리미엄</h3>
+        <p class="plan__for" data-t="p.prm.for">평생 대운까지, 넓게</p>
+        <p class="plan__price"><b>49,000</b><span data-t="p.won">원</span></p>
+        <ul class="plan__list">
+          <li data-t="p.prm.li1">4~5쪽 심층 리포트 + 1장 요약</li>
+          <li data-t="p.prm.li2">대운 · 평생 총운 포함</li>
+          <li data-t="p.prm.li3">2027~2029 3년 운세</li>
+          <li data-t="p.prm.li4">12개월 달력형 흐름표</li>
+          <li data-t="p.prm.li5">핵심 질문 4개 답변</li>
+          <li data-t="p.prm.li6">수령 후 7일 내 추가 질문 1회</li>
+        </ul>
+        <dl class="plan__spec">
+          <div><dt data-t="p.spec.period">작업 기간</dt><dd data-t="p.t1d">1일</dd></div>
+          <div><dt data-t="p.spec.q">질문</dt><dd data-t="p.q4x">4개 + 추가 1회</dd></div>
+        </dl>
+        <div class="plan__cta"><a class="btn btn--ghost btn--sm" href="#order" data-plan="premium" data-t="p.cta">이 판본으로 의뢰하기</a></div>
+      </article>
+    </div>
+
+    <p class="plans__note" data-t="p.note">결제 화면에 표시되는 금액이 최종 기준입니다 · 구매하신 주제 하나를 기준으로 작성하며, 판매자의 실수(정보 오기·오탈자)는 모든 판본에서 무료로 다시 만들어 드립니다.</p>
+  </div>
+</section>
+
+<!-- ================= 무료 미니앱 ================= -->
+<section class="sec sec--tight" id="free">
+  <div class="wrap">
+    <div class="free" data-reveal>
+      <div class="free__head">
         <div>
-          <p class="eyebrow"><span class="no">05</span> <span data-t="s5.eyebrow">진행 절차</span></p>
-          <h2 data-t="s5.h2">의뢰부터 수령까지, 네 단계</h2>
+          <span class="label"><i></i><span data-t="fr.eyebrow">Free · 먼저 가볍게</span></span>
+          <h2 data-th="fr.h2">리포트 전에,<br><span class="s">무료로 한 번.</span></h2>
         </div>
-        <p class="sec-head__sub" data-t="s5.sub">
-          모든 진행은 크몽 메시지로 이루어집니다. 통화나 실시간 상담은 없으며, 작업이 끝나면
-          완성된 PDF를 작업물로 전달해 드립니다.
-        </p>
+        <p data-t="fr.sub">지음당의 문장이 어떤 결인지 먼저 느껴 보세요. 둘 다 로그인 없이 무료이고, 결과는 기기에만 저장됩니다.</p>
       </div>
 
-      <ol class="steps">
-        <li data-reveal>
-          <div class="steps__top"><span class="steps__no">STEP 01</span></div>
-          <h3 data-t="s5.st1h">패키지 선택</h3>
-          <p data-t="s5.st1p">크몽에서 원하는 구성을 고르고 결제합니다. 궁금한 점은 결제 전에 메시지로 먼저 물어보셔도 됩니다.</p>
-        </li>
-        <li data-reveal>
-          <div class="steps__top"><span class="steps__no">STEP 02</span></div>
-          <h3 data-t="s5.st2h">정보 전달</h3>
-          <p data-t="s5.st2p">이름·성별, 생년월일(양력/음력), 태어난 시간을 보내 주세요. 시간을 모르시면 “모름”이라고 적으시면 됩니다.</p>
-          <span class="tag" data-t="s5.st2tag">시간 모름 가능</span>
-        </li>
-        <li data-reveal>
-          <div class="steps__top"><span class="steps__no">STEP 03</span></div>
-          <h3 data-t="s5.st3h">원국 산출 · 분석</h3>
-          <p data-t="s5.st3p">만세력으로 원국을 세우고 2027 정미년의 기운을 겹쳐 읽습니다. 해석 초안을 만든 뒤 사람이 검수합니다.</p>
-          <span class="tag" data-t="s5.st3tag">12시간 ~ 1일</span>
-        </li>
-        <li data-reveal>
-          <div class="steps__top"><span class="steps__no">STEP 04</span></div>
-          <h3 data-t="s5.st4h">PDF 전달 · 확정</h3>
-          <p data-t="s5.st4p">완성된 PDF를 크몽 작업물로 받으시고, 확인 후 구매 확정해 주세요. 응답이 없으면 7일 뒤 자동 확정됩니다.</p>
-        </li>
-      </ol>
-
-      <div class="band" data-reveal>
-        <div class="inner">
-          <blockquote data-th="s5.band">“한 해의 운은 정해진 답이 아니라,<br><em>어디에 힘을 쓸지 정하는 재료</em>에 가깝습니다.”</blockquote>
-          <figcaption data-t="s5.bandby">지음당 · 2027 丁未</figcaption>
+      <div class="free__grid">
+        <div class="mini">
+          <div class="mini__top"><span class="mini__no">01</span><span class="mini__free" data-t="fr.free">무료</span></div>
+          <h3 data-t="fr.m1h">지음당 미니사주</h3>
+          <p data-t="fr.m1p">이름과 생년월일만으로 오늘의 기운과 2027년의 흐름을 짧게 봅니다. 결과를 그대로 들고 리포트를 의뢰할 수 있어요.</p>
+          <a class="mini__go" href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener"><span data-t="fr.m1go">미니사주 열기</span> <span aria-hidden="true">→</span></a>
+          <a class="mini__web" href="mini/"><span data-t="fr.m1web">웹에서 바로 보기</span> →</a>
         </div>
+
+        <div class="mini mini--tarot">
+          <div class="mini__top"><span class="mini__no">02</span><span class="mini__free" data-t="fr.free">무료</span></div>
+          <h3 data-t="fr.m2h">지음당 미니타로</h3>
+          <p data-t="fr.m2p">메이저 아르카나 22장에서 세 장을 뽑아 지금의 마음과 흐름을 읽습니다. 여섯 가지 주제.</p>
+          <a class="mini__go" href="minitarot/"><span data-t="fr.m2go">미니타로 열기</span> <span aria-hidden="true">→</span></a>
+          <span class="cardfan" aria-hidden="true"><i>知</i><i>知</i><i>知</i></span>
+        </div>
+      </div>
+
+      <div class="free__foot">
+        <span data-t="fr.foot1">세 장 스프레드 · 주제 6가지 · 로그인 없이 무료</span>
+        <span>知音堂 · 2027 丁未</span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ 06 FAQ ============ -->
-  <section class="section section--alt" id="faq">
-    <div class="wrap">
-      <div class="faq">
-        <div class="faq__side" data-reveal>
-          <p class="eyebrow"><span class="no">06</span> <span data-t="s6.eyebrow">자주 묻는 질문</span></p>
-          <h2 data-th="s6.h2">의뢰 전에<br>많이 물으시는 것들</h2>
-          <p data-t="s6.sub">여기에 없는 질문은 메일로 보내 주세요. 영업일 기준 하루 안에 답장드립니다.</p>
-          <a class="mail" href="mailto:jieumdang@gmail.com">jieumdang@gmail.com <span aria-hidden="true">→</span></a>
+<!-- ================= 절차 ================= -->
+<section class="sec sec--tight" id="process">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      <div>
+        <span class="label"><i></i><span data-t="pr.eyebrow">Process · 의뢰부터 수령까지</span></span>
+        <h2 data-t="pr.h2">네 단계면 충분합니다.</h2>
+      </div>
+      <p data-t="pr.sub">통화나 실시간 상담은 없습니다. 모든 진행은 메시지로, 완성본은 PDF로 전달됩니다.</p>
+    </div>
 
-          <div class="faq__cta">
-            <p data-th="s6.cta">아직 고민되신다면<br>샘플 네 장을 먼저 보세요.</p>
-            <a class="btn btn--navy btn--sm" href="#sample"><span data-t="s6.btn">샘플 미리보기</span> <span class="arw">→</span></a>
+    <div class="steps">
+      <div class="step" data-reveal>
+        <span class="step__no">STEP 01</span>
+        <h3 data-t="pr.s1h">주제 · 판본 선택</h3>
+        <p data-t="pr.s1p">다섯 주제 중 하나와 판본을 고르고 의뢰서를 접수합니다. 궁금한 점은 판본에 맞게 적어 주세요.</p>
+      </div>
+      <div class="step" data-reveal>
+        <span class="step__no">STEP 02</span>
+        <h3 data-t="pr.s2h">정보 전달</h3>
+        <p data-t="pr.s2p">이름·성별, 생년월일(양력/음력), 태어난 시간을 보내 주세요. 시간을 모르시면 “모름”이라고 적으시면 됩니다.</p>
+        <span class="step__tag" data-t="pr.s2tag">시간 모름 가능</span>
+      </div>
+      <div class="step" data-reveal>
+        <span class="step__no">STEP 03</span>
+        <h3 data-t="pr.s3h">원국 산출 · 분석</h3>
+        <p data-t="pr.s3p">만세력으로 원국을 세우고 고르신 주제에 맞춰 읽습니다. 해석 초안 뒤 사람이 검수합니다.</p>
+        <span class="step__tag" data-t="pr.s3tag">라이트 12시간 ~ 1일</span>
+      </div>
+      <div class="step" data-reveal>
+        <span class="step__no">STEP 04</span>
+        <h3 data-t="pr.s4h">PDF 전달</h3>
+        <p data-t="pr.s4p">완성된 PDF를 받으시고 확인 후 확정해 주세요. 인쇄하셔도, 몇 번이든 다시 펼치셔도 됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec sec--tight" id="faq">
+  <div class="wrap">
+    <div class="faq">
+      <div class="faq__side" data-reveal>
+        <span class="label"><i></i><span data-t="q.eyebrow">FAQ · 자주 묻는 질문</span></span>
+        <h2 data-th="q.h2">의뢰 전에<br>많이 물으시는 것들</h2>
+        <p data-t="q.sub">여기에 없는 질문은 메일로 보내 주세요. 영업일 기준 하루 안에 답장드립니다.</p>
+        <a class="mail" href="mailto:jieumdang@gmail.com">jieumdang@gmail.com <span aria-hidden="true">→</span></a>
+
+        <div class="faq__cta">
+          <p data-th="q.cta">아직 고민되신다면<br>표본 네 장을 먼저 보세요.</p>
+          <a class="btn btn--sm" href="#sample"><span data-t="q.btn">샘플 미리보기</span> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="faq__list" data-reveal>
+        <details class="faq__item" open>
+          <summary><span class="q" data-t="q.q1">태어난 시간을 모르는데 괜찮나요?</span><span class="ic" aria-hidden="true"></span></summary>
+          <div class="a" data-th="q.a1">괜찮습니다. 시간을 모르시면 <b>시주를 제외한 삼주(연·월·일)</b>로 풀이합니다. 다만 시주가 담당하는 영역(자녀·후반기·속마음 등)은 일부 생략되며, 그만큼 해석의 폭이 좁아진다는 점은 미리 알려 드립니다. 리포트에 “시간 미상 · 삼주 기준”이라고 표기합니다.</div>
+        </details>
+        <details class="faq__item">
+          <summary><span class="q" data-t="q.q2">어떤 주제를 고르면 좋을까요?</span><span class="ic" aria-hidden="true"></span></summary>
+          <div class="a" data-th="q.a2">① 2027 정미년 신년운세 ② 평생 사주·대운 총정리 ③ 연애·2인 궁합 리포트 ④ 재물·이직/사업운 ⑤ 학업·대학 진학운 중 <b>지금 가장 궁금한 한 가지</b>를 골라 주세요. 한 리포트는 한 주제를 기준으로 작성하며, 다른 주제가 궁금하시면 그 주제로 따로 의뢰하시면 됩니다.</div>
+        </details>
+        <details class="faq__item">
+          <summary><span class="q" data-t="q.q3">음력 생일인데 윤달 여부도 알려야 하나요?</span><span class="ic" aria-hidden="true"></span></summary>
+          <div class="a" data-th="q.a3">네, <b>음력이면 윤달 여부까지</b> 알려 주세요. 양력·음력 구분과 윤달 여부에 따라 일주가 달라질 수 있습니다. 헷갈리시면 태어난 연도와 함께 “음력 8월 17일, 윤달 아님”처럼 적어 주시면 확인해 드립니다.</div>
+        </details>
+        <details class="faq__item">
+          <summary><span class="q" data-t="q.q4">리포트는 어떤 형식으로 오나요?</span><span class="ic" aria-hidden="true"></span></summary>
+          <div class="a" data-th="q.a4">A4 크기의 <b>PDF 파일</b>로 전달됩니다. 라이트는 핵심 1장 요약과 원국표, 스탠다드는 4~5쪽 심층 리포트와 1장 요약·12개월 흐름, 프리미엄은 여기에 대운·평생 총운, 2027~2029 3년 운세, 12개월 달력형 흐름표가 더해집니다. 휴대폰에서도 열리며, 인쇄하셔도 됩니다.</div>
+        </details>
+        <details class="faq__item">
+          <summary><span class="q" data-t="q.q5">2인 궁합은 어떻게 신청하나요?</span><span class="ic" aria-hidden="true"></span></summary>
+          <div class="a" data-th="q.a5">주제에서 <b>‘연애 · 2인 궁합’</b>을 고르시면 상대방 생년월일시를 적는 선택 칸이 나타납니다. 아시는 범위에서 적어 주시면 되고, 시간을 모르시면 생년월일까지만 적으셔도 괜찮습니다.</div>
+        </details>
+        <details class="faq__item">
+          <summary><span class="q" data-t="q.q6">AI가 쓴 글인가요?</span><span class="ic" aria-hidden="true"></span></summary>
+          <div class="a" data-th="q.a6">사주 원국(간지·오행·십성)은 <b>만세력 계산</b>으로 산출합니다. 해석 문장은 명리 해석의 틀에 따라 AI로 초안을 만들고, <b>판매자가 원국과 어긋나는 부분을 검수·수정</b>합니다. AI가 결과를 단독으로 결정하지 않으며, 리포트 표지와 하단에도 이 사실을 표기합니다.</div>
+        </details>
+        <details class="faq__item">
+          <summary><span class="q" data-t="q.q7">취소나 환불은 어떻게 되나요?</span><span class="ic" aria-hidden="true"></span></summary>
+          <div class="a" data-th="q.a7">작업 개시 전에는 전액 환불이 가능하고, 작업 개시 후에는 <b>아직 제공되지 않은 범위</b>에 대해 환불이 가능합니다. 전자상거래법에 따른 청약철회 기준이 그대로 적용됩니다. 판매자의 실수(정보 오기·오탈자)는 모든 판본에서 무료로 다시 만들어 드립니다.</div>
+        </details>
+        <details class="faq__item">
+          <summary><span class="q" data-t="q.q8">보낸 개인정보는 어떻게 처리되나요?</span><span class="ic" aria-hidden="true"></span></summary>
+          <div class="a" data-th="q.a8">보내주신 정보는 <b>리포트 작성 목적으로만</b> 사용하고, 작업이 끝나면 파기합니다. 2인 궁합으로 적어 주신 상대방 정보도 같은 목적으로만 사용합니다. 리포트에 쓰인 예시 인물과 생년월일은 상품 소개용 가상 인물이며, 실제 의뢰인의 자료가 아닙니다.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 의뢰 신청 ================= -->
+<section class="sec sec--tight" id="order">
+  <div class="wrap">
+    <div class="order">
+      <div class="order__side" data-reveal>
+        <span class="label"><i></i><span data-t="o.eyebrow">Order · 의뢰 신청</span></span>
+        <h2 data-th="o.h2">궁금한 주제로,<br>지금 의뢰해 보세요</h2>
+        <p data-t="o.p">아래 내용을 미리 적어 두시면 의뢰가 훨씬 빨라집니다. 결제는 이 페이지에서 카드·간편결제로, 또는 크몽에서 안전하게 진행하실 수 있습니다.</p>
+
+        <ul class="order__check">
+          <li><i></i><div data-th="o.k1">원하는 주제 <span>다섯 갈래 중 하나 — 신년운세·평생 대운·궁합·재물·학업</span></div></li>
+          <li><i></i><div data-th="o.k2">이름 · 성별 <span>리포트에 표기할 이름(호칭)</span></div></li>
+          <li><i></i><div data-th="o.k3">생년월일 <span>양력/음력, 음력이면 윤달 여부까지</span></div></li>
+          <li><i></i><div data-th="o.k4">태어난 시간 <span>모르시면 “모름” — 삼주로 풀이합니다</span></div></li>
+          <li><i></i><div data-th="o.k5">가장 궁금한 점 <span>판본에 따라 1~4가지</span></div></li>
+          <li><i></i><div data-th="o.k6">궁합 선택 시 상대방 생년월일시 <span>선택 · 아시는 범위에서</span></div></li>
+        </ul>
+
+        <div class="order__pay">
+          <p class="order__pay-t" data-t="pay.title">결제 방법</p>
+          <ul class="paychips">
+            <li data-t="pay.chip5">토스카드</li>
+            <li data-t="pay.chip1">신용카드</li>
+            <li data-t="pay.chip2">토스페이</li>
+            <li data-t="pay.chip3">카카오페이</li>
+            <li data-t="pay.chip4">네이버페이</li>
+          </ul>
+          <p class="order__pay-n" data-t="pay.sideNote">이 페이지에서 바로 결제하시면 신청 정보와 금액이 함께 전달됩니다. 크몽에서는 구매확정까지 보호되는 안전결제로 진행됩니다.</p>
+          <p class="order__pay-ov"><span class="soon soon--line" data-t="pay.soon">준비 중</span> <span data-t="pay.overseas">해외 카드 결제 (Visa · Mastercard · JCB)</span></p>
+        </div>
+      </div>
+
+      <form class="form" id="orderForm" novalidate data-reveal>
+        <div class="form__head">
+          <h3 data-t="form.h3">의뢰 정보 입력</h3>
+          <span class="form__tag"><svg class="ft__ic" aria-hidden="true"><use href="#ic-lock"/></svg> <span data-t="form.tag">보안 결제 · 개인정보 보호</span></span>
+        </div>
+
+        <div class="form__body">
+          <p class="form__prefill" id="miniPrefill" hidden data-t="form.prefill">지음당 미니사주에서 넘어온 정보로 이름·생년월일·시간·성별·판본을 미리 채워 두었습니다. 주제를 고르고 연락처만 적으면 접수됩니다.</p>
+          <div class="formok" id="formOk" role="status" aria-live="polite" hidden>
+            <b data-t="form.okTitle">접수 완료! 지음당으로 의뢰서가 전송되었습니다</b>
+            <p data-th="form.okBody">남겨 주신 사연을 확인한 뒤, 영업일 기준 24시간 안에 적어 주신 연락처로 답장드립니다. 결제는 상담 후에 진행하셔도 됩니다.</p>
+            <button class="formok__again" id="formOkAgain" type="button" data-t="form.okAgain">새 의뢰서 작성하기</button>
           </div>
-        </div>
-
-        <div class="faq__list" data-reveal>
-          <details class="faq__item" open>
-            <summary><span class="q" data-t="s6.q1">태어난 시간을 모르는데 괜찮나요?</span><span class="ic" aria-hidden="true"></span></summary>
-            <div class="a" data-th="s6.a1">괜찮습니다. 시간을 모르시면 <b>시주를 제외한 삼주(연·월·일)</b>로 풀이합니다. 다만 시주가 담당하는 영역(자녀·후반기·속마음 등)은 일부 생략되며, 그만큼 해석의 폭이 좁아진다는 점은 미리 알려 드립니다. 리포트에 “시간 미상 · 삼주 기준”이라고 표기합니다.</div>
-          </details>
-          <details class="faq__item">
-            <summary><span class="q" data-t="s6.q2">음력 생일인데 윤달 여부도 알려야 하나요?</span><span class="ic" aria-hidden="true"></span></summary>
-            <div class="a" data-th="s6.a2">네, <b>음력이면 윤달 여부까지</b> 알려 주세요. 양력·음력 구분과 윤달 여부에 따라 일주가 달라질 수 있습니다. 헷갈리시면 태어난 연도와 함께 “음력 8월 17일, 윤달 아님”처럼 적어 주시면 확인해 드립니다.</div>
-          </details>
-          <details class="faq__item">
-            <summary><span class="q" data-t="s6.q3">리포트는 어떤 형식으로 오나요?</span><span class="ic" aria-hidden="true"></span></summary>
-            <div class="a" data-th="s6.a3">A4 크기의 <b>PDF 파일</b>로 전달됩니다. 스탠다드는 1장 요약, 디럭스는 4페이지 리포트와 1장 요약, 프리미엄은 여기에 12개월 달력형 흐름표와 3년 요약이 더해집니다. 휴대폰에서도 열리며, 인쇄하셔도 됩니다.</div>
-          </details>
-          <details class="faq__item">
-            <summary><span class="q" data-t="s6.q4">수정은 몇 번까지 가능한가요?</span><span class="ic" aria-hidden="true"></span></summary>
-            <div class="a" data-th="s6.a4">디럭스·프리미엄은 <b>오탈자나 이해가 어려운 부분의 설명 보완을 1회</b> 요청하실 수 있습니다. 풀이 결과 자체를 바꿔 달라는 요청이나, 패키지 질문 수를 넘는 새 질문은 수정 범위가 아닙니다. 판매자의 실수(정보 오기·오탈자)는 모든 패키지에서 무료로 다시 만들어 드립니다.</div>
-          </details>
-          <details class="faq__item">
-            <summary><span class="q" data-t="s6.q5">AI가 쓴 글인가요?</span><span class="ic" aria-hidden="true"></span></summary>
-            <div class="a" data-th="s6.a5">사주 원국(간지·오행·십성)은 <b>만세력 계산</b>으로 산출합니다. 해석 문장은 명리 해석의 틀에 따라 AI로 초안을 만들고, <b>판매자가 원국과 어긋나는 부분을 검수·수정</b>합니다. AI가 결과를 단독으로 결정하지 않으며, 리포트 표지와 하단에도 이 사실을 표기합니다.</div>
-          </details>
-          <details class="faq__item">
-            <summary><span class="q" data-t="s6.q6">취소나 환불은 어떻게 되나요?</span><span class="ic" aria-hidden="true"></span></summary>
-            <div class="a" data-th="s6.a6">작업 개시 전에는 전액 환불이 가능하고, 작업 개시 후에는 <b>아직 제공되지 않은 범위</b>에 대해 환불이 가능합니다. 구매 확정 이후에는 크몽 고객센터를 통해 협의합니다. 전자상거래법에 따른 청약철회 기준이 그대로 적용됩니다.</div>
-          </details>
-          <details class="faq__item">
-            <summary><span class="q" data-t="s6.q7">보낸 개인정보는 어떻게 처리되나요?</span><span class="ic" aria-hidden="true"></span></summary>
-            <div class="a" data-th="s6.a7">보내주신 정보는 <b>리포트 작성 목적으로만</b> 사용하고, 작업이 끝나면 파기합니다. 리포트에 쓰인 예시 인물과 생년월일은 상품 소개용 가상 인물이며, 실제 의뢰인의 자료가 아닙니다.</div>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 07 의뢰 신청 ============ -->
-  <section class="section" id="order">
-    <div class="wrap">
-      <div class="order">
-        <div class="order__side" data-reveal>
-          <p class="eyebrow"><span class="no">07</span> <span data-t="s7.eyebrow">의뢰 신청</span></p>
-          <h2 data-th="s7.h2">2027년의 흐름,<br>지금 확인해 보세요</h2>
-          <p data-t="s7.p">아래 내용을 미리 적어 두시면 의뢰가 훨씬 빨라집니다. 결제는 이 페이지에서 카드·간편결제로, 또는 크몽에서 안전하게 진행하실 수 있습니다.</p>
-
-          <ul class="order__check">
-            <li><i></i><div data-th="s7.k1">이름 또는 리포트에 표기할 호칭</div></li>
-            <li><i></i><div data-th="s7.k2">생년월일 <span>양력/음력, 음력이면 윤달 여부까지</span></div></li>
-            <li><i></i><div data-th="s7.k3">태어난 시간 <span>모르시면 “모름” — 삼주로 풀이합니다</span></div></li>
-            <li><i></i><div data-th="s7.k4">가장 궁금한 점 <span>패키지에 따라 1~4가지</span></div></li>
-          </ul>
-
-          <div class="order__pay">
-            <p class="order__pay-t" data-t="pay.title">결제 방법</p>
-            <ul class="paychips">
-              <li data-t="pay.chip5">토스카드</li>
-              <li data-t="pay.chip1">신용카드</li>
-              <li data-t="pay.chip2">토스페이</li>
-              <li data-t="pay.chip3">카카오페이</li>
-              <li data-t="pay.chip4">네이버페이</li>
-            </ul>
-            <p class="order__pay-n" data-t="pay.sideNote">
-              이 페이지에서 바로 결제하시면 신청 정보와 금액이 함께 전달됩니다. 크몽에서는 구매확정까지 보호되는 안전결제로 진행됩니다.
-            </p>
-            <p class="order__pay-ov"><span class="soon soon--line" data-t="pay.soon">준비 중</span> <span data-t="pay.overseas">해외 카드 결제 (Visa · Mastercard · JCB)</span></p>
-          </div>
-        </div>
-
-        <form class="form" id="orderForm" novalidate data-reveal>
-          <div class="form__head">
-            <h3 data-t="form.h3">의뢰 정보 입력</h3>
-            <span class="form__tag"><svg class="ft__ic" aria-hidden="true"><use href="#ic-lock"/></svg> <span data-t="form.tag">보안 결제 · 개인정보 보호</span></span>
+          <div class="formok formok--err" id="formErr" role="alert" hidden>
+            <b data-t="form.errSendTitle">의뢰서를 보내지 못했습니다</b>
+            <p data-th="form.errSend">잠시 후 다시 시도해 주시거나, jieumdang@gmail.com 으로 내용을 보내 주세요.</p>
+            <a class="formok__again" id="formErrMail" href="mailto:jieumdang@gmail.com" data-t="form.errMail">메일로 직접 보내기</a>
           </div>
 
-          <div class="form__body">
-            <div class="formok" id="formOk" role="status" aria-live="polite" hidden>
-              <b data-t="form.okTitle">접수 완료! 지음당으로 의뢰서가 전송되었습니다</b>
-              <p data-th="form.okBody">남겨 주신 사연을 확인한 뒤, 영업일 기준 24시간 안에 적어 주신 연락처로 답장드립니다. 결제는 상담 후에 진행하셔도 됩니다.</p>
-              <button class="formok__again" id="formOkAgain" type="button" data-t="form.okAgain">새 의뢰서 작성하기</button>
-            </div>
-            <div class="formok formok--err" id="formErr" role="alert" hidden>
-              <b data-t="form.errSendTitle">의뢰서를 보내지 못했습니다</b>
-              <p data-th="form.errSend">잠시 후 다시 시도해 주시거나, jieumdang@gmail.com 으로 내용을 보내 주세요.</p>
-              <a class="formok__again" id="formErrMail" href="mailto:jieumdang@gmail.com" data-t="form.errMail">메일로 직접 보내기</a>
-            </div>
-            <div class="form__row form__row--2">
-              <div class="field">
-                <label for="f-name"><span data-t="form.name">이름 / 호칭</span> <span class="req">*</span></label>
-                <input class="input" id="f-name" name="name" type="text" data-t-ph="form.namePh" placeholder="리포트에 표기할 이름" autocomplete="name" required>
-                <p class="err" data-err="f-name"></p>
-              </div>
-              <div class="field">
-                <label for="f-birth"><span data-t="form.birth">생년월일</span> <span class="req">*</span></label>
-                <input class="input" id="f-birth" name="birth" type="text" inputmode="numeric" data-t-ph="form.birthPh" placeholder="예) 1992-08-17" autocomplete="bday">
-                <p class="err" data-err="f-birth"></p>
-              </div>
-            </div>
+          <div class="field">
+            <label for="f-topic"><span data-t="form.topic">원하는 주제</span> <span class="req">*</span></label>
+            <select class="select" id="f-topic" name="topic">
+              <option value="" data-t="form.topicPh">주제를 선택해 주세요</option>
+              <option value="newyear" data-t="form.t1">① 2027 정미년 신년운세 — 한 해 총운·월별 흐름·핵심 조언</option>
+              <option value="life" data-t="form.t2">② 평생 사주·대운 총정리 — 성향·적성·직업·10년 대운</option>
+              <option value="love" data-t="form.t3">③ 연애·2인 궁합 리포트 — 합·갈등 포인트·관계 흐름</option>
+              <option value="money" data-t="form.t4">④ 재물·이직/사업운 — 금전 흐름·타이밍·리스크</option>
+              <option value="study" data-t="form.t5">⑤ 학업·대학 진학운 — 입시·시험·적성·집중 시기</option>
+            </select>
+            <p class="err" data-err="f-topic"></p>
+          </div>
 
-            <div class="form__row form__row--2">
-              <div class="field">
-                <label><span data-t="form.cal">양력 / 음력</span> <span class="req">*</span></label>
-                <div class="seg" role="radiogroup" data-t-aria="form.calAria">
-                  <label class="seg__opt"><input type="radio" name="cal" value="solar" checked><span data-t="form.solar">양력</span></label>
-                  <label class="seg__opt"><input type="radio" name="cal" value="lunar"><span data-t="form.lunar">음력</span></label>
-                </div>
-              </div>
-              <div class="field">
-                <label for="f-time" data-t="form.time">태어난 시간</label>
-                <select class="select" id="f-time" name="time">
-                  <option value="unknown" data-t="form.timeUnknown">모름 — 삼주로 풀이</option>
-                  <option>00:00</option><option>01:00</option><option>02:00</option><option>03:00</option>
-                  <option>04:00</option><option>05:00</option><option>06:00</option><option>07:00</option>
-                  <option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option>
-                  <option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option>
-                  <option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option>
-                  <option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field hidden" id="f-leap-wrap">
-              <label class="check" for="f-leap" style="font-size:.8rem">
-                <input type="checkbox" id="f-leap" name="leap">
-                <span data-th="form.leap"><b>윤달에 태어났습니다</b> — 음력 윤달 여부를 체크해 주세요</span>
-              </label>
-            </div>
-
-            <div class="form__row form__row--2">
-              <div class="field">
-                <label for="f-contact"><span data-t="form.contact">연락처 또는 이메일</span> <span class="req">*</span></label>
-                <input class="input" id="f-contact" name="contact" type="text" data-t-ph="form.contactPh" placeholder="010-0000-0000 / name@mail.com" autocomplete="email">
-                <p class="err" data-err="f-contact"></p>
-              </div>
-              <div class="field">
-                <label for="f-plan"><span data-t="form.plan">상품 선택</span> <span class="req">*</span></label>
-                <select class="select" id="f-plan" name="plan">
-                  <option value="standard" data-t="form.optStd">스탠다드 · 1장 요약 — 14,900원</option>
-                  <option value="deluxe" selected data-t="form.optDeluxe">디럭스 · 4페이지 정밀 — 26,900원</option>
-                  <option value="premium" data-t="form.optPrem">프리미엄 · 4페이지 + 12개월 — 44,900원</option>
-                </select>
-              </div>
-            </div>
-
+          <div class="form__row form__row--2">
             <div class="field">
-              <label for="f-q"><span data-t="form.q">가장 궁금한 점</span> <span class="hint" data-t="form.qHint">선택 · 패키지에 따라 1~4가지</span></label>
-              <textarea class="textarea" id="f-q" name="question" data-t-ph="form.qPh" placeholder="예) 올해 이직을 해도 될까요? / 3~5월에 계약을 해도 괜찮을지 궁금합니다."></textarea>
+              <label for="f-plan"><span data-t="form.plan">패키지 선택</span> <span class="req">*</span></label>
+              <select class="select" id="f-plan" name="plan">
+                <option value="lite" data-t="form.optLite">라이트 · 1장 요약 — 9,900원</option>
+                <option value="standard" selected data-t="form.optStd">스탠다드 · 4~5쪽 심층 — 24,900원</option>
+                <option value="premium" data-t="form.optPrem">프리미엄 · 대운·3년 포함 — 49,000원</option>
+              </select>
             </div>
-
-            <label class="check" for="f-agree">
-              <input type="checkbox" id="f-agree" name="agree">
-              <span data-th="form.agree"><b>개인정보 수집·이용에 동의합니다.</b> 생년월일시와 연락처는 리포트 작성 목적으로만 사용하고, 작업 완료 후 파기합니다.</span>
-            </label>
-            <p class="err" data-err="f-agree"></p>
+            <div class="field">
+              <label for="f-name"><span data-t="form.name">이름 / 호칭</span> <span class="req">*</span></label>
+              <input class="input" id="f-name" name="name" type="text" data-t-ph="form.namePh" placeholder="리포트에 표기할 이름" autocomplete="name" required>
+              <p class="err" data-err="f-name"></p>
+            </div>
           </div>
 
-          <div class="form__foot">
-            <div class="pay">
-              <p class="pay__title" data-t="pay.title">결제 방법</p>
-              <div class="pay__btns">
-                <button class="paybtn paybtn--gold" type="submit" id="payEmail" data-pay="email">
-                  <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-lock"/></svg>
-                  <span class="paybtn__tx">
-                    <b data-t="pay.email">무료 의뢰서 먼저 접수하기</b>
-                    <span data-t="pay.emailSub">이메일 접수 · 결제 없이 상담</span>
-                  </span>
-                </button>
-                <button class="paybtn paybtn--line" type="submit" id="payDirect" data-pay="direct" data-state="coming-soon">
-                  <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-card"/></svg>
-                  <span class="paybtn__tx">
-                    <b><span data-t="pay.direct">홈페이지 바로 결제</span> <span class="soon" data-t="pay.soon">준비 중</span></b>
-                    <span data-t="pay.directSub">카드 · 간편결제</span>
-                  </span>
-                </button>
-                <a class="paybtn paybtn--line" href="https://kmong.com" target="_blank" rel="noopener" data-pay="kmong">
-                  <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-bag"/></svg>
-                  <span class="paybtn__tx">
-                    <b data-t="pay.kmong">크몽에서 결제하기</b>
-                    <span data-t="pay.kmongSub">안전결제 · 구매확정 보호</span>
-                  </span>
-                </a>
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label><span data-t="form.gender">성별</span> <span class="req">*</span></label>
+              <div class="seg" role="radiogroup" data-t-aria="form.genderAria" data-seg="gender">
+                <label class="seg__opt"><input type="radio" name="gender" value="male"><span data-t="form.male">남</span></label>
+                <label class="seg__opt"><input type="radio" name="gender" value="female"><span data-t="form.female">여</span></label>
               </div>
-              <p class="pay__note" data-t="pay.note">
-                홈페이지 직접 결제는 오픈 준비 중입니다. 지금은 크몽 안전결제로 바로 의뢰하실 수 있습니다.
-              </p>
+              <p class="err" data-err="f-gender"></p>
             </div>
-            <p class="form__note" data-th="form.note">
-              결제 정보는 PG사(토스페이먼츠)를 통해 암호화되어 처리되며, 카드 정보는 저희 쪽에 저장되지 않습니다.
-              신청 내용은 리포트 작성 목적으로만 사용합니다.
-            </p>
+            <div class="field">
+              <label for="f-birth"><span data-t="form.birth">생년월일</span> <span class="req">*</span></label>
+              <input class="input" id="f-birth" name="birth" type="text" inputmode="numeric" data-t-ph="form.birthPh" placeholder="예) 1992-08-17" autocomplete="bday">
+              <p class="err" data-err="f-birth"></p>
+            </div>
           </div>
-        </form>
-      </div>
-    </div>
-  </section>
-</main>
 
-<!-- ============ 푸터 ============ -->
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label><span data-t="form.cal">양력 / 음력</span> <span class="req">*</span></label>
+              <div class="seg" role="radiogroup" data-t-aria="form.calAria">
+                <label class="seg__opt"><input type="radio" name="cal" value="solar" checked><span data-t="form.solar">양력</span></label>
+                <label class="seg__opt"><input type="radio" name="cal" value="lunar"><span data-t="form.lunar">음력</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-time" data-t="form.time">태어난 시간</label>
+              <select class="select" id="f-time" name="time">
+                <option value="unknown" data-t="form.timeUnknown">모름 — 삼주로 풀이</option>
+                <option>00:00</option><option>01:00</option><option>02:00</option><option>03:00</option>
+                <option>04:00</option><option>05:00</option><option>06:00</option><option>07:00</option>
+                <option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option>
+                <option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option>
+                <option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option>
+                <option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field hidden" id="f-leap-wrap">
+            <label class="check" for="f-leap" style="font-size:.8rem">
+              <input type="checkbox" id="f-leap" name="leap">
+              <span data-th="form.leap"><b>윤달에 태어났습니다</b> — 음력 윤달 여부를 체크해 주세요</span>
+            </label>
+          </div>
+
+          <div class="field hidden" id="f-partner-wrap">
+            <label for="f-partner"><span data-t="form.partner">상대방 생년월일시</span> <span class="hint" data-t="form.partnerHint">선택 · 연애 · 2인 궁합일 때</span></label>
+            <input class="input" id="f-partner" name="partner" type="text" data-t-ph="form.partnerPh" placeholder="예) 1993-04-02 · 양력 · 시간 모름 (아시는 범위에서)">
+            <p class="err" data-err="f-partner"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-contact"><span data-t="form.contact">연락처 또는 이메일</span> <span class="req">*</span></label>
+            <input class="input" id="f-contact" name="contact" type="text" data-t-ph="form.contactPh" placeholder="010-0000-0000 / name@mail.com" autocomplete="email">
+            <p class="err" data-err="f-contact"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-q"><span data-t="form.q">가장 궁금한 점</span> <span class="hint" data-t="form.qHint">선택 · 판본에 따라 1~4가지</span></label>
+            <textarea class="textarea" id="f-q" name="question" data-t-ph="form.qPh" placeholder="예) 올해 이직을 해도 될까요? / 3~5월에 계약을 해도 괜찮을지 궁금합니다."></textarea>
+          </div>
+
+          <label class="check" for="f-agree">
+            <input type="checkbox" id="f-agree" name="agree">
+            <span data-th="form.agree"><b>개인정보 수집·이용에 동의합니다.</b> 이름·성별·생년월일시와 연락처는 리포트 작성 목적으로만 사용하고, 작업 완료 후 파기합니다.</span>
+          </label>
+          <p class="err" data-err="f-agree"></p>
+        </div>
+
+        <div class="form__foot">
+          <div class="pay">
+            <p class="pay__title" data-t="pay.title">결제 방법</p>
+            <div class="pay__btns">
+              <button class="paybtn paybtn--gold" type="submit" id="payEmail" data-pay="email">
+                <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-lock"/></svg>
+                <span class="paybtn__tx">
+                  <b data-t="pay.email">무료 의뢰서 먼저 접수하기</b>
+                  <span data-t="pay.emailSub">이메일 접수 · 결제 없이 상담</span>
+                </span>
+              </button>
+              <button class="paybtn paybtn--line" type="submit" id="payDirect" data-pay="direct" data-state="coming-soon">
+                <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-card"/></svg>
+                <span class="paybtn__tx">
+                  <b><span data-t="pay.direct">홈페이지 바로 결제</span> <span class="soon" data-t="pay.soon">준비 중</span></b>
+                  <span data-t="pay.directSub">카드 · 간편결제</span>
+                </span>
+              </button>
+              <a class="paybtn paybtn--line" href="https://kmong.com" target="_blank" rel="noopener" data-pay="kmong">
+                <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-bag"/></svg>
+                <span class="paybtn__tx">
+                  <b data-t="pay.kmong">크몽에서 결제하기</b>
+                  <span data-t="pay.kmongSub">안전결제 · 구매확정 보호</span>
+                </span>
+              </a>
+            </div>
+            <p class="pay__note" data-t="pay.note">홈페이지 직접 결제는 오픈 준비 중입니다. 지금은 의뢰서 접수 또는 크몽 안전결제로 바로 의뢰하실 수 있습니다.</p>
+          </div>
+          <p class="form__note" data-th="form.note">결제 정보는 PG사(토스페이먼츠)를 통해 암호화되어 처리되며, 카드 정보는 저희 쪽에 저장되지 않습니다. 신청 내용은 리포트 작성 목적으로만 사용합니다.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<!-- ================= 푸터 ================= -->
 <footer class="ft">
   <div class="wrap">
     <div class="ft__top">
       <div>
-        <div class="ft__brand">
-          <svg class="brand__mark" aria-hidden="true"><use href="#emblem"/></svg>
-          <div><b data-t="brand.name">지음당</b><span data-t="brand.sub">知音堂 · JIEUMDANG</span></div>
-        </div>
-        <p class="ft__tag" data-t="ft.tag">정통 명리학의 원국 산출 위에 2027 정미년의 흐름을 얹어, 읽고 쓸 수 있는 리포트로 정리합니다.</p>
+        <div class="ft__word"><b data-t="ft.word">지음당</b><span>知音堂</span></div>
+        <p data-t="ft.tag">정통 명리학의 원국 산출 위에 주제별 풀이를 얹어, 읽고 쓸 수 있는 리포트로 정리합니다.</p>
       </div>
       <div>
         <h4 data-t="ft.menu">Menu</h4>
-        <div class="ft__links">
-          <a href="#service" data-t="nav.service">서비스 소개</a>
-          <a href="#sample" data-t="nav.sample">샘플 미리보기</a>
-          <a href="#pricing" data-t="nav.pricing">가격 안내</a>
-          <a href="#faq" data-t="nav.faq">자주 묻는 질문</a>
-        </div>
+        <ul>
+          <li><a href="#topic-newyear" data-t="nav.t1">신년운세</a></li>
+          <li><a href="#topic-life" data-t="nav.t2">평생·대운</a></li>
+          <li><a href="#topic-love" data-t="nav.t3">연애·궁합</a></li>
+          <li><a href="#topic-money" data-t="nav.t4">재물·사업</a></li>
+          <li><a href="#topic-study" data-t="nav.t5">학업·진학</a></li>
+          <li><a href="#plans" data-t="nav.plans">가격 안내</a></li>
+          <li><a href="#faq" data-t="nav.faq">자주 묻는 질문</a></li>
+        </ul>
       </div>
       <div>
         <h4 data-t="ft.contact">Contact</h4>
-        <div class="ft__links">
-          <a class="ft__mail" href="mailto:jieumdang@gmail.com">jieumdang@gmail.com</a>
-          <a href="https://kmong.com" target="_blank" rel="noopener"><span data-t="ft.kmong">크몽에서 의뢰하기</span> ↗</a>
-          <a href="#order" data-t="ft.order">의뢰 신청서 보기</a>
-        </div>
+        <ul>
+          <li><a href="mailto:jieumdang@gmail.com">jieumdang@gmail.com</a></li>
+          <li><a href="https://kmong.com" target="_blank" rel="noopener"><span data-t="ft.kmong">크몽에서 의뢰하기</span> ↗</a></li>
+          <li><a href="#order" data-t="ft.order">의뢰 신청서 보기</a></li>
+        </ul>
       </div>
       <div>
         <h4 data-t="ft.bizTitle">사업자 정보</h4>
-        <dl class="biz">
+        <dl>
           <div><dt data-t="ft.biz.companyK">상호</dt><dd data-t="brand.name">지음당</dd></div>
           <div><dt data-t="ft.biz.ceoK">대표자</dt><dd data-t="ft.biz.ceo">이석민</dd></div>
           <div><dt data-t="ft.biz.regK">사업자등록번호</dt><dd data-t="ft.biz.reg">000-00-00000</dd></div>
@@ -1685,12 +1449,13 @@ html[lang="ja"] .hero__title .accent{white-space:normal}
 
     <div class="ft__bottom">
       <span>© 2026 <span data-t="brand.name">지음당</span>. All rights reserved.</span>
-      <span class="mark">SINCE 2026 · SEOUL</span>
+      <em>2027 丁未</em>
+      <span data-t="ft.bottomNote">표본 속 인물은 가상 인물입니다 · 정통 명리학 원국 산출 + AI 분석 참고용</span>
     </div>
   </div>
 </footer>
 
-<!-- ============ 라이트박스 ============ -->
+<!-- ================= 라이트박스 ================= -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" data-t-aria="lb.aria" hidden>
   <button class="lb__close" id="lbClose" data-t-aria="lb.close" aria-label="닫기">✕</button>
   <button class="lb__nav lb__nav--prev" id="lbPrev" data-t-aria="lb.prev" aria-label="이전 이미지">←</button>
@@ -1701,28 +1466,24 @@ html[lang="ja"] .hero__title .accent{white-space:normal}
   </div>
 </div>
 
-<!-- ============ 결제 준비 안내 모달 ============ -->
+<!-- ================= 결제 준비 안내 모달 ================= -->
 <div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle" hidden>
   <div class="modal__panel">
-    <svg class="em" aria-hidden="true"><use href="#emblem"/></svg>
     <h3 id="payModalTitle" data-t="pay.modal.title">결제를 준비하고 있습니다</h3>
-    <p data-th="pay.modal.body">
-      홈페이지 직접 결제는 <b>오픈 준비 중</b>이며, 현재는 크몽 안전결제로 바로 의뢰하실 수 있습니다.
-      카드·간편결제와 해외 카드 결제는 <b>PG 연동</b>이 끝나는 대로 함께 열립니다.
-    </p>
+    <p data-th="pay.modal.body">홈페이지 직접 결제는 <b>오픈 준비 중</b>이며, 현재는 의뢰서 접수 또는 크몽 안전결제로 바로 의뢰하실 수 있습니다. 카드·간편결제와 해외 카드 결제는 <b>PG 연동</b>이 끝나는 대로 함께 열립니다.</p>
     <dl class="paysum">
-      <div><dt data-t="pay.modal.planLabel">상품</dt><dd id="payPlanName">디럭스 · 4페이지 정밀</dd></div>
-      <div><dt data-t="pay.modal.amountLabel">결제 금액</dt><dd id="payPlanAmount">26,900원</dd></div>
+      <div><dt data-t="pay.modal.planLabel">상품</dt><dd id="payPlanName">스탠다드 · 4~5쪽 심층</dd></div>
+      <div><dt data-t="pay.modal.amountLabel">결제 금액</dt><dd id="payPlanAmount">24,900원</dd></div>
       <div><dt data-t="pay.modal.methodLabel">결제 수단</dt><dd id="payMethod">카드 · 간편결제</dd></div>
     </dl>
     <div class="acts">
       <a class="btn btn--gold btn--block" href="https://kmong.com" target="_blank" rel="noopener" data-t="pay.modal.cta">크몽에서 결제하기</a>
-      <button class="btn btn--block" id="payModalClose" type="button" data-t="pay.modal.close">닫기</button>
+      <button class="btn btn--block btn--ghost" id="payModalClose" type="button" data-t="pay.modal.close">닫기</button>
     </div>
   </div>
 </div>
 
-<!-- ============ 약관 / 개인정보 / 환불 모달 ============ -->
+<!-- ================= 약관 / 개인정보 / 환불 모달 ================= -->
 <div class="modal modal--doc" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle" hidden>
   <div class="modal__panel modal__panel--doc">
     <div class="doc__head">
@@ -1734,26 +1495,26 @@ html[lang="ja"] .hero__title .accent{white-space:normal}
   </div>
 </div>
 
-<!-- ============ 약관 한국어 원문 (화면에 노출되지 않고 모달에서만 사용) ============ -->
+<!-- ================= 약관 한국어 원문 (화면에 노출되지 않고 모달에서만 사용) ================= -->
 <div hidden id="doc-source">
   <p id="doc-title-terms">이용약관</p>
   <div id="doc-terms">
     <h4>제1조 (목적)</h4>
-    <p>이 약관은 지음당(知音堂, 이하 “회사”)이 제공하는 2027 정미년 사주 리포트 작성 서비스(이하 “서비스”)의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정하는 것을 목적으로 합니다.</p>
+    <p>이 약관은 지음당(知音堂, 이하 “회사”)이 제공하는 사주 PDF 리포트 작성 서비스(이하 “서비스”)의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정하는 것을 목적으로 합니다.</p>
     <h4>제2조 (정의)</h4>
     <ul>
       <li>“이용자”란 이 약관에 따라 서비스를 이용하는 자를 말합니다.</li>
-      <li>“리포트”란 이용자가 제공한 생년월일시를 바탕으로 제작한 PDF 문서를 말합니다.</li>
+      <li>“리포트”란 이용자가 제공한 주제와 생년월일시를 바탕으로 제작한 PDF 문서를 말합니다.</li>
       <li>“홈페이지 결제”란 회사가 결제대행사(PG)와 연동하여 제공하는 카드·간편결제 수단을 말합니다.</li>
     </ul>
     <h4>제3조 (약관의 게시와 변경)</h4>
     <p>회사는 이 약관을 홈페이지에 게시합니다. 약관을 변경할 때에는 시행일 7일 전에 공지하며, 이용자에게 불리한 변경은 30일 전에 공지합니다.</p>
     <h4>제4조 (서비스의 내용)</h4>
-    <p>회사는 이용자가 신청한 패키지에 따라 1장 요약 또는 4페이지 상세 리포트를 PDF로 제작·전달합니다. 작업 기간은 정보를 받은 날부터 계산하며 스탠다드 12시간, 디럭스·프리미엄 1일이 소요됩니다.</p>
+    <p>회사는 이용자가 신청한 주제(2027 정미년 신년운세, 평생 사주·대운 총정리, 연애·2인 궁합, 재물·이직/사업운, 학업·대학 진학운)와 패키지(라이트·스탠다드·프리미엄)에 따라 1장 요약부터 4~5쪽 상세 리포트를 PDF로 제작·전달합니다. 작업 기간은 정보를 받은 날부터 계산하며 라이트 12시간, 스탠다드·프리미엄 1일이 소요됩니다.</p>
     <h4>제5조 (신청 및 계약의 성립)</h4>
-    <p>이용자는 이름·생년월일·연락처 등 필수 정보를 제공하고 개인정보 수집·이용에 동의함으로써 신청합니다. 계약은 회사가 결제를 확인하고 접수를 통지한 때 성립합니다.</p>
+    <p>이용자는 이름·성별·생년월일·연락처 등 필수 정보를 제공하고 개인정보 수집·이용에 동의함으로써 신청합니다. 계약은 회사가 결제를 확인하고 접수를 통지한 때 성립합니다.</p>
     <h4>제6조 (결제)</h4>
-    <p>결제는 홈페이지 카드·간편결제 또는 크몽을 통해 이루어집니다. 표시 금액은 부가가치세를 포함합니다.</p>
+    <p>결제는 홈페이지 카드·간편결제, 계좌 안내 또는 크몽을 통해 이루어집니다. 표시 금액은 부가가치세를 포함합니다.</p>
     <h4>제7조 (청약철회 및 환불)</h4>
     <p>환불은 「환불규정」에 따릅니다. 콘텐츠 제공이 시작된 경우 「콘텐츠산업 진흥법」 및 「전자상거래법」이 정한 범위에서 청약철회가 제한될 수 있습니다.</p>
     <h4>제8조 (회사의 의무)</h4>
@@ -1772,8 +1533,8 @@ html[lang="ja"] .hero__title .accent{white-space:normal}
   <div id="doc-privacy">
     <h4>1. 수집하는 개인정보 항목</h4>
     <ul>
-      <li>필수: 이름(호칭), 생년월일(양력/음력·윤달), 연락처 또는 이메일</li>
-      <li>선택: 태어난 시간, 상담 희망 내용</li>
+      <li>필수: 이름(호칭), 성별, 생년월일(양력/음력·윤달), 연락처 또는 이메일</li>
+      <li>선택: 태어난 시간, 상대방 생년월일시(연애·2인 궁합 선택 시), 상담 희망 내용</li>
       <li>결제 시: 결제수단 정보 (카드 정보는 PG사가 처리하며 회사는 저장하지 않습니다)</li>
     </ul>
     <h4>2. 수집·이용 목적</h4>
@@ -1813,7 +1574,7 @@ html[lang="ja"] .hero__title .accent{white-space:normal}
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261215c"></script>
-<script src="assets/app.js?v=20261215c"></script>
+<script src="assets/i18n.js?v=20261217a"></script>
+<script src="assets/app.js?v=20261217a"></script>
 </body>
 </html>
