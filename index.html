@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>지음당 · 사주 PDF 리포트 | 2027 신년운세 · 대운 · 궁합 · 재물 · 학업 — 知音堂</title>
-<meta name="description" content="만세력으로 세운 사주 원국 위에 주제별 풀이를 얹은 맞춤 PDF 리포트. 2027 정미년 신년운세, 평생 사주·대운, 연애·2인 궁합, 재물·이직/사업운, 학업·대학 진학운 — 다섯 주제, 9,900원부터. 지음당(知音堂).">
-<meta property="og:title" content="지음당 · 사주 PDF 리포트 — 다섯 주제, 9,900원부터">
-<meta property="og:description" content="2027 신년운세 · 평생 사주·대운 · 연애·2인 궁합 · 재물·이직/사업운 · 학업·대학 진학운. 절기 기준 만세력 원국 산출 + AI 초안 + 사람 검수.">
+<title>지음당 · 사주 PDF 리포트 | 2027 신년운세 · 궁합 · 재물·이사 · 학업 — 知音堂</title>
+<meta name="description" content="만세력으로 세운 사주 원국 위에 주제별 풀이를 얹은 맞춤 PDF 리포트. 2027 정미년 신년운세, 관계·2인 궁합, 재물·이직·사업·이사운, 학업·대학 진학운 — 네 주제, 5,000원부터. 지음당(知音堂).">
+<meta property="og:title" content="지음당 · 사주 PDF 리포트 — 네 주제, 5,000원부터">
+<meta property="og:description" content="2027 신년운세 · 관계·2인 궁합 · 재물·이직·사업·이사운 · 학업·대학 진학운. 절기 기준 만세력 원국 산출 + AI 초안 + 사람 검수.">
 <meta property="og:image" content="assets/img/sample-cover.png">
 <link rel="icon" href="assets/img/logo-eden.png">
 <style>
@@ -163,9 +163,13 @@ ul,ol{padding:0;margin:0;list-style:none}
 .mmenu .btn{margin-top:22px;background:var(--clay);color:#FFF6F0}
 body.no-scroll{overflow:hidden}
 
-/* ---------- 히어로 ---------- */
-.hero{position:relative;padding:clamp(26px,4vw,54px) 0 clamp(40px,5vw,70px);overflow:hidden}
-.hero__grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4vw,64px);align-items:center}
+/* ---------- 히어로 (타이포·CTA 중심) ---------- */
+.hero{position:relative;padding:clamp(34px,5.4vw,78px) 0 clamp(40px,5.4vw,78px);overflow:hidden}
+.hero::before{
+  content:"";position:absolute;left:50%;top:-160px;width:min(920px,120vw);height:520px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(198,107,68,.14),transparent 68%);pointer-events:none;
+}
+.hero__in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero__badge{
   display:inline-flex;align-items:center;gap:10px;
   padding:7px 14px 7px 11px;border-radius:999px;
@@ -175,9 +179,9 @@ body.no-scroll{overflow:hidden}
 .hero__badge i{width:6px;height:6px;background:var(--clay);border-radius:50%;display:block}
 .hero__badge em{font-style:normal;font-family:var(--serif);font-weight:500;color:var(--muted-2);letter-spacing:.06em;font-size:.68rem}
 .hero h1{
-  margin-top:clamp(16px,2vw,22px);
-  font-size:clamp(2.25rem,4.6vw,3.75rem);
-  font-weight:800;line-height:1.12;letter-spacing:-.055em;
+  margin-top:clamp(18px,2.2vw,26px);max-width:16em;
+  font-size:clamp(2.5rem,6vw,4.35rem);
+  font-weight:800;line-height:1.1;letter-spacing:-.058em;
 }
 .hero h1 .s{font-family:var(--serif);font-weight:600;letter-spacing:-.03em}
 .hero h1 .clay{color:var(--clay)}
@@ -187,11 +191,11 @@ body.no-scroll{overflow:hidden}
   background:rgba(198,107,68,.15);z-index:-1;border-radius:3px;
 }
 .hero__lead{
-  margin-top:clamp(16px,2vw,22px);max-width:34em;
-  font-size:clamp(.9rem,1.05vw,.98rem);line-height:1.9;color:var(--muted);font-weight:400;
+  margin-top:clamp(18px,2.2vw,26px);max-width:38em;
+  font-size:clamp(.94rem,1.1vw,1.04rem);line-height:1.95;color:var(--muted);font-weight:400;
 }
 .hero__lead b{color:var(--ink);font-weight:600}
-.hero__actions{display:flex;align-items:center;gap:16px;margin-top:clamp(22px,3vw,32px);flex-wrap:wrap}
+.hero__actions{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:clamp(24px,3vw,34px);flex-wrap:wrap}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;
@@ -211,61 +215,20 @@ body.no-scroll{overflow:hidden}
   border-bottom:1px solid rgba(18,41,35,.3);padding-bottom:3px;
 }
 .link-more:hover{color:var(--clay);border-color:var(--clay)}
-.hero__proof{
-  margin-top:clamp(24px,3vw,34px);display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);flex-wrap:wrap;
-  font-size:.74rem;color:var(--muted);
+/* 히어로 아래 주제 바로가기 필 */
+.hero__jump{
+  position:relative;margin-top:clamp(28px,3.6vw,44px);display:flex;align-items:center;justify-content:center;
+  gap:8px;flex-wrap:wrap;
 }
-.hero__proof span{display:inline-flex;align-items:center;gap:7px}
-.hero__proof span::before{content:"";width:14px;height:1px;background:var(--muted-2)}
-
-/* ---------- 위젯 카드 ---------- */
-.widget{
-  position:relative;background:var(--stone-3);
-  border:1px solid rgba(18,41,35,.08);border-radius:30px;
-  padding:20px;
-  box-shadow:0 40px 70px -52px rgba(18,41,35,.7),0 2px 0 rgba(255,255,255,.8) inset;
+.hero__jump a{
+  display:inline-flex;align-items:baseline;gap:8px;padding:10px 17px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,253,248,.72);color:var(--pine);
+  font-size:.78rem;font-weight:600;letter-spacing:-.01em;
+  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
 }
-.widget::before{
-  content:"";position:absolute;inset:-14px -14px auto auto;width:120px;height:120px;
-  background:radial-gradient(circle,rgba(198,107,68,.22),transparent 70%);
-  border-radius:50%;filter:blur(6px);z-index:-1;
-}
-.widget__head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.widget__title{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--pine)}
-.widget__dot{width:7px;height:7px;border-radius:50%;background:#4E9E72;box-shadow:0 0 0 3px rgba(78,158,114,.16)}
-.widget__han{font-family:var(--serif);font-size:.68rem;letter-spacing:.18em;color:var(--muted-2)}
-.tabs{display:flex;gap:4px;margin-top:14px;padding:4px;background:rgba(18,41,35,.055);border-radius:12px}
-.tabs a,.tabs span{
-  flex:1;text-align:center;font-size:.72rem;font-weight:600;color:var(--muted);
-  padding:8px 4px;border-radius:9px;letter-spacing:-.01em;
-}
-.tabs a:hover{color:var(--pine)}
-.tabs .on{background:#FFFDF8;color:var(--pine);box-shadow:0 2px 6px -3px rgba(18,41,35,.4)}
-.widget__body{margin-top:16px}
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.pillar{background:#FFFDF8;border:1px solid rgba(18,41,35,.07);border-radius:12px;padding:9px 6px;text-align:center}
-.pillar span{display:block;font-size:.56rem;letter-spacing:.1em;color:var(--muted-2);font-weight:600}
-.pillar b{display:block;font-family:var(--serif);font-size:1.02rem;font-weight:600;color:var(--pine);letter-spacing:.02em;margin-top:2px;line-height:1.25}
-.pillar em{display:block;font-style:normal;font-size:.54rem;color:var(--muted-2);margin-top:1px}
-.ohang{margin-top:14px;display:grid;gap:7px}
-.ohang div{display:grid;grid-template-columns:22px 1fr 54px;gap:8px;align-items:center;font-size:.62rem;color:var(--muted)}
-.ohang i{height:5px;border-radius:3px;display:block;background:linear-gradient(90deg,var(--clay) var(--w),rgba(18,41,35,.1) var(--w))}
-.ohang b{font-weight:600;color:var(--pine);text-align:right;font-size:.6rem;white-space:nowrap;letter-spacing:-.02em}
-.widget__row{
-  margin-top:14px;padding-top:14px;border-top:1px solid rgba(18,41,35,.1);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.widget__row p{font-size:.68rem;color:var(--muted);line-height:1.5}
-.widget__row b{display:block;font-size:.86rem;font-weight:700;color:var(--pine);letter-spacing:-.02em}
-.widget__row .btn{height:38px;padding:0 14px;font-size:.72rem;white-space:nowrap}
-.widget__foot{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.widget__foot a{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  padding:9px 6px;border-radius:10px;background:rgba(18,41,35,.055);
-  font-size:.68rem;font-weight:600;color:var(--pine);transition:background .25s;
-}
-.widget__foot a:hover{background:rgba(18,41,35,.1)}
-.widget__foot em{font-style:normal;font-size:.54rem;background:var(--clay);color:#FFF;padding:1px 5px;border-radius:4px;letter-spacing:.04em}
+.hero__jump a em{font-style:normal;font-size:.66rem;font-weight:700;color:var(--clay);letter-spacing:0}
+.hero__jump a:hover{background:var(--pine);border-color:var(--pine);color:#F5F2E9;transform:translateY(-2px)}
+.hero__jump a:hover em{color:var(--clay-2)}
 
 /* ---------- 마퀴 ---------- */
 .marquee{background:var(--pine);color:#DCE4DA;overflow:hidden;padding:16px 0;margin-top:clamp(10px,2vw,24px)}
@@ -310,10 +273,9 @@ body.no-scroll{overflow:hidden}
 .card--wide h3{color:#FAF8F1}
 .card--wide .card__tag{color:#F0C4AB;background:rgba(198,107,68,.2)}
 
-/* ---------- 5대 주제 ---------- */
-.topics{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.6vw,18px);margin-top:clamp(28px,4vw,44px)}
-.topic{grid-column:span 2;display:flex;flex-direction:column;position:relative}
-.topic:nth-child(4),.topic:nth-child(5){grid-column:span 3}
+/* ---------- 4대 주제 ---------- */
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,18px);margin-top:clamp(28px,4vw,44px)}
+.topic{display:flex;flex-direction:column;position:relative;text-align:left;width:100%;border:1px solid var(--line);background:#FFFDF8;cursor:pointer}
 .topic .card__ic{margin-bottom:14px}
 .topic__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
 .topic__no{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--clay);letter-spacing:.04em}
@@ -326,48 +288,78 @@ body.no-scroll{overflow:hidden}
   transition:color .25s,border-color .25s;
 }
 .topic:hover .topic__go{color:var(--clay);border-color:var(--clay)}
+.topic.is-on{background:var(--pine);border-color:var(--pine);color:#EDF1EA;box-shadow:0 28px 50px -42px rgba(18,41,35,.9)}
+.topic.is-on h3{color:#FAF8F1}
+.topic.is-on p{color:rgba(237,241,234,.68)}
+.topic.is-on .topic__no{color:var(--clay-2)}
+.topic.is-on .topic__en{color:rgba(237,241,234,.45)}
+.topic.is-on .card__ic{background:rgba(255,255,255,.1);color:#F5F2E9}
+.topic.is-on .card__tag{color:#F0C4AB;background:rgba(198,107,68,.22)}
+.topic.is-on .topic__go{color:#F3C4AC;border-color:rgba(243,196,172,.6)}
+.topic__price{display:block;margin-top:12px;font-size:.7rem;font-weight:700;letter-spacing:0;color:var(--muted-2)}
+.topic.is-on .topic__price{color:rgba(237,241,234,.55)}
 
-/* ---------- 판본 ---------- */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,18px);margin-top:clamp(28px,4vw,44px);align-items:stretch}
+/* ---------- 주제별 요금·등급 패널 ---------- */
+.tierpanel{margin-top:clamp(22px,3.2vw,36px);border-top:1px solid var(--line);padding-top:clamp(18px,2.6vw,28px);scroll-margin-top:110px}
+.tierpanel__head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tierpanel__eyebrow{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
+.tierpanel__head h3{margin-top:8px;font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:800;letter-spacing:-.045em}
+.tierpanel__head h3 span{color:var(--clay)}
+.tierpanel__note{font-size:.76rem;line-height:1.8;color:var(--muted);max-width:28em;padding-bottom:4px;text-align:right}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px);margin-top:clamp(18px,2.4vw,26px);align-items:stretch}
+.plans--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plans--1{grid-template-columns:minmax(0,1fr)}
 .plan{
   display:flex;flex-direction:column;background:#FFFDF8;border:1px solid var(--line);
-  border-radius:24px;padding:clamp(20px,2.4vw,28px);
-  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+  border-radius:22px;padding:clamp(18px,2.2vw,26px);color:var(--ink);
+  transition:transform .32s var(--ease),box-shadow .32s var(--ease),background .32s var(--ease),border-color .32s var(--ease),color .32s var(--ease);
 }
-.plan:hover{transform:translateY(-4px);box-shadow:0 30px 60px -50px rgba(18,41,35,.85)}
-.plan__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plan:hover,.plan.is-on{background:var(--pine);border-color:var(--pine);color:#EDF1EA;transform:translateY(-4px);box-shadow:0 30px 56px -44px rgba(18,41,35,.92)}
+.plan__top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:18px}
 .plan__en{font-size:.58rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}
+.plan:hover .plan__en,.plan.is-on .plan__en{color:rgba(237,241,234,.5)}
 .plan__badge{font-size:.6rem;font-weight:700;letter-spacing:.02em;color:#FFF6F0;background:var(--clay);padding:4px 9px;border-radius:6px}
-.plan h3{margin-top:12px;font-size:1.3rem;font-weight:800;letter-spacing:-.04em}
-.plan__for{margin-top:2px;font-size:.78rem;color:var(--muted)}
-.plan__price{display:flex;align-items:baseline;gap:3px;margin-top:18px}
-.plan__price b{font-size:2.1rem;font-weight:800;letter-spacing:-.05em;line-height:1}
-.plan__price span{font-size:.78rem;color:var(--muted);font-weight:500}
-.plan__list{margin-top:18px;display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
-.plan__list li{position:relative;padding-left:20px;font-size:.8rem;line-height:1.7;color:#33443B}
+.plan h3{margin-top:10px;font-size:1.24rem;font-weight:800;letter-spacing:-.04em}
+.plan:hover h3,.plan.is-on h3{color:#FAF8F1}
+.plan__for{margin-top:2px;font-size:.76rem;line-height:1.55;color:var(--muted)}
+.plan:hover .plan__for,.plan.is-on .plan__for{color:rgba(237,241,234,.64)}
+.plan__price{display:flex;align-items:baseline;gap:3px;margin-top:14px}
+.plan__price b{font-size:1.9rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+.plan__price span{font-size:.74rem;color:var(--muted);font-weight:500}
+.plan:hover .plan__price b,.plan.is-on .plan__price b{color:#FAF8F1}
+.plan:hover .plan__price span,.plan.is-on .plan__price span{color:rgba(237,241,234,.6)}
+.plan__pages{margin-top:5px;font-size:.68rem;font-weight:700;letter-spacing:.01em;color:var(--clay)}
+.plan:hover .plan__pages,.plan.is-on .plan__pages{color:var(--clay-2)}
+.plan__list{margin-top:14px;display:grid;gap:7px;padding-top:13px;border-top:1px solid var(--line)}
+.plan:hover .plan__list,.plan.is-on .plan__list{border-top-color:rgba(255,255,255,.16)}
+.plan__list li{position:relative;padding-left:19px;font-size:.77rem;line-height:1.65;color:#33443B}
 .plan__list li::before{
   content:"";position:absolute;left:2px;top:.6em;width:9px;height:5px;
   border-left:1.6px solid var(--clay);border-bottom:1.6px solid var(--clay);transform:rotate(-45deg);
 }
-.plan__spec{margin-top:16px;display:grid;gap:6px}
-.plan__spec div{display:flex;justify-content:space-between;font-size:.74rem}
+.plan:hover .plan__list li,.plan.is-on .plan__list li{color:rgba(237,241,234,.84)}
+.plan:hover .plan__list li::before,.plan.is-on .plan__list li::before{border-color:var(--clay-2)}
+.plan__spec{margin-top:14px;display:grid;gap:5px}
+.plan__spec div{display:flex;justify-content:space-between;gap:10px;font-size:.72rem}
 .plan__spec dt{color:var(--muted-2)}
-.plan__spec dd{font-weight:600;color:var(--pine)}
-.plan__cta{margin-top:auto;padding-top:20px}
-.plan__cta .btn{width:100%}
-.plan--pick{background:var(--pine);border-color:var(--pine);color:#EDF1EA;box-shadow:0 34px 60px -44px rgba(18,41,35,.85)}
-.plan--pick h3{color:#FAF8F1}
-.plan--pick .plan__for{color:rgba(237,241,234,.6)}
-.plan--pick .plan__price b{color:#FAF8F1}
-.plan--pick .plan__price span{color:rgba(237,241,234,.6)}
-.plan--pick .plan__list{border-top-color:rgba(255,255,255,.14)}
-.plan--pick .plan__list li{color:rgba(237,241,234,.82)}
-.plan--pick .plan__list li::before{border-color:var(--clay-2)}
-.plan--pick .plan__spec dt{color:rgba(237,241,234,.5)}
-.plan--pick .plan__spec dd{color:#EDF1EA}
-.plan--pick .btn{background:var(--clay)}
-.plan--pick .btn:hover{background:var(--clay-deep)}
-.plans__note{margin-top:18px;font-size:.72rem;color:var(--muted-2);text-align:center;line-height:1.8}
+.plan__spec dd{font-weight:600;color:var(--pine);text-align:right}
+.plan:hover .plan__spec dt,.plan.is-on .plan__spec dt{color:rgba(237,241,234,.5)}
+.plan:hover .plan__spec dd,.plan.is-on .plan__spec dd{color:#EDF1EA}
+.plan__cta{margin-top:auto;padding-top:18px}
+.plan__cta .btn{width:100%;height:46px;font-size:.82rem}
+.plan:hover .plan__cta .btn,.plan.is-on .plan__cta .btn{background:var(--clay);color:#FFF6F0}
+.plan:hover .plan__cta .btn:hover,.plan.is-on .plan__cta .btn:hover{background:var(--clay-deep)}
+.plans__note{margin-top:16px;font-size:.72rem;color:var(--muted-2);text-align:center;line-height:1.8}
+
+/* ---------- 조건부 입력 ---------- */
+.cond{border-top:1px dashed var(--line-2);padding-top:16px;display:grid;gap:14px}
+.cond__head{display:flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.cond__head::before{content:"";width:14px;height:1.6px;background:var(--clay);display:block}
+.cond__note{font-size:.7rem;line-height:1.7;color:var(--muted-2)}
+.plan-hint{margin-top:8px;font-size:.7rem;line-height:1.7;color:var(--clay-deep);background:#F6EFE8;border:1px solid rgba(198,107,68,.22);border-radius:10px;padding:9px 12px}
+.picksum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:11px 14px;border-radius:12px;background:#F6F1E4;border:1px solid var(--line-2);font-size:.76rem;line-height:1.5;color:var(--ink)}
+.picksum b{font-weight:700;color:var(--pine)}
+.picksum em{font-style:normal;font-size:.68rem;color:var(--clay);font-weight:700}
 
 /* ---------- 무료 (그린 패널) ---------- */
 .free{background:var(--pine);color:#EDF1EA;border-radius:36px;padding:clamp(26px,4.4vw,56px);position:relative;overflow:hidden}
@@ -629,22 +621,16 @@ body.no-scroll{overflow:hidden}
 @media (max-width:1080px){
   .nav{display:none}
   .burger{display:grid}
-  .hero__grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px}
   .ft__top{grid-template-columns:1.4fr 1fr 1fr}
   .ft__top>div:last-child{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
   .ft__top>div:last-child h4{grid-column:1 / -1}
   .faq,.order{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}
 }
 @media (max-width:900px){
-  .hero__grid{grid-template-columns:1fr;gap:32px}
-  .widget{max-width:440px}
   .sec__head{grid-template-columns:1fr;gap:12px}
   .cards{grid-template-columns:1fr}
   .topics{grid-template-columns:1fr 1fr}
-  .topic,.topic:nth-child(4),.topic:nth-child(5){grid-column:auto}
-  .topic:nth-child(5){grid-column:1 / -1}
-  .plans{grid-template-columns:1fr}
-  .plan--pick{order:-1}
+  .tierpanel__note{text-align:left;max-width:none}
   .free__head{grid-template-columns:1fr;gap:12px}
   .free__grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
@@ -671,20 +657,44 @@ body.no-scroll{overflow:hidden}
   .hero__actions{gap:10px}
   .hero__actions .btn{flex:1 1 100%;height:48px;padding:0 16px;font-size:.82rem}
   .hero__actions .link-more{flex:0 0 auto;margin-top:2px;font-size:.8rem}
-  .hero__proof{gap:10px 16px;font-size:.68rem}
-  .widget{max-width:none;border-radius:24px;padding:16px}
-  .pillar b{font-size:.92rem}
+  .hero__jump{gap:6px;margin-top:24px}
+  .hero__jump a{padding:8px 12px;font-size:.72rem}
+  .hero__jump a em{display:none}
   .sec{padding:44px 0}
   .sec__head h2{font-size:clamp(1.5rem,6.6vw,1.9rem)}
   .sec__head p{font-size:.84rem}
   .card{border-radius:20px;padding:20px}
   .card__ic{width:40px;height:40px;border-radius:12px}
   .card h3{font-size:.96rem}
-  .topic h3{font-size:1rem}
-  .topics{grid-template-columns:1fr}
-  .topic:nth-child(5){grid-column:auto}
-  .plan{border-radius:20px;padding:20px}
-  .plan__price b{font-size:1.86rem}
+  .topic h3{font-size:.94rem}
+  .topic p{font-size:.76rem;line-height:1.7}
+  .topic__price{margin-top:8px;font-size:.64rem}
+  .topics{gap:8px}
+  /* 요금 카드는 모바일에서도 가로 나열 — 컴팩트 3열 */
+  .plans{gap:6px;margin-top:16px}
+  .plans--2{gap:8px}
+  .plan{border-radius:16px;padding:11px 9px}
+  .plan__en{font-size:.5rem;letter-spacing:.12em}
+  .plan__badge{font-size:.5rem;padding:3px 6px}
+  .plan h3{margin-top:6px;font-size:.86rem;letter-spacing:-.03em}
+  .plan__for{font-size:.62rem;line-height:1.4}
+  .plan__price{margin-top:8px;gap:2px}
+  .plan__price b{font-size:1.02rem;letter-spacing:-.04em}
+  .plan__price span{font-size:.6rem}
+  .plan__pages{font-size:.58rem;line-height:1.35}
+  .plan__list{margin-top:8px;gap:4px;padding-top:8px}
+  .plan__list li{padding-left:10px;font-size:.58rem;line-height:1.42}
+  .plan__list li::before{width:5px;height:3px;top:.62em;border-left-width:1.2px;border-bottom-width:1.2px}
+  .plan__list li:nth-child(n+4){display:none}
+  .plan__list li:nth-child(n+3){display:none}
+  .plan__spec{margin-top:8px;gap:2px}
+  .plan__spec div{display:grid;gap:0;font-size:.56rem;line-height:1.4}
+  .plan__spec dd{text-align:left}
+  .plan__cta{padding-top:8px}
+  .plan__cta .btn{height:34px;padding:0 4px;font-size:.56rem;gap:0;white-space:nowrap}
+  .plan__cta .btn span[aria-hidden="true"]{display:none}
+  .plan:hover,.plan.is-on{transform:translateY(-2px)}
+  .plans__note{font-size:.66rem;margin-top:12px}
   .free{border-radius:26px;padding:24px 20px}
   .free__head h2{font-size:1.5rem}
   .mini{border-radius:18px;padding:18px}
@@ -737,11 +747,11 @@ body.no-scroll{overflow:hidden}
       <span class="brand__txt"><b data-t="brand.name">지음당</b><span data-t="brand.sub">知音堂</span></span>
     </a>
     <nav class="nav" data-t-aria="nav.aria">
-      <a class="nav__link" href="#topic-newyear" data-t="nav.t1">신년운세</a>
-      <a class="nav__link" href="#topic-life" data-t="nav.t2">평생·대운</a>
-      <a class="nav__link" href="#topic-love" data-t="nav.t3">연애·궁합</a>
-      <a class="nav__link" href="#topic-money" data-t="nav.t4">재물·사업</a>
-      <a class="nav__link" href="#topic-study" data-t="nav.t5">학업·진학</a>
+      <a class="nav__link" href="#topic-newyear" data-t="nav.n1">신년운세</a>
+      <a class="nav__link" href="#topic-love" data-t="nav.n2">궁합·관계</a>
+      <a class="nav__link" href="#topic-money" data-t="nav.n3">재물·이사</a>
+      <a class="nav__link" href="#topic-study" data-t="nav.n4">학업·진학</a>
+      <a class="nav__link" href="#plans" data-t="nav.plans">요금·구성</a>
     </nav>
     <div class="hdr__right">
       <div class="lang" role="group" data-t-aria="lang.aria">
@@ -758,13 +768,12 @@ body.no-scroll{overflow:hidden}
 </header>
 
 <div class="mmenu" id="mmenu" aria-hidden="true">
-  <a href="#topic-newyear"><span data-t="nav.t1">신년운세</span> <em>01</em></a>
-  <a href="#topic-life"><span data-t="nav.t2">평생·대운</span> <em>02</em></a>
-  <a href="#topic-love"><span data-t="nav.t3">연애·궁합</span> <em>03</em></a>
-  <a href="#topic-money"><span data-t="nav.t4">재물·사업</span> <em>04</em></a>
-  <a href="#topic-study"><span data-t="nav.t5">학업·진학</span> <em>05</em></a>
-  <a href="#plans"><span data-t="nav.plans">가격 안내</span> <em>06</em></a>
-  <a href="#faq"><span data-t="nav.faq">자주 묻는 질문</span> <em>07</em></a>
+  <a href="#topic-newyear"><span data-t="nav.n1">신년운세</span> <em>01</em></a>
+  <a href="#topic-love"><span data-t="nav.n2">궁합·관계</span> <em>02</em></a>
+  <a href="#topic-money"><span data-t="nav.n3">재물·이사</span> <em>03</em></a>
+  <a href="#topic-study"><span data-t="nav.n4">학업·진학</span> <em>04</em></a>
+  <a href="#plans"><span data-t="nav.plans">요금·구성</span> <em>05</em></a>
+  <a href="#faq"><span data-t="nav.faq">자주 묻는 질문</span> <em>06</em></a>
   <a class="btn" href="#order" data-t="mm.cta">리포트 의뢰하기</a>
 </div>
 
@@ -772,56 +781,20 @@ body.no-scroll{overflow:hidden}
 
 <!-- ================= 히어로 ================= -->
 <section class="hero" id="top">
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <span class="hero__badge"><i></i><span data-t="hero.badge">2027 정미년 사주 리포트</span> <em data-t="hero.badgeEm">PDF · A4</em></span>
-      <h1 data-th="hero.title">2027년의 흐름을,<br><span class="u clay">내 사주</span>로 먼저.</h1>
-      <p class="hero__lead" data-th="hero.lead">만세력으로 세운 원국 위에 정미년(丁未年)의 기운을 얹어 읽습니다. <b>한 장의 요약</b>과 <b>네다섯 쪽의 근거</b>를, 신년운세부터 평생 대운·궁합·재물·학업까지 다섯 주제의 리포트로.</p>
-      <div class="hero__actions">
-        <a class="btn" href="#topics"><span data-t="hero.cta1">리포트 보기</span> <span aria-hidden="true">→</span></a>
-        <a class="link-more" href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener" data-t="hero.cta2">무료 미니사주 먼저 해보기</a>
-      </div>
-      <div class="hero__proof">
-        <span data-t="hero.proof1">절기 기준 만세력</span>
-        <span data-t="hero.proof2">AI 초안 + 사람 검수</span>
-        <span data-t="hero.proof3">라이트 12시간 ~ 1일</span>
-      </div>
+  <div class="wrap hero__in">
+    <span class="hero__badge"><i></i><span data-t="hero.badge">2027 정미년 사주 리포트</span> <em data-t="hero.badgeEm">PDF · A4</em></span>
+    <h1 data-th="hero.title">2027년의 흐름을,<br><span class="u clay">내 사주</span>로 먼저.</h1>
+    <p class="hero__lead" data-th="hero.lead">만세력으로 세운 원국 위에 정미년(丁未年)의 기운을 얹어 읽습니다. <b>한 장의 요약</b>과 <b>실속 있는 본문</b>을, 신년운세부터 궁합·재물·학업까지 네 주제의 리포트로. 필요한 만큼만, 5쪽에서 30쪽까지.</p>
+    <div class="hero__actions">
+      <a class="btn" href="#topics"><span data-t="hero.cta1">주제 고르기</span> <span aria-hidden="true">→</span></a>
+      <a class="link-more" href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener" data-t="hero.cta2">무료 미니사주 먼저 해보기</a>
     </div>
-
-    <aside class="widget" data-t-aria="w.aria" aria-label="지음당 사주 위젯 미리보기">
-      <div class="widget__head">
-        <span class="widget__title"><span class="widget__dot"></span><span data-t="w.title">지음당 위젯</span></span>
-        <span class="widget__han" data-t="w.han">知音堂 · 2027</span>
-      </div>
-      <div class="tabs">
-        <a href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener" data-t="w.tab1">미니사주</a>
-        <a href="minitarot/" data-t="w.tab2">미니타로</a>
-        <span class="on" data-t="w.tab3">2027 리포트</span>
-      </div>
-      <div class="widget__body">
-        <div class="pillars">
-          <div class="pillar"><span data-t="w.p1">년주</span><b>壬申</b><em data-t="w.e1">임신</em></div>
-          <div class="pillar"><span data-t="w.p2">월주</span><b>戊申</b><em data-t="w.e2">무신</em></div>
-          <div class="pillar"><span data-t="w.p3">일주</span><b>乙丑</b><em data-t="w.e3">을축</em></div>
-          <div class="pillar"><span data-t="w.p4">시주</span><b>未詳</b><em data-t="w.e4">삼주</em></div>
-        </div>
-        <div class="ohang">
-          <div><span>木</span><i style="--w:17%"></i><b>1 · 17%</b></div>
-          <div><span>火</span><i style="--w:2%"></i><b>0 · 0%</b></div>
-          <div><span>土</span><i style="--w:33%"></i><b>2 · 33%</b></div>
-          <div><span>金</span><i style="--w:33%"></i><b>2 · 33%</b></div>
-          <div><span>水</span><i style="--w:17%"></i><b>1 · 17%</b></div>
-        </div>
-        <div class="widget__row">
-          <p><b data-t="w.reportTitle">정미년 사주 리포트</b><span data-t="w.reportSub">1장 요약 + 4~5쪽 심층</span></p>
-          <a class="btn btn--clay" href="#plans" data-t="w.price">9,900원부터</a>
-        </div>
-        <div class="widget__foot">
-          <a href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener"><span data-t="w.mini1">미니사주</span> <em data-t="w.free">무료</em></a>
-          <a href="minitarot/"><span data-t="w.mini2">미니타로</span> <em data-t="w.free">무료</em></a>
-        </div>
-      </div>
-    </aside>
+    <div class="hero__jump" data-t-aria="hero.jumpAria" aria-label="주제 바로가기">
+      <a href="#topic-newyear" data-tp-link="newyear"><span data-t="nav.n1">신년운세</span> <em data-t="hjp.1">9,900원부터</em></a>
+      <a href="#topic-love" data-tp-link="love"><span data-t="nav.n2">궁합·관계</span> <em data-t="hjp.2">5,000원부터</em></a>
+      <a href="#topic-money" data-tp-link="money"><span data-t="nav.n3">재물·이사</span> <em data-t="hjp.3">9,900원</em></a>
+      <a href="#topic-study" data-tp-link="study"><span data-t="nav.n4">학업·진학</span> <em data-t="hjp.3">9,900원</em></a>
+    </div>
   </div>
 </section>
 
@@ -831,88 +804,81 @@ body.no-scroll{overflow:hidden}
     <ul>
       <li data-t="mq.1">원국 · 오행</li>
       <li data-t="mq.2">2027 신년운세</li>
-      <li data-t="mq.3">평생 사주 · 대운</li>
-      <li data-t="mq.4">연애 · 2인 궁합</li>
-      <li data-t="mq.5">재물 · 이직/사업운</li>
-      <li data-t="mq.6">학업 · 대학 진학운</li>
+      <li data-t="mq.3">관계 · 2인 궁합</li>
+      <li data-t="mq.4">재물 · 이직 · 이사운</li>
+      <li data-t="mq.5">학업 · 대학 진학운</li>
+      <li data-t="mq.6">평생 사주 · 대운</li>
       <li data-t="mq.7">12개월 흐름</li>
-      <li data-t="mq.8">1장 요약 + 4~5쪽</li>
+      <li data-t="mq.8">1장 요약 + 실속 본문</li>
       <li data-t="mq.9">절기 기준 만세력</li>
-      <li data-t="mq.10">A4 PDF</li>
-      <li data-t="mq.11">9,900원부터</li>
+      <li data-t="mq.10">5,000원부터</li>
     </ul>
     <ul>
       <li data-t="mq.1">원국 · 오행</li>
       <li data-t="mq.2">2027 신년운세</li>
-      <li data-t="mq.3">평생 사주 · 대운</li>
-      <li data-t="mq.4">연애 · 2인 궁합</li>
-      <li data-t="mq.5">재물 · 이직/사업운</li>
-      <li data-t="mq.6">학업 · 대학 진학운</li>
+      <li data-t="mq.3">관계 · 2인 궁합</li>
+      <li data-t="mq.4">재물 · 이직 · 이사운</li>
+      <li data-t="mq.5">학업 · 대학 진학운</li>
+      <li data-t="mq.6">평생 사주 · 대운</li>
       <li data-t="mq.7">12개월 흐름</li>
-      <li data-t="mq.8">1장 요약 + 4~5쪽</li>
+      <li data-t="mq.8">1장 요약 + 실속 본문</li>
       <li data-t="mq.9">절기 기준 만세력</li>
-      <li data-t="mq.10">A4 PDF</li>
-      <li data-t="mq.11">9,900원부터</li>
+      <li data-t="mq.10">5,000원부터</li>
     </ul>
   </div>
 </div>
 
-<!-- ================= 5대 주제 ================= -->
+<!-- ================= 4대 주제 ================= -->
 <section class="sec" id="topics">
   <div class="wrap">
     <div class="sec__head" data-reveal>
       <div>
-        <span class="label"><i></i><span data-t="topics.eyebrow">Topics · 다섯 갈래 질문</span></span>
+        <span class="label"><i></i><span data-t="topics.eyebrow">Topics · 네 갈래 질문</span></span>
         <h2 data-th="topics.h2">지금 가장 궁금한<br><span class="s">한 가지로.</span></h2>
       </div>
-      <p data-t="topics.sub">같은 원국이라도 어디에 초점을 맞추느냐에 따라 읽는 법이 달라집니다. 다섯 주제 중 지금 가장 궁금한 한 가지를 골라 주세요.</p>
+      <p data-t="topics.sub">같은 원국이라도 어디에 초점을 맞추느냐에 따라 읽는 법이 달라집니다. 주제를 누르면 그 주제의 요금과 구성을 나란히 펼쳐 보여 드립니다.</p>
     </div>
 
     <div class="topics">
-      <article class="card topic" id="topic-newyear" data-reveal>
-        <div class="topic__top"><span class="topic__no">01</span><span class="topic__en">New Year</span></div>
+      <button class="card topic" type="button" id="topic-newyear" data-topic-go="newyear" data-reveal aria-controls="tpanel-newyear" aria-pressed="true">
+        <div class="topic__top"><span class="topic__no">01</span><span class="topic__en">NEW YEAR</span></div>
         <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v3.6M16 3v3.6"/><path d="M7.5 13.6h2.4M12 13.6h2.4M16.5 13.6H19M7.5 17.2h2.4M12 17.2h2.4"/></svg></span>
         <h3 data-t="t1.name">2027 정미년 신년운세</h3>
-        <p data-t="t1.desc">정미년(丁未年)의 기운이 내 원국 어디에 닿는지, 한 해 총운과 열두 달의 흐름, 올해 꼭 기억할 핵심 조언을 정리합니다.</p>
-        <span class="card__tag" data-t="t1.tag">한 해 총운 · 월별 흐름 · 핵심 조언</span>
-        <a class="topic__go" href="#order" data-topic="newyear"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
-      </article>
+        <p data-t="t1.desc">정미년(丁未年)의 기운이 내 원국 어디에 닿는지, 한 해 총운과 열두 달의 흐름, 올해 꼭 기억할 조언을 정리합니다. 프리미엄은 평생 사주·10년 대운까지 함께 담습니다.</p>
+        <span class="card__tag" data-t="t1.tag">한 해 총운 · 12개월 · 영역별</span>
+        <span class="topic__price" data-t="t1.price">9,900원 · 24,900원 · 49,000원</span>
+        <span class="topic__go"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></span>
+      </button>
 
-      <article class="card topic" id="topic-life" data-reveal>
-        <div class="topic__top"><span class="topic__no">02</span><span class="topic__en">Life &amp; Daeun</span></div>
-        <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 19.5l5.5-9 3.5 5 2.5-3.5 5.5 7.5z"/><circle cx="17" cy="6.5" r="1.8"/></svg></span>
-        <h3 data-t="t2.name">평생 사주 · 대운 총정리</h3>
-        <p data-t="t2.desc">타고난 성향과 적성, 어울리는 직업의 결을 짚고 10년 단위 대운의 흐름을 따라가며 인생의 큰 계절을 그려 드립니다.</p>
-        <span class="card__tag" data-t="t2.tag">성향 · 적성 · 직업 · 10년 대운</span>
-        <a class="topic__go" href="#order" data-topic="life"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card topic" id="topic-love" data-reveal>
-        <div class="topic__top"><span class="topic__no">03</span><span class="topic__en">Love &amp; Match</span></div>
+      <button class="card topic" type="button" id="topic-love" data-topic-go="love" data-reveal aria-controls="tpanel-love" aria-pressed="false">
+        <div class="topic__top"><span class="topic__no">02</span><span class="topic__en">MATCH &amp; RELATION</span></div>
         <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg></span>
-        <h3 data-t="t3.name">연애 · 2인 궁합 리포트</h3>
-        <p data-t="t3.desc">두 사람의 원국을 나란히 놓고 서로에게 편한 지점과 부딪히는 지점, 관계가 움직이는 흐름을 차분히 읽습니다.</p>
-        <span class="card__tag" data-t="t3.tag">상대와의 합 · 갈등 포인트 · 관계 흐름</span>
-        <a class="topic__go" href="#order" data-topic="love"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
-      </article>
+        <h3 data-t="t3.name">관계 · 2인 궁합 리포트</h3>
+        <p data-t="t3.desc">두 사람의 원국을 나란히 놓고 서로에게 편한 지점과 부딪히는 지점을 읽습니다. 연인·배우자는 물론 친구, 직장 상사·동료, 동성 간의 궁합과 호흡까지 담습니다.</p>
+        <span class="card__tag" data-t="t3.tag">연인·배우자 · 친구 · 상사·동료 · 동성</span>
+        <span class="topic__price" data-t="t3.price">5,000원 · 15,000원</span>
+        <span class="topic__go"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></span>
+      </button>
 
-      <article class="card topic" id="topic-money" data-reveal>
-        <div class="topic__top"><span class="topic__no">04</span><span class="topic__en">Wealth &amp; Work</span></div>
+      <button class="card topic" type="button" id="topic-money" data-topic-go="money" data-reveal aria-controls="tpanel-money" aria-pressed="false">
+        <div class="topic__top"><span class="topic__no">03</span><span class="topic__en">WEALTH &amp; MOVE</span></div>
         <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17l5-5 3.5 3.5L20 8"/><path d="M15 8h5v5"/></svg></span>
-        <h3 data-t="t4.name">재물 · 이직/사업운</h3>
-        <p data-t="t4.desc">돈이 새는 자리와 모이는 시기를 살피고, 이직·창업을 움직여도 좋은 타이밍과 조심해야 할 리스크를 함께 짚습니다.</p>
-        <span class="card__tag" data-t="t4.tag">금전 흐름 · 이직/창업 타이밍 · 리스크</span>
-        <a class="topic__go" href="#order" data-topic="money"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
-      </article>
+        <h3 data-t="t4.name">재물 · 이직 · 사업 · 이사운</h3>
+        <p data-t="t4.desc">돈이 새는 자리와 모이는 시기를 살피고, 이직·창업 타이밍과 리스크를 짚습니다. 회사·상호명을 반영하고, 이사할 때 재물운이 좋아지는 방위와 지역까지 골라 드립니다.</p>
+        <span class="card__tag" data-t="t4.tag">금전 흐름 · 이직/사업 타이밍 · 이사 방위</span>
+        <span class="topic__price" data-t="t4.price">9,900원 단일</span>
+        <span class="topic__go"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></span>
+      </button>
 
-      <article class="card topic" id="topic-study" data-reveal>
-        <div class="topic__top"><span class="topic__no">05</span><span class="topic__en">Study &amp; Admission</span></div>
+      <button class="card topic" type="button" id="topic-study" data-topic-go="study" data-reveal aria-controls="tpanel-study" aria-pressed="false">
+        <div class="topic__top"><span class="topic__no">04</span><span class="topic__en">STUDY &amp; ADMISSION</span></div>
         <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9.5l9-4.5 9 4.5-9 4.5z"/><path d="M7 12v4.2c2.8 1.8 7.2 1.8 10 0V12"/><path d="M21 9.5v4.5"/></svg></span>
         <h3 data-t="t5.name">학업 · 대학 진학운</h3>
-        <p data-t="t5.desc">입시와 시험의 흐름, 전공·진로에 맞는 적성, 집중이 잘 되는 시기를 짚어 수험생과 학부모가 함께 볼 수 있게 정리합니다.</p>
-        <span class="card__tag" data-t="t5.tag">입시 · 시험 · 전공/진로 적성 · 집중 시기</span>
-        <a class="topic__go" href="#order" data-topic="study"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></a>
-      </article>
+        <p data-t="t5.desc">입시와 시험의 흐름, 전공·진로에 맞는 적성을 짚습니다. 희망 대학과 캠퍼스를 적어 주시면 지음당이 위치·지역을 찾아 사주 방위·기운과의 어울림까지 분석합니다.</p>
+        <span class="card__tag" data-t="t5.tag">입시 · 시험 · 적성 · 대학 방위</span>
+        <span class="topic__price" data-t="t5.price">9,900원 단일</span>
+        <span class="topic__go"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></span>
+      </button>
     </div>
   </div>
 </section>
@@ -923,9 +889,9 @@ body.no-scroll{overflow:hidden}
     <div class="sec__head" data-reveal>
       <div>
         <span class="label"><i></i><span data-t="c.eyebrow">Report · 이 한 권에 담은 것</span></span>
-        <h2 data-th="c.h2">요약은 한 장,<br><span class="s">근거는 네다섯 쪽.</span></h2>
+        <h2 data-th="c.h2">요약은 한 장,<br><span class="s">본문은 필요한 만큼.</span></h2>
       </div>
-      <p data-t="c.sub">바쁜 날에는 한 장 요약을, 시간이 있는 날에는 본문을 펼치세요. 어려운 용어는 쓰되 왜 그런지를 함께 적었습니다. 어떤 주제를 고르셔도 모든 판본에 사주 원국표가 들어갑니다.</p>
+      <p data-t="c.sub">바쁜 날에는 한 장 요약을, 시간이 있는 날에는 본문을 펼치세요. 부풀린 분량 대신 주제에 맞는 해석과 근거로 5쪽에서 30쪽까지 채웠습니다. 어떤 주제를 고르셔도 원국표와 1장 요약이 들어갑니다.</p>
     </div>
 
     <div class="cards">
@@ -943,7 +909,7 @@ body.no-scroll{overflow:hidden}
         <div>
           <h3 data-t="c.2h">주제별 심층 해석</h3>
           <p data-t="c.2p">고르신 주제를 중심으로 성향·흐름·시기·조언을 나누어 읽습니다. 근거가 되는 간지와 십성을 함께 적습니다.</p>
-          <span class="card__tag" data-t="c.2tag">다섯 주제</span>
+          <span class="card__tag" data-t="c.2tag">네 주제</span>
         </div>
       </article>
 
@@ -951,7 +917,7 @@ body.no-scroll{overflow:hidden}
         <span class="card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v3.6M16 3v3.6"/><path d="M7.5 13.6h2.4M12 13.6h2.4M16.5 13.6H19M7.5 17.2h2.4M12 17.2h2.4"/></svg></span>
         <div>
           <h3 data-t="c.3h">12개월 흐름</h3>
-          <p data-t="c.3p">한 해를 달력처럼 펼쳐, 밀어도 되는 달과 줄여야 할 달을 구분합니다. 프리미엄은 3년(2027~2029) 흐름과 대운까지.</p>
+          <p data-t="c.3p">한 해를 달력처럼 펼쳐, 밀어도 되는 달과 줄여야 할 달을 구분합니다. 스탠다드는 월별 액션 가이드까지, 프리미엄은 3년(2027~2029) 흐름과 10년 대운까지.</p>
           <span class="card__tag" data-t="c.3tag">스탠다드부터</span>
         </div>
       </article>
@@ -1003,77 +969,195 @@ body.no-scroll{overflow:hidden}
   </div>
 </section>
 
-<!-- ================= 판본 ================= -->
+<!-- ================= 주제별 요금·등급 ================= -->
 <section class="sec sec--tight" id="plans">
   <div class="wrap">
-    <div class="sec__head" data-reveal>
-      <div>
-        <span class="label"><i></i><span data-t="p.eyebrow">Editions · 세 가지 판본</span></span>
-        <h2 data-th="p.h2">같은 원국,<br><span class="s">다른 깊이.</span></h2>
+    <div class="tierpanel" id="tierpanel">
+      <div class="tierpanel__intro" data-reveal>
+        <span class="label"><i></i><span data-t="tp.eyebrow">Pricing · 주제별 요금과 구성</span></span>
       </div>
-      <p data-t="p.sub">모든 판본에 1장 요약이 포함됩니다. 작업 기간은 정보를 보내주신 날부터 계산하며, 처음이라면 스탠다드를 권합니다.</p>
+
+      <!-- 2027 신년운세 -->
+      <div class="tp-panel" id="tpanel-newyear" data-tpanel="newyear">
+        <div class="tierpanel__head">
+          <div>
+            <span class="tierpanel__eyebrow" data-t="tp.ny.en">2027 NEW YEAR · 정미년</span>
+            <h3 data-th="tp.ny.h">2027 정미년 신년운세<br><span>등급을 고르세요</span></h3>
+          </div>
+          <p class="tierpanel__note" data-t="tp.ny.note">라이트는 5쪽, 스탠다드는 영역별 심층까지 15~18쪽, 프리미엄은 평생 사주·10년 대운을 더해 25~30쪽입니다.</p>
+        </div>
+        <div class="plans">
+          <article class="plan" data-tp="newyear" data-pk="ny_lite">
+            <div class="plan__top"><span class="plan__en">LITE</span></div>
+            <h3 data-t="t.lite">라이트</h3>
+            <p class="plan__for" data-t="ny.lite.for">핵심만 가볍게, 12시간</p>
+            <p class="plan__price"><b>9,900</b><span data-t="p.won">원</span></p>
+            <p class="plan__pages" data-t="pv.5">총 5쪽 PDF</p>
+            <ul class="plan__list">
+              <li data-t="ny.lite.b1">1장 핵심 요약 + 만세력 원국표</li>
+              <li data-t="ny.lite.b2">2027 총운 · 12개월 핵심</li>
+              <li data-t="ny.lite.b3">핵심 질문 1개 답변</li>
+            </ul>
+            <dl class="plan__spec">
+              <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.12h">12시간</dd></div>
+              <div><dt data-t="t.questions">질문</dt><dd data-t="pq.1">1개</dd></div>
+            </dl>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="ny_lite"><span data-t="tr.pick">이 등급으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+          </article>
+
+          <article class="plan" data-tp="newyear" data-pk="ny_standard">
+            <div class="plan__top"><span class="plan__en">STANDARD</span><span class="plan__badge" data-t="p.badge">추천</span></div>
+            <h3 data-t="t.standard">스탠다드</h3>
+            <p class="plan__for" data-t="ny.std.for">영역별 심층 + 월별 가이드</p>
+            <p class="plan__price"><b>24,900</b><span data-t="p.won">원</span></p>
+            <p class="plan__pages" data-t="pv.15">총 15~18쪽 PDF</p>
+            <ul class="plan__list">
+              <li data-t="ny.std.b1">1장 요약 + 영역별 심층 풀이</li>
+              <li data-t="ny.std.b2">12개월 월별 액션 가이드</li>
+              <li data-t="ny.std.b3">대운 흐름 · 조심할 달</li>
+              <li data-t="ny.std.b4">핵심 질문 2개 답변</li>
+            </ul>
+            <dl class="plan__spec">
+              <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
+              <div><dt data-t="t.questions">질문</dt><dd data-t="pq.2">2개</dd></div>
+            </dl>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="ny_standard"><span data-t="tr.pick">이 등급으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+          </article>
+
+          <article class="plan" data-tp="newyear" data-pk="ny_premium">
+            <div class="plan__top"><span class="plan__en">PREMIUM</span></div>
+            <h3 data-t="t.premium">프리미엄</h3>
+            <p class="plan__for" data-t="ny.prm.for">평생 사주·10년 대운까지</p>
+            <p class="plan__price"><b>49,000</b><span data-t="p.won">원</span></p>
+            <p class="plan__pages" data-t="pv.25">총 25~30쪽 PDF</p>
+            <ul class="plan__list">
+              <li data-t="ny.prm.b1">스탠다드 전체 + 평생 총운</li>
+              <li data-t="ny.prm.b2">10년 대운 심층 · 2027~2029</li>
+              <li data-t="ny.prm.b3">12개월 달력형 상세</li>
+              <li data-t="ny.prm.b4">핵심 질문 4개 + 추가 1회</li>
+            </ul>
+            <dl class="plan__spec">
+              <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
+              <div><dt data-t="t.questions">질문</dt><dd data-t="pq.4">4개 + 추가 1회</dd></div>
+            </dl>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="ny_premium"><span data-t="tr.pick">이 등급으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 관계 · 2인 궁합 -->
+      <div class="tp-panel" id="tpanel-love" data-tpanel="love" hidden>
+        <div class="tierpanel__head">
+          <div>
+            <span class="tierpanel__eyebrow" data-t="tp.love.en">MATCH &amp; RELATION · 두 사람</span>
+            <h3 data-th="tp.love.h">관계 · 2인 궁합<br><span>등급을 고르세요</span></h3>
+          </div>
+          <p class="tierpanel__note" data-t="tp.love.note">상대방 생년월일시를 모두 아실 때만 프리미엄을 고를 수 있습니다. 일부만 아시면 라이트로 충분합니다.</p>
+        </div>
+        <div class="plans plans--2">
+          <article class="plan" data-tp="love" data-pk="mt_lite">
+            <div class="plan__top"><span class="plan__en">LITE</span></div>
+            <h3 data-t="t.lite">라이트</h3>
+            <p class="plan__for" data-t="mt.lite.for">두 사람 핵심만, 12시간</p>
+            <p class="plan__price"><b>5,000</b><span data-t="p.won">원</span></p>
+            <p class="plan__pages" data-t="pv.4">총 4~5쪽 PDF</p>
+            <ul class="plan__list">
+              <li data-t="mt.lite.b1">두 사람 원국 나란히</li>
+              <li data-t="mt.lite.b2">합·충·오행 핵심</li>
+              <li data-t="mt.lite.b3">관계 유형 맞춤 요약</li>
+            </ul>
+            <dl class="plan__spec">
+              <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.12h">12시간</dd></div>
+              <div><dt data-t="t.questions">질문</dt><dd data-t="pq.1">1개</dd></div>
+            </dl>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="mt_lite"><span data-t="tr.pick">이 등급으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+          </article>
+
+          <article class="plan" data-tp="love" data-pk="mt_premium">
+            <div class="plan__top"><span class="plan__en">PREMIUM</span><span class="plan__badge" data-t="p.badge">추천</span></div>
+            <h3 data-t="t.premium">프리미엄</h3>
+            <p class="plan__for" data-t="mt.prm.for">관계 유형별 심층</p>
+            <p class="plan__price"><b>15,000</b><span data-t="p.won">원</span></p>
+            <p class="plan__pages" data-t="pv.10">총 10~12쪽 PDF</p>
+            <ul class="plan__list">
+              <li data-t="mt.prm.b1">일간·오행·지지 관계 심층</li>
+              <li data-t="mt.prm.b2">관계 유형별 해석과 대화법</li>
+              <li data-t="mt.prm.b3">2027 관계 흐름 12개월</li>
+              <li data-t="mt.prm.b4">핵심 질문 3개 답변</li>
+            </ul>
+            <dl class="plan__spec">
+              <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
+              <div><dt data-t="t.questions">질문</dt><dd data-t="pq.3">3개</dd></div>
+            </dl>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="mt_premium"><span data-t="tr.pick">이 등급으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 재물 · 이직 · 사업 · 이사운 -->
+      <div class="tp-panel" id="tpanel-money" data-tpanel="money" hidden>
+        <div class="tierpanel__head">
+          <div>
+            <span class="tierpanel__eyebrow" data-t="tp.money.en">WEALTH &amp; MOVE · 재물과 이동</span>
+            <h3 data-th="tp.money.h">재물 · 이직 · 사업 · 이사운<br><span>9,900원 단일</span></h3>
+          </div>
+          <p class="tierpanel__note" data-t="tp.money.note">한 가지 구성으로 충분하도록 1장 요약과 5~6쪽 맞춤 분석을 한 번에 담았습니다.</p>
+        </div>
+        <div class="plans plans--1">
+          <article class="plan" data-tp="money" data-pk="wm_single">
+            <div class="plan__top"><span class="plan__en">ONE PLAN</span></div>
+            <h3 data-t="t.single">단일 구성</h3>
+            <p class="plan__for" data-t="wm.for">이직 · 사업 · 이사 한 번에</p>
+            <p class="plan__price"><b>9,900</b><span data-t="p.won">원</span></p>
+            <p class="plan__pages" data-t="pv.6w">1장 요약 + 총 6~7쪽</p>
+            <ul class="plan__list">
+              <li data-t="wm.b1">회사·상호명을 반영한 맞춤 분석</li>
+              <li data-t="wm.b2">이직·창업 타이밍과 리스크</li>
+              <li data-t="wm.b3">이사할 때 재물운이 좋아지는 방위·지역</li>
+              <li data-t="wm.b4">핵심 질문 2개 답변</li>
+            </ul>
+            <dl class="plan__spec">
+              <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
+              <div><dt data-t="t.questions">질문</dt><dd data-t="pq.2">2개</dd></div>
+            </dl>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="wm_single"><span data-t="tr.pick">이 구성으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 학업 · 대학 진학운 -->
+      <div class="tp-panel" id="tpanel-study" data-tpanel="study" hidden>
+        <div class="tierpanel__head">
+          <div>
+            <span class="tierpanel__eyebrow" data-t="tp.study.en">STUDY &amp; ADMISSION · 진학</span>
+            <h3 data-th="tp.study.h">학업 · 대학 진학운<br><span>9,900원 단일</span></h3>
+          </div>
+          <p class="tierpanel__note" data-t="tp.study.note">희망 대학과 캠퍼스를 적어 주시면 위치·지역을 찾아 방위와 기운의 어울림까지 분석합니다.</p>
+        </div>
+        <div class="plans plans--1">
+          <article class="plan" data-tp="study" data-pk="st_single">
+            <div class="plan__top"><span class="plan__en">ONE PLAN</span></div>
+            <h3 data-t="t.single">단일 구성</h3>
+            <p class="plan__for" data-t="st.for">입시 · 진학 방위까지</p>
+            <p class="plan__price"><b>9,900</b><span data-t="p.won">원</span></p>
+            <p class="plan__pages" data-t="pv.6s">1장 요약 + 총 6쪽</p>
+            <ul class="plan__list">
+              <li data-t="st.b1">대학·캠퍼스 위치와 방위 분석</li>
+              <li data-t="st.b2">입시·시험 흐름과 집중 시기</li>
+              <li data-t="st.b3">전공·진로 적성</li>
+              <li data-t="st.b4">핵심 질문 2개 답변</li>
+            </ul>
+            <dl class="plan__spec">
+              <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
+              <div><dt data-t="t.questions">질문</dt><dd data-t="pq.2">2개</dd></div>
+            </dl>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="st_single"><span data-t="tr.pick">이 구성으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+          </article>
+        </div>
+      </div>
+
+      <p class="plans__note" data-t="p.note">결제 화면에 표시되는 금액이 최종 기준입니다 · 구매하신 주제 하나를 기준으로 작성하며, 판매자의 실수(정보 오기·오탈자)는 다시 만들어 드립니다.</p>
     </div>
-
-    <div class="plans">
-      <article class="plan" data-reveal>
-        <div class="plan__top"><span class="plan__en">Lite</span></div>
-        <h3 data-t="p.lite.name">라이트</h3>
-        <p class="plan__for" data-t="p.lite.for">핵심만 가볍게, 12시간</p>
-        <p class="plan__price"><b>9,900</b><span data-t="p.won">원</span></p>
-        <ul class="plan__list">
-          <li data-t="p.lite.li1">핵심 1장 요약 리포트 (A4 PDF)</li>
-          <li data-t="p.lite.li2">사주 원국표 · 오행 분포</li>
-          <li data-t="p.lite.li3">고르신 주제의 핵심 해석</li>
-          <li data-t="p.lite.li4">핵심 질문 1개 답변</li>
-        </ul>
-        <dl class="plan__spec">
-          <div><dt data-t="p.spec.period">작업 기간</dt><dd data-t="p.t12">12시간</dd></div>
-          <div><dt data-t="p.spec.q">질문</dt><dd data-t="p.q1">1개</dd></div>
-        </dl>
-        <div class="plan__cta"><a class="btn btn--ghost btn--sm" href="#order" data-plan="lite" data-t="p.cta">이 판본으로 의뢰하기</a></div>
-      </article>
-
-      <article class="plan plan--pick" data-reveal>
-        <div class="plan__top"><span class="plan__en">Standard</span><span class="plan__badge" data-t="p.badge">추천</span></div>
-        <h3 data-t="p.std.name">스탠다드</h3>
-        <p class="plan__for" data-t="p.std.for">가장 균형 잡힌 주력 구성</p>
-        <p class="plan__price"><b>24,900</b><span data-t="p.won">원</span></p>
-        <ul class="plan__list">
-          <li data-t="p.std.li1">4~5쪽 심층 리포트 (A4 PDF)</li>
-          <li data-t="p.std.li2">1장 요약 리포트 포함</li>
-          <li data-t="p.std.li3">사주 원국표 · 주제별 심층 해석</li>
-          <li data-t="p.std.li4">12개월 흐름</li>
-          <li data-t="p.std.li5">핵심 질문 2개 답변</li>
-        </ul>
-        <dl class="plan__spec">
-          <div><dt data-t="p.spec.period">작업 기간</dt><dd data-t="p.t1d">1일</dd></div>
-          <div><dt data-t="p.spec.q">질문</dt><dd data-t="p.q2">2개</dd></div>
-        </dl>
-        <div class="plan__cta"><a class="btn btn--sm" href="#order" data-plan="standard" data-t="p.cta">이 판본으로 의뢰하기</a></div>
-      </article>
-
-      <article class="plan" data-reveal>
-        <div class="plan__top"><span class="plan__en">Premium</span></div>
-        <h3 data-t="p.prm.name">프리미엄</h3>
-        <p class="plan__for" data-t="p.prm.for">평생 대운까지, 넓게</p>
-        <p class="plan__price"><b>49,000</b><span data-t="p.won">원</span></p>
-        <ul class="plan__list">
-          <li data-t="p.prm.li1">4~5쪽 심층 리포트 + 1장 요약</li>
-          <li data-t="p.prm.li2">대운 · 평생 총운 포함</li>
-          <li data-t="p.prm.li3">2027~2029 3년 운세</li>
-          <li data-t="p.prm.li4">12개월 달력형 흐름표</li>
-          <li data-t="p.prm.li5">핵심 질문 4개 답변</li>
-          <li data-t="p.prm.li6">수령 후 7일 내 추가 질문 1회</li>
-        </ul>
-        <dl class="plan__spec">
-          <div><dt data-t="p.spec.period">작업 기간</dt><dd data-t="p.t1d">1일</dd></div>
-          <div><dt data-t="p.spec.q">질문</dt><dd data-t="p.q4x">4개 + 추가 1회</dd></div>
-        </dl>
-        <div class="plan__cta"><a class="btn btn--ghost btn--sm" href="#order" data-plan="premium" data-t="p.cta">이 판본으로 의뢰하기</a></div>
-      </article>
-    </div>
-
-    <p class="plans__note" data-t="p.note">결제 화면에 표시되는 금액이 최종 기준입니다 · 구매하신 주제 하나를 기준으로 작성하며, 판매자의 실수(정보 오기·오탈자)는 모든 판본에서 무료로 다시 만들어 드립니다.</p>
   </div>
 </section>
 
@@ -1130,7 +1214,7 @@ body.no-scroll{overflow:hidden}
       <div class="step" data-reveal>
         <span class="step__no">STEP 01</span>
         <h3 data-t="pr.s1h">주제 · 판본 선택</h3>
-        <p data-t="pr.s1p">다섯 주제 중 하나와 판본을 고르고 의뢰서를 접수합니다. 궁금한 점은 판본에 맞게 적어 주세요.</p>
+        <p data-t="pr.s1p">네 주제 중 하나를 고르고, 그 주제의 등급을 고른 뒤 의뢰서를 접수합니다. 궁금한 점은 등급에 맞게 적어 주세요.</p>
       </div>
       <div class="step" data-reveal>
         <span class="step__no">STEP 02</span>
@@ -1176,7 +1260,7 @@ body.no-scroll{overflow:hidden}
         </details>
         <details class="faq__item">
           <summary><span class="q" data-t="q.q2">어떤 주제를 고르면 좋을까요?</span><span class="ic" aria-hidden="true"></span></summary>
-          <div class="a" data-th="q.a2">① 2027 정미년 신년운세 ② 평생 사주·대운 총정리 ③ 연애·2인 궁합 리포트 ④ 재물·이직/사업운 ⑤ 학업·대학 진학운 중 <b>지금 가장 궁금한 한 가지</b>를 골라 주세요. 한 리포트는 한 주제를 기준으로 작성하며, 다른 주제가 궁금하시면 그 주제로 따로 의뢰하시면 됩니다.</div>
+          <div class="a" data-th="q.a2">① 2027 정미년 신년운세 ② 관계·2인 궁합 ③ 재물·이직·사업·이사운 ④ 학업·대학 진학운 중 <b>지금 가장 궁금한 한 가지</b>를 골라 주세요. 한 리포트는 한 주제를 기준으로 작성하며, 다른 주제가 궁금하시면 그 주제로 따로 의뢰하시면 됩니다. 평생 사주·10년 대운은 신년운세 프리미엄에 함께 들어 있습니다.</div>
         </details>
         <details class="faq__item">
           <summary><span class="q" data-t="q.q3">음력 생일인데 윤달 여부도 알려야 하나요?</span><span class="ic" aria-hidden="true"></span></summary>
@@ -1184,11 +1268,11 @@ body.no-scroll{overflow:hidden}
         </details>
         <details class="faq__item">
           <summary><span class="q" data-t="q.q4">리포트는 어떤 형식으로 오나요?</span><span class="ic" aria-hidden="true"></span></summary>
-          <div class="a" data-th="q.a4">A4 크기의 <b>PDF 파일</b>로 전달됩니다. 라이트는 핵심 1장 요약과 원국표, 스탠다드는 4~5쪽 심층 리포트와 1장 요약·12개월 흐름, 프리미엄은 여기에 대운·평생 총운, 2027~2029 3년 운세, 12개월 달력형 흐름표가 더해집니다. 휴대폰에서도 열리며, 인쇄하셔도 됩니다.</div>
+          <div class="a" data-th="q.a4">A4 크기의 <b>PDF 파일</b>로 전달됩니다. 신년운세는 라이트 5쪽·스탠다드 15~18쪽·프리미엄 25~30쪽, 궁합은 라이트 4~5쪽·프리미엄 10~12쪽, 재물과 학업은 1장 요약과 5~6쪽 맞춤 분석(총 6~7쪽)입니다. 모든 구성에 1장 요약과 원국표가 들어가며, 휴대폰에서도 열리고 인쇄하셔도 됩니다.</div>
         </details>
         <details class="faq__item">
           <summary><span class="q" data-t="q.q5">2인 궁합은 어떻게 신청하나요?</span><span class="ic" aria-hidden="true"></span></summary>
-          <div class="a" data-th="q.a5">주제에서 <b>‘연애 · 2인 궁합’</b>을 고르시면 상대방 생년월일시를 적는 선택 칸이 나타납니다. 아시는 범위에서 적어 주시면 되고, 시간을 모르시면 생년월일까지만 적으셔도 괜찮습니다.</div>
+          <div class="a" data-th="q.a5">주제에서 <b>‘관계 · 2인 궁합’</b>을 고르시면 관계 유형(연인·배우자 / 친구 / 직장 상사·동료 / 동성 지인·파트너)과 상대방 생년월일시를 적는 칸이 나타납니다. 상대방 정보를 모두 아실 때만 프리미엄을 고를 수 있고, 일부만 아시면 라이트로 진행합니다.</div>
         </details>
         <details class="faq__item">
           <summary><span class="q" data-t="q.q6">AI가 쓴 글인가요?</span><span class="ic" aria-hidden="true"></span></summary>
@@ -1217,12 +1301,12 @@ body.no-scroll{overflow:hidden}
         <p data-t="o.p">아래 내용을 미리 적어 두시면 의뢰가 훨씬 빨라집니다. 결제는 이 페이지에서 카드·간편결제로, 또는 크몽에서 안전하게 진행하실 수 있습니다.</p>
 
         <ul class="order__check">
-          <li><i></i><div data-th="o.k1">원하는 주제 <span>다섯 갈래 중 하나 — 신년운세·평생 대운·궁합·재물·학업</span></div></li>
+          <li><i></i><div data-th="o.k1">원하는 주제 <span>네 갈래 중 하나 — 신년운세·궁합·재물·학업</span></div></li>
           <li><i></i><div data-th="o.k2">이름 · 성별 <span>리포트에 표기할 이름(호칭)</span></div></li>
           <li><i></i><div data-th="o.k3">생년월일 <span>양력/음력, 음력이면 윤달 여부까지</span></div></li>
           <li><i></i><div data-th="o.k4">태어난 시간 <span>모르시면 “모름” — 삼주로 풀이합니다</span></div></li>
           <li><i></i><div data-th="o.k5">가장 궁금한 점 <span>판본에 따라 1~4가지</span></div></li>
-          <li><i></i><div data-th="o.k6">궁합 선택 시 상대방 생년월일시 <span>선택 · 아시는 범위에서</span></div></li>
+          <li><i></i><div data-th="o.k6">주제별 추가 정보 <span>궁합 관계 유형·상대 정보 / 회사·상호명 / 대학·캠퍼스</span></div></li>
         </ul>
 
         <div class="order__pay">
@@ -1246,7 +1330,7 @@ body.no-scroll{overflow:hidden}
         </div>
 
         <div class="form__body">
-          <p class="form__prefill" id="miniPrefill" hidden data-t="form.prefill">지음당 미니사주에서 넘어온 정보로 이름·생년월일·시간·성별·판본을 미리 채워 두었습니다. 주제를 고르고 연락처만 적으면 접수됩니다.</p>
+          <p class="form__prefill" id="miniPrefill" hidden data-t="form.prefill">지음당 미니사주에서 넘어온 정보로 이름·생년월일·시간·성별을 미리 채워 두었습니다. 주제와 등급을 고르고 연락처·궁금한 점만 적으면 접수됩니다.</p>
           <div class="formok" id="formOk" role="status" aria-live="polite" hidden>
             <b data-t="form.okTitle">접수 완료! 지음당으로 의뢰서가 전송되었습니다</b>
             <p data-th="form.okBody">남겨 주신 사연을 확인한 뒤, 영업일 기준 24시간 안에 적어 주신 연락처로 답장드립니다. 결제는 상담 후에 진행하셔도 됩니다.</p>
@@ -1262,29 +1346,39 @@ body.no-scroll{overflow:hidden}
             <label for="f-topic"><span data-t="form.topic">원하는 주제</span> <span class="req">*</span></label>
             <select class="select" id="f-topic" name="topic">
               <option value="" data-t="form.topicPh">주제를 선택해 주세요</option>
-              <option value="newyear" data-t="form.t1">① 2027 정미년 신년운세 — 한 해 총운·월별 흐름·핵심 조언</option>
-              <option value="life" data-t="form.t2">② 평생 사주·대운 총정리 — 성향·적성·직업·10년 대운</option>
-              <option value="love" data-t="form.t3">③ 연애·2인 궁합 리포트 — 합·갈등 포인트·관계 흐름</option>
-              <option value="money" data-t="form.t4">④ 재물·이직/사업운 — 금전 흐름·타이밍·리스크</option>
-              <option value="study" data-t="form.t5">⑤ 학업·대학 진학운 — 입시·시험·적성·집중 시기</option>
+              <option value="newyear" data-t="form.t1">① 2027 정미년 신년운세 — 총운·12개월·영역별 (프리미엄은 평생 대운)</option>
+              <option value="love" data-t="form.t3">② 관계·2인 궁합 — 연인·배우자·친구·상사·동성</option>
+              <option value="money" data-t="form.t4">③ 재물·이직·사업·이사운 — 금전 흐름·타이밍·이사 방위</option>
+              <option value="study" data-t="form.t5">④ 학업·대학 진학운 — 입시·적성·대학 방위</option>
             </select>
             <p class="err" data-err="f-topic"></p>
           </div>
 
           <div class="form__row form__row--2">
             <div class="field">
-              <label for="f-plan"><span data-t="form.plan">패키지 선택</span> <span class="req">*</span></label>
+              <label for="f-plan"><span data-t="form.plan">등급 선택</span> <span class="req">*</span></label>
               <select class="select" id="f-plan" name="plan">
-                <option value="lite" data-t="form.optLite">라이트 · 1장 요약 — 9,900원</option>
-                <option value="standard" selected data-t="form.optStd">스탠다드 · 4~5쪽 심층 — 24,900원</option>
-                <option value="premium" data-t="form.optPrem">프리미엄 · 대운·3년 포함 — 49,000원</option>
+                <option value="ny_lite" data-for="newyear" data-t="form.oNyLite">라이트 · 총 5쪽 — 9,900원</option>
+                <option value="ny_standard" data-for="newyear" data-t="form.oNyStd">스탠다드 · 총 15~18쪽 — 24,900원</option>
+                <option value="ny_premium" data-for="newyear" data-t="form.oNyPrm">프리미엄 · 총 25~30쪽 — 49,000원</option>
+                <option value="mt_lite" data-for="love" data-t="form.oMtLite">라이트 · 총 4~5쪽 — 5,000원</option>
+                <option value="mt_premium" data-for="love" data-t="form.oMtPrm">프리미엄 · 총 10~12쪽 — 15,000원</option>
+                <option value="wm_single" data-for="money" data-t="form.oWm">단일 구성 · 총 6~7쪽 — 9,900원</option>
+                <option value="st_single" data-for="study" data-t="form.oSt">단일 구성 · 총 6쪽 — 9,900원</option>
               </select>
+              <p class="err" data-err="f-plan"></p>
             </div>
             <div class="field">
               <label for="f-name"><span data-t="form.name">이름 / 호칭</span> <span class="req">*</span></label>
               <input class="input" id="f-name" name="name" type="text" data-t-ph="form.namePh" placeholder="리포트에 표기할 이름" autocomplete="name" required>
               <p class="err" data-err="f-name"></p>
             </div>
+          </div>
+          <p class="plan-hint" id="partnerPlanHint" hidden data-t="cond.premiumLock">상대방 정보를 모두 알 때만 프리미엄(15,000원)을 고를 수 있습니다. 지금은 라이트(5,000원)로 진행됩니다.</p>
+
+          <div class="picksum" id="pickSum" hidden>
+            <span data-t="pick.label">선택한 주제·등급</span>
+            <b id="pickSumText">2027 정미년 신년운세 · 라이트 · 9,900원</b>
           </div>
 
           <div class="form__row form__row--2">
@@ -1332,10 +1426,73 @@ body.no-scroll{overflow:hidden}
             </label>
           </div>
 
-          <div class="field hidden" id="f-partner-wrap">
-            <label for="f-partner"><span data-t="form.partner">상대방 생년월일시</span> <span class="hint" data-t="form.partnerHint">선택 · 연애 · 2인 궁합일 때</span></label>
-            <input class="input" id="f-partner" name="partner" type="text" data-t-ph="form.partnerPh" placeholder="예) 1993-04-02 · 양력 · 시간 모름 (아시는 범위에서)">
-            <p class="err" data-err="f-partner"></p>
+          <!-- 궁합 전용 -->
+          <div class="cond" id="cond-love" hidden>
+            <p class="cond__head" data-t="cond.loveHead">관계 · 2인 궁합 추가 정보</p>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-rel"><span data-t="cond.rel">관계 유형</span> <span class="req">*</span></label>
+                <select class="select" id="f-rel" name="rel">
+                  <option value="" data-t="cond.relPh">관계 유형을 골라 주세요</option>
+                  <option value="연인·배우자" data-t="cond.rel1">연인 · 배우자</option>
+                  <option value="친구" data-t="cond.rel2">친구</option>
+                  <option value="직장 상사·동료" data-t="cond.rel3">직장 상사 · 동료</option>
+                  <option value="동성 지인·파트너" data-t="cond.rel4">동성 지인 · 파트너</option>
+                </select>
+                <p class="err" data-err="f-rel"></p>
+              </div>
+              <div class="field">
+                <label><span data-t="cond.partnerKnow">상대방 정보</span> <span class="req">*</span></label>
+                <div class="seg" role="radiogroup" data-t-aria="cond.partnerKnowAria" data-seg="partnerKnow">
+                  <label class="seg__opt"><input type="radio" name="partnerKnow" value="full"><span data-t="cond.full">모두 알아요</span></label>
+                  <label class="seg__opt"><input type="radio" name="partnerKnow" value="partial" checked><span data-t="cond.partial">일부만 알아요</span></label>
+                </div>
+                <p class="err" data-err="f-partnerKnow"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-partner"><span data-t="form.partner">상대방 생년월일시</span></label>
+              <input class="input" id="f-partner" name="partner" type="text" data-t-ph="form.partnerPh" placeholder="예) 1993-04-02 · 양력 · 시간 모름 (아시는 범위에서)">
+              <p class="cond__note" data-t="cond.partnerNote">상대방 생년월일시를 모두 알고 있을 때만 프리미엄(15,000원)을 고를 수 있습니다. 일부만 아시면 라이트(5,000원)로 진행합니다.</p>
+            </div>
+          </div>
+
+          <!-- 재물·이직·사업·이사운 전용 -->
+          <div class="cond" id="cond-money" hidden>
+            <p class="cond__head" data-t="cond.moneyHead">재물 · 이사 추가 정보</p>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-purpose"><span data-t="cond.purpose">세부 목적</span> <span class="req">*</span></label>
+                <select class="select" id="f-purpose" name="purpose">
+                  <option value="" data-t="cond.purposePh">무엇이 가장 궁금한가요</option>
+                  <option value="이직" data-t="cond.p1">이직</option>
+                  <option value="사업·창업" data-t="cond.p2">사업 · 창업</option>
+                  <option value="이사" data-t="cond.p3">이사</option>
+                  <option value="종합" data-t="cond.p4">종합</option>
+                </select>
+                <p class="err" data-err="f-purpose"></p>
+              </div>
+              <div class="field">
+                <label for="f-company"><span data-t="cond.company">회사명 또는 상호명</span> <span class="hint" data-t="cond.optional">선택</span></label>
+                <input class="input" id="f-company" name="company" type="text" data-t-ph="cond.companyPh" placeholder="예) ○○물산 / ○○카페">
+              </div>
+            </div>
+            <div class="field" id="f-reside-wrap">
+              <label for="f-reside"><span data-t="cond.reside">현재 거주 지역</span> <span class="hint" data-t="cond.resideHint">이사·종합일 때 · 시/구</span></label>
+              <input class="input" id="f-reside" name="reside" type="text" data-t-ph="cond.residePh" placeholder="예) 김포시 사우동 / 서울 마포구">
+            </div>
+            <p class="cond__note" data-t="cond.note">주소는 적지 않으셔도 됩니다. 검색이 안 되는 소규모 매장·회사만 지역이나 동네를 함께 적어 주세요.</p>
+          </div>
+
+          <!-- 학업·대학 진학운 전용 -->
+          <div class="cond" id="cond-study" hidden>
+            <p class="cond__head" data-t="cond.studyHead">학업 · 진학 추가 정보</p>
+            <div class="field">
+              <label for="f-univ"><span data-t="cond.univ">희망 대학명 및 캠퍼스</span> <span class="req">*</span></label>
+              <input class="input" id="f-univ" name="univ" type="text" data-t-ph="cond.univPh" placeholder="예) 연세대학교 신촌캠퍼스">
+              <p class="cond__note" data-t="cond.univNote">주소 입력란은 없습니다 — 지음당이 위치·지역을 찾아 방위와 기운의 어울림을 분석합니다.</p>
+              <p class="err" data-err="f-univ"></p>
+            </div>
           </div>
 
           <div class="field">
@@ -1345,8 +1502,9 @@ body.no-scroll{overflow:hidden}
           </div>
 
           <div class="field">
-            <label for="f-q"><span data-t="form.q">가장 궁금한 점</span> <span class="hint" data-t="form.qHint">선택 · 판본에 따라 1~4가지</span></label>
+            <label for="f-q"><span data-t="form.q">가장 궁금한 점</span> <span class="req">*</span> <span class="hint" data-t="form.qHint">등급에 따라 1~4가지</span></label>
             <textarea class="textarea" id="f-q" name="question" data-t-ph="form.qPh" placeholder="예) 올해 이직을 해도 될까요? / 3~5월에 계약을 해도 괜찮을지 궁금합니다."></textarea>
+            <p class="err" data-err="f-q"></p>
           </div>
 
           <label class="check" for="f-agree">
@@ -1402,12 +1560,11 @@ body.no-scroll{overflow:hidden}
       <div>
         <h4 data-t="ft.menu">Menu</h4>
         <ul>
-          <li><a href="#topic-newyear" data-t="nav.t1">신년운세</a></li>
-          <li><a href="#topic-life" data-t="nav.t2">평생·대운</a></li>
-          <li><a href="#topic-love" data-t="nav.t3">연애·궁합</a></li>
-          <li><a href="#topic-money" data-t="nav.t4">재물·사업</a></li>
-          <li><a href="#topic-study" data-t="nav.t5">학업·진학</a></li>
-          <li><a href="#plans" data-t="nav.plans">가격 안내</a></li>
+          <li><a href="#topic-newyear" data-t="nav.n1">신년운세</a></li>
+          <li><a href="#topic-love" data-t="nav.n2">궁합·관계</a></li>
+          <li><a href="#topic-money" data-t="nav.n3">재물·이사</a></li>
+          <li><a href="#topic-study" data-t="nav.n4">학업·진학</a></li>
+          <li><a href="#plans" data-t="nav.plans">요금·구성</a></li>
           <li><a href="#faq" data-t="nav.faq">자주 묻는 질문</a></li>
         </ul>
       </div>
@@ -1510,7 +1667,7 @@ body.no-scroll{overflow:hidden}
     <h4>제3조 (약관의 게시와 변경)</h4>
     <p>회사는 이 약관을 홈페이지에 게시합니다. 약관을 변경할 때에는 시행일 7일 전에 공지하며, 이용자에게 불리한 변경은 30일 전에 공지합니다.</p>
     <h4>제4조 (서비스의 내용)</h4>
-    <p>회사는 이용자가 신청한 주제(2027 정미년 신년운세, 평생 사주·대운 총정리, 연애·2인 궁합, 재물·이직/사업운, 학업·대학 진학운)와 패키지(라이트·스탠다드·프리미엄)에 따라 1장 요약부터 4~5쪽 상세 리포트를 PDF로 제작·전달합니다. 작업 기간은 정보를 받은 날부터 계산하며 라이트 12시간, 스탠다드·프리미엄 1일이 소요됩니다.</p>
+    <p>회사는 이용자가 신청한 주제(2027 정미년 신년운세, 관계·2인 궁합, 재물·이직·사업·이사운, 학업·대학 진학운)와 등급에 따라 1장 요약과 함께 매주제 5쪽에서 30쪽까지의 맞춤 리포트를 PDF로 제작·전달합니다. 신년운세 라이트는 5쪽, 스탠다드는 15~18쪽, 프리미엄은 25~30쪽이며, 작업 기간은 정보를 받은 날부터 계산해 라이트 12시간, 스탠다드·프리미엄 1일이 소요됩니다.</p>
     <h4>제5조 (신청 및 계약의 성립)</h4>
     <p>이용자는 이름·성별·생년월일·연락처 등 필수 정보를 제공하고 개인정보 수집·이용에 동의함으로써 신청합니다. 계약은 회사가 결제를 확인하고 접수를 통지한 때 성립합니다.</p>
     <h4>제6조 (결제)</h4>
@@ -1534,7 +1691,7 @@ body.no-scroll{overflow:hidden}
     <h4>1. 수집하는 개인정보 항목</h4>
     <ul>
       <li>필수: 이름(호칭), 성별, 생년월일(양력/음력·윤달), 연락처 또는 이메일</li>
-      <li>선택: 태어난 시간, 상대방 생년월일시(연애·2인 궁합 선택 시), 상담 희망 내용</li>
+      <li>선택: 태어난 시간, 상대방 생년월일시·관계 유형(관계·2인 궁합 선택 시), 회사·상호명·현재 거주 지역(재물·이사 선택 시), 희망 대학·캠퍼스(학업·진학 선택 시), 상담 희망 내용</li>
       <li>결제 시: 결제수단 정보 (카드 정보는 PG사가 처리하며 회사는 저장하지 않습니다)</li>
     </ul>
     <h4>2. 수집·이용 목적</h4>
@@ -1574,7 +1731,7 @@ body.no-scroll{overflow:hidden}
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261217a"></script>
-<script src="assets/app.js?v=20261217a"></script>
+<script src="assets/i18n.js?v=20261217b"></script>
+<script src="assets/app.js?v=20261217b"></script>
 </body>
 </html>
