@@ -1360,10 +1360,10 @@ body.no-scroll{overflow:hidden}
         </div>
 
         <div class="form__body">
-          <p class="form__prefill" id="miniPrefill" hidden data-t="form.prefill">지음당 미니사주에서 넘어온 정보로 이름·생년월일·시간·성별을 미리 채워 두었습니다. 주제와 등급을 고르고 연락처·궁금한 점만 적으면 접수됩니다.</p>
+          <p class="form__prefill" id="miniPrefill" hidden data-t="form.prefill">지음당 미니사주에서 넘어온 정보로 이름·생년월일·시간·성별을 미리 채워 두었습니다. 주제와 등급을 고르고 이메일·궁금한 점만 적으면 접수됩니다.</p>
           <div class="formok" id="formOk" role="status" aria-live="polite" hidden>
             <b data-t="form.okTitle">접수 완료! 지음당으로 의뢰서가 전송되었습니다</b>
-            <p data-th="form.okBody">남겨 주신 사연을 확인한 뒤, 영업일 기준 24시간 안에 적어 주신 연락처로 답장드립니다. 결제는 상담 후에 진행하셔도 됩니다.</p>
+            <p data-th="form.okBody">남겨 주신 사연을 확인한 뒤, 영업일 기준 24시간 안에 적어 주신 이메일로 답장드립니다. 결제는 상담 후에 진행하셔도 됩니다.</p>
             <button class="formok__again" id="formOkAgain" type="button" data-t="form.okAgain">새 의뢰서 작성하기</button>
           </div>
           <div class="formok formok--err" id="formErr" role="alert" hidden>
@@ -1526,9 +1526,10 @@ body.no-scroll{overflow:hidden}
           </div>
 
           <div class="field">
-            <label for="f-contact"><span data-t="form.contact">연락처 또는 이메일</span> <span class="req">*</span></label>
-            <input class="input" id="f-contact" name="contact" type="text" data-t-ph="form.contactPh" placeholder="010-0000-0000 / name@mail.com" autocomplete="email">
-            <p class="err" data-err="f-contact"></p>
+            <label for="f-email"><span data-t="form.email">이메일 주소</span> <span class="req">*</span></label>
+            <input class="input" id="f-email" name="이메일" type="email" data-t-ph="form.emailPh" placeholder="name@mail.com" autocomplete="email" inputmode="email" required>
+            <p class="cond__note" data-t="form.emailNote">PDF 리포트를 받아보실 이메일 주소를 꼭 입력해 주세요.</p>
+            <p class="err" data-err="f-email"></p>
           </div>
 
           <div class="field">
@@ -1539,7 +1540,7 @@ body.no-scroll{overflow:hidden}
 
           <label class="check" for="f-agree">
             <input type="checkbox" id="f-agree" name="agree">
-            <span data-th="form.agree"><b>개인정보 수집·이용에 동의합니다.</b> 이름·성별·생년월일시와 연락처는 리포트 작성 목적으로만 사용하고, 작업 완료 후 파기합니다.</span>
+            <span data-th="form.agree"><b>개인정보 수집·이용에 동의합니다.</b> 이름·성별·생년월일시와 이메일 주소는 리포트 작성과 전달 목적으로만 사용하고, 작업 완료 후 파기합니다.</span>
           </label>
           <p class="err" data-err="f-agree"></p>
         </div>
@@ -1703,7 +1704,7 @@ body.no-scroll{overflow:hidden}
     <h4>제4조 (서비스의 내용)</h4>
     <p>회사는 이용자가 신청한 주제(2027 정미년 신년운세, 관계·2인 궁합, 재물·이직·사업·이사운, 학업·대학 진학운)와 등급에 따라 1장 요약과 함께 매주제 5쪽에서 30쪽까지의 맞춤 리포트를 PDF로 제작·전달합니다. 신년운세 라이트는 5쪽, 스탠다드는 15~18쪽, 프리미엄은 25~30쪽이며, 작업 기간은 정보를 받은 날부터 계산해 라이트 12시간, 스탠다드·프리미엄 1일이 소요됩니다.</p>
     <h4>제5조 (신청 및 계약의 성립)</h4>
-    <p>이용자는 이름·성별·생년월일·연락처 등 필수 정보를 제공하고 개인정보 수집·이용에 동의함으로써 신청합니다. 계약은 회사가 결제를 확인하고 접수를 통지한 때 성립합니다.</p>
+    <p>이용자는 이름·성별·생년월일·이메일 주소 등 필수 정보를 제공하고 개인정보 수집·이용에 동의함으로써 신청합니다. 계약은 회사가 결제를 확인하고 접수를 통지한 때 성립합니다.</p>
     <h4>제6조 (결제)</h4>
     <p>결제는 홈페이지 카드·간편결제, 계좌 안내 또는 크몽을 통해 이루어집니다. 표시 금액은 부가가치세를 포함합니다.</p>
     <h4>제7조 (청약철회 및 환불)</h4>
@@ -1724,7 +1725,7 @@ body.no-scroll{overflow:hidden}
   <div id="doc-privacy">
     <h4>1. 수집하는 개인정보 항목</h4>
     <ul>
-      <li>필수: 이름(호칭), 성별, 생년월일(양력/음력·윤달), 연락처 또는 이메일</li>
+      <li>필수: 이름(호칭), 성별, 생년월일(양력/음력·윤달), 이메일 주소</li>
       <li>선택: 태어난 시간, 상대방 생년월일시·관계 유형(관계·2인 궁합 선택 시), 회사·상호명·현재 거주 지역(재물·이사 선택 시), 희망 대학·캠퍼스(학업·진학 선택 시), 상담 희망 내용</li>
       <li>결제 시: 결제수단 정보 (카드 정보는 PG사가 처리하며 회사는 저장하지 않습니다)</li>
     </ul>

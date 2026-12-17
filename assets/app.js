@@ -240,6 +240,7 @@
   var planSel = document.getElementById('f-plan');
   var topicSel = document.getElementById('f-topic');
   var birth = document.getElementById('f-birth');
+  var emailInput = document.getElementById('f-email');
   var leapWrap = document.getElementById('f-leap-wrap');
   var leapBox = document.getElementById('f-leap');
   var condLove = document.getElementById('cond-love');
@@ -537,11 +538,12 @@
       else setErr('f-univ', '');
     }
 
-    var cv = form.contact.value.trim();
-    if (!cv) { setErr('f-contact', t('err.contactReq') || '연락처나 이메일을 적어 주세요.'); ok = false; }
-    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cv) && !/^[0-9\-+()\s]{9,}$/.test(cv)) {
-      setErr('f-contact', t('err.contactFmt') || '이메일 또는 전화번호 형식을 확인해 주세요.'); ok = false;
-    } else setErr('f-contact', '');
+    /* 리포트(PDF)를 받아 보실 이메일 — 필수. 형식이 아니면 제출하지 않습니다. */
+    var cv = emailInput ? emailInput.value.trim() : '';
+    if (!cv) { setErr('f-email', t('err.emailReq') || '이메일 주소를 적어 주세요.'); ok = false; }
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(cv)) {
+      setErr('f-email', t('err.emailFmt') || '이메일 주소 형식을 확인해 주세요. 예) name@mail.com'); ok = false;
+    } else setErr('f-email', '');
 
     if (!document.getElementById('f-q').value.trim()) { setErr('f-q', t('err.question') || '가장 궁금한 점을 한 줄이라도 적어 주세요.'); ok = false; }
     else setErr('f-q', '');
@@ -575,7 +577,7 @@
       university: univInput ? univInput.value.trim() : '',
       method: 'card',
       customerName: form.name.value.trim(),
-      customerContact: form.contact.value.trim(),
+      customerEmail: emailInput ? emailInput.value.trim() : '',
       birth: form.birth.value.trim(),
       calendar: (form.querySelector('input[name="cal"]:checked') || {}).value || 'solar',
       leap: leapBox.checked,
@@ -685,7 +687,7 @@
       '태어난시간': timeLabel(d.birthTime),
       '주제': d.topicId ? (TOPIC_KO[d.topicId] || topicName) : '(선택 안 함)',
       '선택상품': planLabel(d.planId),
-      '연락처': d.customerContact,
+      '이메일': d.customerEmail,
       '궁금한점': d.note || '(적지 않음)',
       '언어': langName,
       '_subject': '지음당 의뢰서 — ' + d.customerName + ' · ' + (TOPIC_KO[d.topicId] || '주제 미선택') + ' · ' + plan.name.ko,
@@ -708,7 +710,7 @@
     if (d.topicId === 'study' && d.university) {
       payload['대학/캠퍼스'] = d.university;
     }
-    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.customerContact)) payload._replyto = d.customerContact;
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.customerEmail)) payload._replyto = d.customerEmail;
     return payload;
   }
 
@@ -728,7 +730,7 @@
       '생년월일: ' + d.birth,
       '양력 / 음력: ' + calLabel(d.calendar, d.leap),
       '태어난 시간: ' + timeLabel(d.birthTime),
-      '연락처 / 이메일: ' + d.customerContact,
+      '이메일: ' + d.customerEmail,
       '원하는 주제: ' + (TOPIC_KO[d.topicId] || '(선택 안 함)'),
       '선택 상품: ' + planLabel(d.planId),
       '궁금한 점: ' + (d.note || '(적지 않음)')
@@ -795,7 +797,7 @@
       form.reset();
       syncLeap();
       setTopic('newyear', {});
-      ['f-topic', 'f-plan', 'f-name', 'f-birth', 'f-contact', 'f-q', 'f-agree', 'f-rel', 'f-partner', 'f-purpose', 'f-univ'].forEach(function (id) { setErr(id, ''); });
+      ['f-topic', 'f-plan', 'f-name', 'f-birth', 'f-email', 'f-q', 'f-agree', 'f-rel', 'f-partner', 'f-purpose', 'f-univ'].forEach(function (id) { setErr(id, ''); });
       var gErr = form.querySelector('[data-err="f-gender"]');
       if (gErr) gErr.textContent = '';
       var seg = form.querySelector('.seg[data-seg="gender"]');
@@ -866,7 +868,7 @@
       currency: 'KRW',
       method: input.method || 'card',                  // card | tosspay | kakaopay | naverpay
       customerName: input.customerName || '',
-      customerContact: input.customerContact || '',
+      customerEmail: input.customerEmail || '',
       meta: {
         topic: input.topicId || '',
         gender: input.gender || '',

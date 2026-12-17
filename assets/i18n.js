@@ -1034,3 +1034,46 @@ window.JIEUM_I18N = {
     "partner’s birth details and relationship type (for the two-person match), company name and current district (for wealth), university and campus (for study)"
   );
 })();
+
+/* ==========================================================================
+   2026-12-17 — 의뢰 폼: '연락처(전화 또는 이메일)' → '이메일 주소(필수)' 전환
+   전화번호 수집을 없애고 PDF 리포트를 받을 이메일만 받습니다.
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  Object.assign(ja, {
+    "form.email": "メールアドレス",
+    "form.emailPh": "name@mail.com",
+    "form.emailNote": "PDFレポートをお届けするメールアドレスを必ずご記入ください。",
+    "err.emailReq": "メールアドレスをご記入ください。",
+    "err.emailFmt": "メールアドレスの形式をご確認ください。例）name@mail.com",
+    "form.prefill": "知音堂ミニ四柱から引き継いだ情報で、お名前・生年月日・時刻・性別を先に入力しています。テーマと版を選び、メールアドレスとご質問だけご記入いただければ送信できます。",
+    "form.okBody": "いただいた内容を確認のうえ、営業日ベースで24時間以内にご記入のメールアドレスへご返信します。お支払いはご相談のあとでも構いません。",
+    "form.agree": "<b>個人情報の収集・利用に同意します。</b>お名前・性別・生年月日の時刻とメールアドレスは、レポートの作成とお届けの目的にのみ使用し、作業完了後に破棄します。"
+  });
+
+  Object.assign(en, {
+    "form.email": "Email address",
+    "form.emailPh": "name@mail.com",
+    "form.emailNote": "Please enter the email address where you would like to receive the PDF report.",
+    "err.emailReq": "Please enter your email address.",
+    "err.emailFmt": "Please check the email address format, for example name@mail.com.",
+    "form.prefill": "We filled in the name, birth details, time and gender from your Mini Saju. Choose a topic and edition, then add your email address and question to send.",
+    "form.okBody": "We will read what you sent and reply to the email address you gave within 24 hours on business days. You can pay after we talk.",
+    "form.agree": "<b>I agree to the collection and use of my personal data.</b> Name, gender, birth details and email address are used only to write and deliver the report, and destroyed when the work is done."
+  });
+
+  /* 더 이상 쓰지 않는 '연락처' 키 정리 */
+  delete ja["form.contact"]; delete ja["form.contactPh"];
+  delete ja["err.contactReq"]; delete ja["err.contactFmt"];
+  delete en["form.contact"]; delete en["form.contactPh"];
+  delete en["err.contactReq"]; delete en["err.contactFmt"];
+
+  /* 약관·개인정보 안내에서도 전화번호 수집 문구 정리 */
+  ja["legal.terms"] = ja["legal.terms"].replace("生年月日・連絡先などの必須情報", "生年月日・メールアドレスなどの必須情報");
+  ja["legal.privacy"] = ja["legal.privacy"].replace("連絡先またはメールアドレス", "メールアドレス");
+  en["legal.terms"] = en["legal.terms"].replace("date of birth, contact", "date of birth, email address");
+  en["legal.privacy"] = en["legal.privacy"].replace("phone number or email", "email address");
+})();
