@@ -268,11 +268,140 @@
   var topicCards = Array.prototype.slice.call(document.querySelectorAll('[data-topic-go]'));
   var tpPanels = Array.prototype.slice.call(document.querySelectorAll('[data-tpanel]'));
 
-  /* 의뢰하기 계열 버튼은 섹션 맨 위가 아니라 실제 입력 폼 카드로 바로 이동한다. */
-  function scrollToOrderForm() {
-    var target = document.getElementById('orderForm') || document.getElementById('order');
-    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  /* 의뢰하기 계열 버튼은 섹션 맨 위가 아니라 실제 입력 폼 카드('의뢰 정보 입력') 상단에
+     정확히 닿게 이동한다. 표본 이미지·웹폰트가 늦게 로딩되며 생기는 높이 변화나
+     reveal 애니메이션 때문에 목적지가 밀려 FAQ 부근에 멈추는 문제를 막기 위해,
+     계산한 위치로 스크롤한 뒤 250~350ms 뒤 실제 뷰포트 오차를 한 번 더 보정한다. */
+  var orderScrollTimer = null;
+  var orderScrollSeq = 0;
+
+  function orderTarget() {
+    return document.getElementById('orderForm') || document.getElementById('order');
   }
+
+  /* 스티키 헤더(플로팅 필) 높이 — 스크롤 후 카드가 헤더에 가리지 않게 그만큼 비워 둔다. */
+  function headerHeight() {
+    if (!hdr) return 0;
+    var r = hdr.getBoundingClientRect();
+    return Math.max(r.height || 0, 56);
+  }
+
+  function orderGap() {
+    return window.innerWidth <= 640 ? 8 : 12;
+  }
+
+  /* transform(등장 애니메이션 translateY)에 영향받지 않는 문서 기준 세로 위치 */
+  function docTop(el) {
+    var y = 0;
+    var node = el;
+    while (node) {
+      y += node.offsetTop || 0;
+      node = node.offsetParent;
+    }
+    return y;
+  }
+
+  /* CSS scroll-behavior:smooth 를 잠시 꺼서 즉시 이동 */
+  function jumpTo(y) {
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, Math.max(0, Math.round(y)));
+    root.style.scrollBehavior = prev;
+  }
+
+  /* 의뢰 폼 카드가 아직 reveal 전이면 translateY(14px)만큼 어긋난 위치가 측정되지 않게 먼저 보여 준다. */
+  function revealNow(el) {
+    if (!el || !el.hasAttribute || !el.hasAttribute('data-reveal')) return;
+    el.style.transitionDelay = '0ms';
+    el.style.transitionDuration = '0s';
+    el.classList.add('is-in');
+  }
+
+  function orderFormY() {
+    var target = orderTarget();
+    if (!target) return 0;
+    return Math.max(0, Math.round(docTop(target) - headerHeight() - orderGap()));
+  }
+
+  /* 실제 뷰포트에서 '의뢰 정보 입력' 카드 상단까지의 오차를 즉시 보정한다. */
+  function correctOrderFormPosition() {
+    var target = orderTarget();
+    if (!target) return;
+    var want = headerHeight() + orderGap();
+    var diff = target.getBoundingClientRect().top - want;
+    if (Math.abs(diff) < 1) return;
+    var cur = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    jumpTo(Math.min(maxY, cur + diff));
+  }
+
+  /* 웹폰트가 늦게 바뀌며 생기는 몇십 px 높이 변화까지, 사용자가 다른 곳으로
+     스크롤하지 않은 경우에 한해 한 번 더 맞춘다. */
+  function correctAfterFontsLoad(seq) {
+    if (!document.fonts || !document.fonts.ready || document.fonts.status === 'loaded') return;
+    document.fonts.ready.then(function () {
+      if (seq !== orderScrollSeq) return;
+      var target = orderTarget();
+      if (!target) return;
+      var diff = target.getBoundingClientRect().top - (headerHeight() + orderGap());
+      if (Math.abs(diff) > 1 && Math.abs(diff) < 300) correctOrderFormPosition();
+    });
+  }
+
+  function scrollToOrderForm() {
+    var target = orderTarget();
+    if (!target) return;
+    revealNow(target);
+
+    var y = orderFormY();
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var seq = ++orderScrollSeq;
+    clearTimeout(orderScrollTimer);
+
+    if (reduce) {
+      jumpTo(y);
+      correctOrderFormPosition();
+      return;
+    }
+
+    window.scrollTo({ top: y, left: 0, behavior: 'smooth' });
+
+    /* 250~350ms 뒤 뷰포트 상단 오차 보정. 부드러운 스크롤이 아직 진행 중이면
+       다 멈춘 뒤 같은 간격으로 확인하고, 그래도 남은 오차는 즉시 맞춘다. */
+    var startedAt = Date.now();
+    var lastY = window.pageYOffset;
+    function settleAndCorrect() {
+      if (seq !== orderScrollSeq) return;
+      var cur = window.pageYOffset;
+      if (cur !== lastY && Date.now() - startedAt < 2500) {
+        lastY = cur;
+        orderScrollTimer = setTimeout(settleAndCorrect, 150);
+        return;
+      }
+      correctOrderFormPosition();
+      correctAfterFontsLoad(seq);
+    }
+    orderScrollTimer = setTimeout(settleAndCorrect, 300);
+  }
+
+  /* 사용자가 직접 스크롤·터치·키를 누르면 예약된 보정을 취소한다. */
+  ['wheel', 'touchstart', 'keydown'].forEach(function (evt) {
+    window.addEventListener(evt, function () {
+      orderScrollSeq++;
+      clearTimeout(orderScrollTimer);
+    }, { passive: true });
+  });
+
+  /* 헤더 '의뢰/리포트 의뢰', 히어로 '바로 의뢰하기', 모바일 메뉴, 푸터 등
+     #orderForm 으로 가는 모든 링크를 가로채 정밀 스크롤을 적용한다. */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#orderForm"]'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (mmenu && mmenu.classList.contains('is-open')) closeMenu();
+      scrollToOrderForm();
+    });
+  });
 
   function optionByValue(v) {
     return Array.prototype.filter.call(planSel.options, function (o) { return o.value === v; })[0] || null;
@@ -1047,6 +1176,12 @@
   prefillFromQuery();
   setTopic(topicSel.value || 'newyear', { plan: planSel.value });
   checkSent();
+
+  /* 주소에 #orderForm 이 붙은 채 처음 열린 경우에도 폼 카드 상단으로 정확히 맞춘다. */
+  if (location.hash === '#orderForm' || location.hash === '#order') {
+    setTimeout(scrollToOrderForm, 60);
+    window.addEventListener('load', function () { setTimeout(scrollToOrderForm, 60); });
+  }
 
   /* 바깥(검증 스크립트 등)에서 언어·결제 상태를 확인할 수 있게 열어 둡니다. */
   window.JIEUM = {

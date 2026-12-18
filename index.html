@@ -447,8 +447,9 @@ body.no-scroll{overflow:hidden}
   transition:transform .35s var(--ease);
 }
 .shot:hover{transform:translateY(-3px)}
-.shot__frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#FFFDF8;box-shadow:0 24px 44px -38px rgba(18,41,35,.7)}
-.shot__frame img{width:100%;height:auto;display:block}
+/* 표본 이미지 높이를 비율(210:297)로 미리 고정 — lazy 로딩·이미지 도착 시에도 레이아웃 높이가 변하지 않는다. */
+.shot__frame{display:block;position:relative;width:100%;aspect-ratio:210/297;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#FFFDF8;box-shadow:0 24px 44px -38px rgba(18,41,35,.7)}
+.shot__frame img{width:100%;height:100%;object-fit:cover;display:block}
 .shot__frame img,.lb img{-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 .shot__shield{position:absolute;inset:0;z-index:1;background:transparent}
 .shot__zoom{
@@ -1005,19 +1006,19 @@ body.no-scroll{overflow:hidden}
     <p class="gallery__hint" data-t="s3.hint">옆으로 넘기면 네 장을 모두 보실 수 있습니다.</p>
     <div class="gallery">
       <button class="shot" type="button" data-reveal data-lg="assets/img/sample-2027-cover.png" data-cap-key="s3.c1cap" data-cap="표지 · 스탠다드 18쪽 표본 · 의뢰인 정보와 목차">
-        <span class="shot__frame"><img src="assets/img/sample-2027-cover.png" data-t-alt="s3.c1alt" alt="샘플 표지 - 2027 정미년 신년운세 맞춤 리포트, 의뢰인 정보와 목차" loading="lazy" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <span class="shot__frame"><img src="assets/img/sample-2027-cover.png" width="1241" height="1754" data-t-alt="s3.c1alt" alt="샘플 표지 - 2027 정미년 신년운세 맞춤 리포트, 의뢰인 정보와 목차" loading="lazy" decoding="async" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
         <figcaption><b data-t="s3.c1b">표지 · 목차</b><span data-t="s3.c1t">스탠다드 18쪽</span></figcaption>
       </button>
       <button class="shot" type="button" data-reveal data-lg="assets/img/sample-2027-summary.png" data-cap-key="s3.c2cap" data-cap="1장 요약 리포트 · 원국 · 총운 · 4영역">
-        <span class="shot__frame"><img src="assets/img/sample-2027-summary.png" data-t-alt="s3.c2alt" alt="샘플 1장 요약 리포트 - 사주 원국과 2027 총운, 영역별 요약" loading="lazy" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <span class="shot__frame"><img src="assets/img/sample-2027-summary.png" width="1241" height="1754" data-t-alt="s3.c2alt" alt="샘플 1장 요약 리포트 - 사주 원국과 2027 총운, 영역별 요약" loading="lazy" decoding="async" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
         <figcaption><b data-t="s3.c2b">1장 요약</b><span data-t="s3.c2t">원국 · 총운 · 4영역</span></figcaption>
       </button>
       <button class="shot" type="button" data-reveal data-lg="assets/img/sample-2027-body.png" data-cap-key="s3.c3cap" data-cap="본문 6쪽 · 2027 정미년 총운과 영역별 요약">
-        <span class="shot__frame"><img src="assets/img/sample-2027-body.png" data-t-alt="s3.c3alt" alt="샘플 본문 6쪽 - 2027 정미년 총운과 영역별 요약" loading="lazy" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <span class="shot__frame"><img src="assets/img/sample-2027-body.png" width="1241" height="1754" data-t-alt="s3.c3alt" alt="샘플 본문 6쪽 - 2027 정미년 총운과 영역별 요약" loading="lazy" decoding="async" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
         <figcaption><b data-t="s3.c3b">총운 · 영역 요약</b><span data-t="s3.c3t">본문 6쪽</span></figcaption>
       </button>
       <button class="shot" type="button" data-reveal data-lg="assets/img/sample-2027-months.png" data-cap-key="s3.c4cap" data-cap="본문 12쪽 · 2027년 12개월 흐름표와 분기 한 줄">
-        <span class="shot__frame"><img src="assets/img/sample-2027-months.png" data-t-alt="s3.c4alt" alt="샘플 본문 12쪽 - 2027년 12개월 흐름표와 분기 한 줄" loading="lazy" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <span class="shot__frame"><img src="assets/img/sample-2027-months.png" width="1241" height="1754" data-t-alt="s3.c4alt" alt="샘플 본문 12쪽 - 2027년 12개월 흐름표와 분기 한 줄" loading="lazy" decoding="async" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
         <figcaption><b data-t="s3.c4b">12개월 흐름</b><span data-t="s3.c4t">본문 12쪽</span></figcaption>
       </button>
     </div>
