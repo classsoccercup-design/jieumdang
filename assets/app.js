@@ -989,6 +989,50 @@
   }
 
   /* ==========================================================================
+     4-c. 무통장 입금 계좌번호 원클릭 복사 (KR)
+     --------------------------------------------------------------------------
+     의뢰 폼 결제 안내와 접수 완료 화면에 있는 [data-copy-account] 버튼을
+     누르면 계좌번호를 클립보드에 넣고 잠시 '복사됨' 으로 바꿔 보여 줍니다.
+     ========================================================================== */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-account]'), function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var num = btn.getAttribute('data-copy-account') || '';
+      if (!num) return;
+      var done = function () {
+        btn.textContent = '복사됨';
+        btn.classList.add('is-copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () {
+          btn.textContent = label;
+          btn.classList.remove('is-copied');
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(done, function () { if (legacyCopy(num)) done(); });
+      } else if (legacyCopy(num)) {
+        done();
+      }
+    });
+  });
+
+  /* ==========================================================================
      5. 결제 — PG 연동 준비
      --------------------------------------------------------------------------
      지금은 PG 가맹·연동 전이라 준비 안내 모달을 띄웁니다.

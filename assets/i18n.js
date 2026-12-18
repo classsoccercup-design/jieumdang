@@ -1109,3 +1109,32 @@ window.JIEUM_I18N = {
     "err.birthFuture": "That date is in the future. Please check your date of birth."
   });
 })();
+
+/* ==========================================================================
+   2026-12-18 — 무통장 입금(전북은행) · 해외 PayPal 결제 안내
+   KR 은 index.html 원문을 쓰고, JP/EN 은 PayPal 결제 버튼과 안내를 보여 줍니다.
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  Object.assign(ja, {
+    "pay.sideNote": "依頼書をお送りいただくと、お申し込み内容と金額がそのまま伝わります。海外からはPayPalでお支払いいただけます。このサイトでのカード決済とKmong決済はオープン準備中です。",
+    "pay.note": "このサイトでのカード・かんたん決済とKmong決済はオープン準備中です。海外のお客さまはPayPalでお支払いいただけます。上のPayPalボタン、または無料の依頼書からお進みください。",
+    "pay.paypal.badge": "海外のお支払い",
+    "pay.paypal.title": "PayPal決済",
+    "pay.paypal.btn": "PayPalで支払う",
+    "pay.paypal.note": "海外からのお申し込みはPayPalでお支払いいただけます。PayPal.Meはウォン（KRW）建てに対応していないため、外貨換算でのお支払いとなります。依頼書をお送りいただき、金額の確認後にお支払いください。",
+    "ft.paym": "お支払い方法 · 全北銀行振込、トスカード、クレジットカード、トスペイ、カカオペイ、ネイバーペイ、海外PayPal"
+  });
+
+  Object.assign(en, {
+    "pay.sideNote": "Sending the request form passes on your details and the amount together. From overseas you can pay by PayPal. Card payment on this site and Kmong payment are coming soon.",
+    "pay.note": "Card and quick payment on this site, and Kmong payment, are coming soon. From overseas you can pay with PayPal — use the PayPal button above, or send the free request form.",
+    "pay.paypal.badge": "Overseas payment",
+    "pay.paypal.title": "Pay with PayPal",
+    "pay.paypal.btn": "Pay with PayPal",
+    "pay.paypal.note": "Customers outside Korea can pay by PayPal. PayPal.Me does not support KRW, so the amount is charged in a converted foreign currency. Send the request form first, and pay once we confirm the amount.",
+    "ft.paym": "Payment · Jeonbuk Bank transfer, Toss Card, credit card, Toss Pay, Kakao Pay, Naver Pay, PayPal (overseas)"
+  });
+})();
