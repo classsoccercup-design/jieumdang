@@ -69,6 +69,8 @@ body{
   word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
+/* 일본어는 띄어쓰기 없이 이어지는 문장이 길어 keep-all로 두면 카드·그리드를 밀어낸다. */
+html[lang="ja"] body,html[lang="ja"] .topic,html[lang="ja"] .topic *{word-break:normal;overflow-wrap:anywhere;line-break:strict}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
@@ -301,12 +303,12 @@ body.no-scroll{overflow:hidden}
 .card--wide .card__tag{color:#F0C4AB;background:rgba(198,107,68,.2)}
 
 /* ---------- 4대 주제 ---------- */
-.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,18px);margin-top:clamp(28px,4vw,44px)}
-.topic{display:flex;flex-direction:column;position:relative;text-align:left;width:100%;border:1px solid var(--line);background:#FFFDF8;cursor:pointer}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,18px);margin-top:clamp(28px,4vw,44px)}
+.topic{display:flex;flex-direction:column;position:relative;text-align:left;width:100%;min-width:0;border:1px solid var(--line);background:#FFFDF8;cursor:pointer}
 .topic .card__ic{margin-bottom:14px}
 .topic__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
-.topic__no{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--clay);letter-spacing:.04em}
-.topic__en{font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
+.topic__no{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--clay);letter-spacing:.04em;flex:none;white-space:nowrap}
+.topic__en{font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);min-width:0;text-align:right;line-height:1.5}
 .topic h3{font-size:clamp(1.05rem,1.5vw,1.18rem);font-weight:800;letter-spacing:-.035em}
 .topic p{margin-top:8px;font-size:.82rem;line-height:1.8;color:var(--muted)}
 .topic__go{
@@ -329,7 +331,7 @@ body.no-scroll{overflow:hidden}
 .topic.is-on .topic__price{color:rgba(237,241,234,.55)}
 
 /* ---------- 주제별 요금·등급 패널 ---------- */
-.tierpanel{margin-top:clamp(22px,3.2vw,36px);border-top:1px solid var(--line);padding-top:clamp(18px,2.6vw,28px);scroll-margin-top:110px}
+.tierpanel{margin-top:clamp(22px,3.2vw,36px);border-top:1px solid var(--line);padding-top:clamp(18px,2.6vw,28px)}
 .tierpanel__head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .tierpanel__eyebrow{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
 .tierpanel__head h3{margin-top:8px;font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:800;letter-spacing:-.045em}
@@ -576,8 +578,8 @@ body.no-scroll{overflow:hidden}
 
 /* ---------- 푸터 ---------- */
 .ft{background:var(--pine);color:#DCE4DA;margin-top:clamp(20px,3vw,40px);border-radius:36px 36px 0 0;padding:clamp(34px,4.6vw,56px) 0 26px}
-.ft__top{display:grid;grid-template-columns:1.5fr .9fr .9fr 1.2fr;gap:clamp(20px,3vw,40px)}
-.ft__word{display:flex;align-items:center;gap:11px;font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;letter-spacing:-.045em;color:#FAF8F1;line-height:1}
+.ft__top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px)}
+.ft__word{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;letter-spacing:-.045em;color:#FAF8F1;line-height:1}
 .ft__word b{font-weight:inherit}
 .ft__word span{font-family:var(--serif);font-size:.9rem;font-weight:500;letter-spacing:.14em;color:rgba(237,241,234,.45);margin-left:-2px;vertical-align:middle}
 .ft__word-sym{width:clamp(38px,3.4vw,46px);height:auto;display:block;flex:none;margin-right:2px;border-radius:50%;box-shadow:0 0 0 1px rgba(226,189,120,.22)}
@@ -663,15 +665,15 @@ body.no-scroll{overflow:hidden}
 @media (max-width:1080px){
   .nav{display:none}
   .burger{display:grid}
-  .ft__top{grid-template-columns:1.4fr 1fr 1fr}
-  .ft__top>div:last-child{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+  .ft__top{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
+  .ft__top>div:last-child{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px}
   .ft__top>div:last-child h4{grid-column:1 / -1}
   .faq,.order{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}
 }
 @media (max-width:900px){
   .sec__head{grid-template-columns:1fr;gap:12px}
   .cards{grid-template-columns:1fr}
-  .topics{grid-template-columns:1fr 1fr}
+  .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tierpanel__note{text-align:left;max-width:none}
   .free__head{grid-template-columns:1fr;gap:12px}
   .free__grid{grid-template-columns:1fr}
@@ -682,7 +684,7 @@ body.no-scroll{overflow:hidden}
   /* 모바일에서는 의뢰 정보 입력 폼 카드를 안내 체크리스트보다 먼저 보여 준다. */
   .order .form{order:-1}
   .order__side{margin-top:4px}
-  .ft__top{grid-template-columns:1fr 1fr}
+  .ft__top{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ft__top>div:last-child{grid-column:auto;display:block}
   .ft__top>div:last-child h4{margin-top:18px}
 }
@@ -758,7 +760,7 @@ body.no-scroll{overflow:hidden}
   .form{border-radius:20px;padding:18px 16px}
   .form__row--2{grid-template-columns:1fr}
   .ft{border-radius:26px 26px 0 0}
-  .ft__top{grid-template-columns:1fr 1fr;gap:24px}
+  .ft__top{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .ft__top>div:last-child{grid-column:1 / -1}
   .ft__top>div:last-child h4{margin-top:0}
   .ft dd{overflow-wrap:anywhere}
@@ -766,6 +768,17 @@ body.no-scroll{overflow:hidden}
   .ft__bottom{font-size:.6rem;line-height:1.7}
   .lb__nav--prev{left:6px}
   .lb__nav--next{right:6px}
+}
+@media (max-width:380px){
+  .hdr__pill{padding:0 5px 0 11px;gap:4px}
+  .brand{gap:6px}
+  .brand__txt{padding-right:6px}
+  .brand__txt b{font-size:.82rem;letter-spacing:-.03em}
+  .hdr__right{gap:4px}
+  .lang{gap:1px;padding:2px}
+  .lang__btn{padding:5px 4px;font-size:.58rem;letter-spacing:.02em}
+  .hdr__cta{height:34px;padding:0 9px;font-size:.69rem}
+  .burger{width:34px;height:34px}
 }
 </style>
 </head>
@@ -1511,6 +1524,7 @@ body.no-scroll{overflow:hidden}
             <div class="field">
               <label for="f-partner"><span data-t="form.partner">상대방 생년월일시</span></label>
               <input class="input" id="f-partner" name="partner" type="text" data-t-ph="form.partnerPh" placeholder="예) 1993-04-02 · 양력 · 시간 모름 (아시는 범위에서)">
+              <p class="err" data-err="f-partner"></p>
               <p class="cond__note" data-t="cond.partnerNote">상대방 생년월일시를 모두 알고 있을 때만 프리미엄(15,000원)을 고를 수 있습니다. 일부만 아시면 라이트(5,000원)로 진행합니다.</p>
             </div>
           </div>
@@ -1792,7 +1806,7 @@ body.no-scroll{overflow:hidden}
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261217b"></script>
-<script src="assets/app.js?v=20261217b"></script>
+<script src="assets/i18n.js?v=20261218a"></script>
+<script src="assets/app.js?v=20261218a"></script>
 </body>
 </html>

@@ -637,6 +637,25 @@
     }
   }
 
+  /* 달력에 실제로 존재하는 생년월일인지 확인합니다.
+     1900년~올해, 1~12월, 그 달의 실제 일수(윤년 2/29 포함)를 벗어나거나 미래 날짜면 막습니다. */
+  function checkBirthDate(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) return 'invalid';
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    var now = new Date();
+    var maxYear = now.getFullYear();
+    if (y < 1900 || y > maxYear) return 'invalid';
+    if (mo < 1 || mo > 12) return 'invalid';
+    var leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+    var monthDays = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (d < 1 || d > monthDays[mo - 1]) return 'invalid';
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var entered = new Date(y, mo - 1, d);
+    if (entered.getTime() > today.getTime()) return 'future';
+    return 'ok';
+  }
+
   function validate() {
     var ok = true;
     var tid = topicSel.value;
@@ -665,7 +684,12 @@
     var bv = form.birth.value.trim();
     if (!bv) { setErr('f-birth', t('err.birthReq') || '생년월일을 적어 주세요.'); ok = false; }
     else if (!/^\d{4}-\d{2}-\d{2}$/.test(bv)) { setErr('f-birth', t('err.birthFmt') || '1992-08-17 형식으로 적어 주세요.'); ok = false; }
-    else setErr('f-birth', '');
+    else {
+      var birthCheck = checkBirthDate(bv);
+      if (birthCheck === 'invalid') { setErr('f-birth', t('err.birthInvalid') || '달력에 없는 날짜입니다. 생년월일을 다시 확인해 주세요.'); ok = false; }
+      else if (birthCheck === 'future') { setErr('f-birth', t('err.birthFuture') || '아직 오지 않은 날짜입니다. 생년월일을 다시 확인해 주세요.'); ok = false; }
+      else setErr('f-birth', '');
+    }
 
     if (tid === 'love') {
       if (!relSel.value) { setErr('f-rel', t('err.rel') || '관계 유형을 골라 주세요.'); ok = false; }
@@ -709,21 +733,26 @@
 
   function readForm() {
     var know = selectedPartnerKnow();
+    var tid = topicSel.value;
+    var purpose = purposeSel ? purposeSel.value : '';
+    /* 숨겨진 조건부 입력칸(예: 재물에서 목적을 이직으로 바꿔 숨은 '현재 거주 지역')은
+       화면에 남은 이전 값이 있어도 전송 payload에 싣지 않습니다. */
+    var resideActive = tid === 'money' && (purpose === '이사' || purpose === '종합') && !!(resideWrap && !resideWrap.hidden);
     var partner = '';
-    if (topicSel.value === 'love' && partnerInput.value.trim()) {
+    if (tid === 'love' && partnerInput.value.trim()) {
       partner = partnerInput.value.trim() + (know === 'full' ? '' : ' (일부 정보만 확인됨)');
     }
     return {
       planId: planSel.value,
-      topicId: topicSel.value,
+      topicId: tid,
       gender: (form.querySelector('input[name="gender"]:checked') || {}).value || '',
-      relationship: relSel ? relSel.value : '',
+      relationship: tid === 'love' && relSel ? relSel.value : '',
       partnerKnow: know,
       partner: partner,
-      purpose: purposeSel ? purposeSel.value : '',
-      company: document.getElementById('f-company') ? document.getElementById('f-company').value.trim() : '',
-      residence: document.getElementById('f-reside') ? document.getElementById('f-reside').value.trim() : '',
-      university: univInput ? univInput.value.trim() : '',
+      purpose: tid === 'money' ? purpose : '',
+      company: tid === 'money' && document.getElementById('f-company') ? document.getElementById('f-company').value.trim() : '',
+      residence: resideActive && document.getElementById('f-reside') ? document.getElementById('f-reside').value.trim() : '',
+      university: tid === 'study' && univInput ? univInput.value.trim() : '',
       method: 'card',
       customerName: form.name.value.trim(),
       customerEmail: emailInput ? emailInput.value.trim() : '',

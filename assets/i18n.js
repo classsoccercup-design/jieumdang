@@ -1091,3 +1091,21 @@ window.JIEUM_I18N = {
     "topics.sub": "The same chart reads differently depending on where you look. Press a topic to open its request form right away; you can change the edition and price inside the form."
   });
 })();
+
+/* ==========================================================================
+   2026-12-18 — 생년월일 실제 달력 날짜 검증 문구
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  Object.assign(ja, {
+    "err.birthInvalid": "存在しない日付です。生年月日をもう一度ご確認ください。",
+    "err.birthFuture": "まだ来ていない日付です。生年月日をもう一度ご確認ください。"
+  });
+
+  Object.assign(en, {
+    "err.birthInvalid": "That date does not exist on the calendar. Please check your date of birth.",
+    "err.birthFuture": "That date is in the future. Please check your date of birth."
+  });
+})();
