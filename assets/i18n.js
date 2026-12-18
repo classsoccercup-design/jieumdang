@@ -1069,3 +1069,25 @@ window.JIEUM_I18N = {
   en["legal.terms"] = en["legal.terms"].replace("date of birth, contact", "date of birth, email address");
   en["legal.privacy"] = en["legal.privacy"].replace("phone number or email", "email address");
 })();
+
+/* ==========================================================================
+   2026-12-18 — 낙관 0도 · 1탭 의뢰 동선(모바일 헤더 CTA · 히어로 바로 의뢰 · 주제 카드 직행)
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  Object.assign(ja, {
+    "nav.ctaShort": "依頼",
+    "hero.order": "今すぐ申し込む",
+    "hero.cta1": "テーマを選ぶ",
+    "topics.sub": "同じ命式でも、どこに焦点を当てるかで読み方が変わります。テーマを押すと、そのテーマの依頼書がすぐに開き、版と料金は依頼書の中で変更できます。"
+  });
+
+  Object.assign(en, {
+    "nav.ctaShort": "Order",
+    "hero.order": "Order now",
+    "hero.cta1": "Choose a topic",
+    "topics.sub": "The same chart reads differently depending on where you look. Press a topic to open its request form right away; you can change the edition and price inside the form."
+  });
+})();

@@ -124,8 +124,8 @@ ul,ol{padding:0;margin:0;list-style:none}
   box-shadow:0 4px 10px -6px rgba(18,41,35,.5);
 }
 .brand__seal{
-  position:absolute;right:-7px;top:-13px;width:17px;height:24px;display:block;
-  transform:rotate(-50deg);transform-origin:50% 50%;opacity:.96;
+  position:absolute;right:-9px;top:-15px;width:16px;height:22px;display:block;
+  opacity:.96;
   filter:drop-shadow(0 2px 3px rgba(18,41,35,.18));pointer-events:none;
 }
 .brand__txt{position:relative;display:flex;align-items:baseline;gap:7px;line-height:1;padding-right:10px}
@@ -149,6 +149,7 @@ ul,ol{padding:0;margin:0;list-style:none}
   box-shadow:0 12px 22px -14px rgba(217,93,36,.9);
   transition:background .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);white-space:nowrap;
 }
+.hdr__cta-short{display:none}
 .hdr__cta:hover{background:var(--cta-deep);transform:translateY(-1px);box-shadow:0 16px 26px -14px rgba(194,74,21,.95)}
 .hdr__cta:active{background:var(--cta-deep);transform:translateY(0)}
 .burger{
@@ -200,8 +201,7 @@ body.no-scroll{overflow:hidden}
   box-shadow:0 0 0 1px rgba(226,189,120,.25),0 16px 30px -20px rgba(18,41,35,.75);
 }
 .hero__brand-seal{
-  position:absolute;right:-14px;top:-10px;width:clamp(20px,2.3vw,26px);height:auto;display:block;
-  transform:rotate(-50deg);transform-origin:50% 50%;
+  position:absolute;right:-11px;top:-12px;width:clamp(20px,2.3vw,26px);height:auto;display:block;
   filter:drop-shadow(0 4px 6px rgba(18,41,35,.22));
 }
 .hero h1{
@@ -343,41 +343,41 @@ body.no-scroll{overflow:hidden}
   border-radius:22px;padding:clamp(18px,2.2vw,26px);color:var(--ink);
   transition:transform .32s var(--ease),box-shadow .32s var(--ease),background .32s var(--ease),border-color .32s var(--ease),color .32s var(--ease);
 }
-.plan:hover,.plan.is-on{background:var(--pine);border-color:var(--pine);color:#EDF1EA;transform:translateY(-4px);box-shadow:0 30px 56px -44px rgba(18,41,35,.92)}
+.plan:hover{border-color:rgba(198,107,68,.55);box-shadow:0 22px 42px -36px rgba(18,41,35,.55);transform:translateY(-2px)}
+.plan.is-on{background:var(--pine);border-color:var(--pine);color:#EDF1EA;transform:translateY(-4px);box-shadow:0 0 0 2px rgba(198,107,68,.55),0 30px 56px -44px rgba(18,41,35,.92)}
 .plan__top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:18px}
 .plan__en{font-size:.58rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}
-.plan:hover .plan__en,.plan.is-on .plan__en{color:rgba(237,241,234,.5)}
+.plan.is-on .plan__en{color:rgba(237,241,234,.5)}
 .plan__badge{font-size:.6rem;font-weight:700;letter-spacing:.02em;color:#FFF6F0;background:var(--clay);padding:4px 9px;border-radius:6px}
 .plan h3{margin-top:10px;font-size:1.24rem;font-weight:800;letter-spacing:-.04em}
-.plan:hover h3,.plan.is-on h3{color:#FAF8F1}
+.plan.is-on h3{color:#FAF8F1}
 .plan__for{margin-top:2px;font-size:.76rem;line-height:1.55;color:var(--muted)}
-.plan:hover .plan__for,.plan.is-on .plan__for{color:rgba(237,241,234,.64)}
+.plan.is-on .plan__for{color:rgba(237,241,234,.64)}
 .plan__price{display:flex;align-items:baseline;gap:3px;margin-top:14px}
 .plan__price b{font-size:1.9rem;font-weight:800;letter-spacing:-.05em;line-height:1}
 .plan__price span{font-size:.74rem;color:var(--muted);font-weight:500}
-.plan:hover .plan__price b,.plan.is-on .plan__price b{color:#FAF8F1}
-.plan:hover .plan__price span,.plan.is-on .plan__price span{color:rgba(237,241,234,.6)}
+.plan.is-on .plan__price b{color:#FAF8F1}
+.plan.is-on .plan__price span{color:rgba(237,241,234,.6)}
 .plan__pages{margin-top:5px;font-size:.68rem;font-weight:700;letter-spacing:.01em;color:var(--clay)}
-.plan:hover .plan__pages,.plan.is-on .plan__pages{color:var(--clay-2)}
+.plan.is-on .plan__pages{color:var(--clay-2)}
 .plan__list{margin-top:14px;display:grid;gap:7px;padding-top:13px;border-top:1px solid var(--line)}
-.plan:hover .plan__list,.plan.is-on .plan__list{border-top-color:rgba(255,255,255,.16)}
+.plan.is-on .plan__list{border-top-color:rgba(255,255,255,.16)}
 .plan__list li{position:relative;padding-left:19px;font-size:.77rem;line-height:1.65;color:#33443B}
 .plan__list li::before{
   content:"";position:absolute;left:2px;top:.6em;width:9px;height:5px;
   border-left:1.6px solid var(--clay);border-bottom:1.6px solid var(--clay);transform:rotate(-45deg);
 }
-.plan:hover .plan__list li,.plan.is-on .plan__list li{color:rgba(237,241,234,.84)}
-.plan:hover .plan__list li::before,.plan.is-on .plan__list li::before{border-color:var(--clay-2)}
+.plan.is-on .plan__list li{color:rgba(237,241,234,.84)}
+.plan.is-on .plan__list li::before{border-color:var(--clay-2)}
 .plan__spec{margin-top:14px;display:grid;gap:5px}
 .plan__spec div{display:flex;justify-content:space-between;gap:10px;font-size:.72rem}
 .plan__spec dt{color:var(--muted-2)}
 .plan__spec dd{font-weight:600;color:var(--pine);text-align:right}
-.plan:hover .plan__spec dt,.plan.is-on .plan__spec dt{color:rgba(237,241,234,.5)}
-.plan:hover .plan__spec dd,.plan.is-on .plan__spec dd{color:#EDF1EA}
+.plan.is-on .plan__spec dt{color:rgba(237,241,234,.5)}
+.plan.is-on .plan__spec dd{color:#EDF1EA}
 .plan__cta{margin-top:auto;padding-top:18px}
 .plan__cta .btn{width:100%;height:46px;font-size:.82rem;background:var(--cta);color:#FFF8F2;box-shadow:0 12px 20px -14px rgba(217,93,36,.95)}
-.plan:hover .plan__cta .btn,.plan.is-on .plan__cta .btn{background:var(--cta);color:#FFF8F2}
-.plan__cta .btn:hover,.plan:hover .plan__cta .btn:hover,.plan.is-on .plan__cta .btn:hover{background:var(--cta-deep);color:#FFF8F2}
+.plan__cta .btn:hover{background:var(--cta-deep);color:#FFF8F2}
 .plans__note{margin-top:16px;font-size:.72rem;color:var(--muted-2);text-align:center;line-height:1.8}
 
 /* ---------- 조건부 입력 ---------- */
@@ -580,7 +580,7 @@ body.no-scroll{overflow:hidden}
 .ft__word b{font-weight:inherit}
 .ft__word span{font-family:var(--serif);font-size:.9rem;font-weight:500;letter-spacing:.14em;color:rgba(237,241,234,.45);margin-left:-2px;vertical-align:middle}
 .ft__word-sym{width:clamp(38px,3.4vw,46px);height:auto;display:block;flex:none;margin-right:2px;border-radius:50%;box-shadow:0 0 0 1px rgba(226,189,120,.22)}
-.ft__word-seal{width:clamp(19px,1.8vw,23px);height:auto;display:block;flex:none;margin-left:4px;transform:rotate(-5deg);opacity:.95}
+.ft__word-seal{width:clamp(19px,1.8vw,23px);height:auto;display:block;flex:none;margin-left:4px;opacity:.95}
 .ft p{margin-top:14px;font-size:.78rem;line-height:1.85;color:rgba(237,241,234,.52);max-width:26em}
 .ft h4{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,241,234,.4);margin-bottom:12px}
 .ft ul{display:grid;gap:8px;font-size:.78rem;color:rgba(237,241,234,.78)}
@@ -689,20 +689,23 @@ body.no-scroll{overflow:hidden}
   body{font-size:15px}
   html{scroll-padding-top:84px}
   .hdr{padding-top:10px}
-  .hdr__pill{height:56px;padding:0 8px 0 14px;gap:8px}
+  .hdr__pill{height:56px;padding:0 8px 0 14px;gap:6px}
   .brand{gap:8px}
   .brand__mark{width:28px;height:28px;border-radius:9px}
-  .brand__seal{width:15px;height:21px;right:-6px;top:-11px}
-  .brand__txt{padding-right:9px}
+  .brand__seal{width:13px;height:18px;right:-6px;top:-9px}
+  .brand__txt{padding-right:8px}
   .brand__txt b{font-size:.88rem}
   .brand__txt span{display:none}
-  .hdr__cta{display:none}
-  .lang__btn{padding:5px 7px;font-size:.62rem}
+  .hdr__right{gap:6px}
+  .hdr__cta{display:inline-flex;height:36px;padding:0 12px;font-size:.74rem;letter-spacing:-.02em;gap:0}
+  .hdr__cta-full,.hdr__cta-arrow{display:none}
+  .hdr__cta-short{display:inline}
+  .lang__btn{padding:5px 6px;font-size:.62rem}
   .hero{padding-top:22px}
   .hero h1{font-size:clamp(2rem,9vw,2.6rem);line-height:1.16;letter-spacing:-.05em}
   .hero__lead{font-size:.87rem;line-height:1.85}
   .hero__actions{gap:10px}
-  .hero__actions .btn{flex:1 1 100%;height:48px;padding:0 16px;font-size:.82rem}
+  .hero__actions .btn{flex:1 1 calc(50% - 5px);height:48px;padding:0 10px;font-size:.82rem;white-space:nowrap}
   .hero__actions .link-more{flex:0 0 auto;margin-top:2px;font-size:.8rem}
   .hero__jump{gap:6px;margin-top:24px}
   .hero__jump a{padding:8px 12px;font-size:.72rem}
@@ -742,7 +745,7 @@ body.no-scroll{overflow:hidden}
   .plan__cta{padding-top:8px}
   .plan__cta .btn{height:34px;padding:0 4px;font-size:.56rem;gap:0;white-space:nowrap}
   .plan__cta .btn span[aria-hidden="true"]{display:none}
-  .plan:hover,.plan.is-on{transform:translateY(-2px)}
+  .plan.is-on{transform:translateY(-2px)}
   .plans__note{font-size:.66rem;margin-top:12px}
   .free{border-radius:26px;padding:24px 20px}
   .free__head h2{font-size:1.5rem}
@@ -808,7 +811,7 @@ body.no-scroll{overflow:hidden}
         <button class="lang__btn" type="button" data-lang-btn="ja" lang="ja" aria-pressed="false">JP</button>
         <button class="lang__btn" type="button" data-lang-btn="en" lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="hdr__cta" href="#orderForm"><span data-t="nav.cta">리포트 의뢰</span> <span aria-hidden="true">→</span></a>
+      <a class="hdr__cta" href="#orderForm"><span class="hdr__cta-full" data-t="nav.cta">리포트 의뢰</span><span class="hdr__cta-short" data-t="nav.ctaShort">의뢰</span><span class="hdr__cta-arrow" aria-hidden="true">→</span></a>
       <button class="burger" id="burger" data-t-aria="nav.menuOpen" aria-expanded="false" aria-controls="mmenu" aria-label="메뉴 열기">
         <span></span><span></span><span></span>
       </button>
@@ -839,7 +842,8 @@ body.no-scroll{overflow:hidden}
     <h1 data-th="hero.title">2027년의 흐름을,<br><span class="u clay">내 사주</span>로 먼저.</h1>
     <p class="hero__lead" data-th="hero.lead">만세력으로 세운 원국 위에 정미년(丁未年)의 기운을 얹어 읽습니다. <b>한 장의 요약</b>과 <b>실속 있는 본문</b>을, 신년운세부터 궁합·재물·학업까지 네 주제의 리포트로. 필요한 만큼만, 5쪽에서 30쪽까지.</p>
     <div class="hero__actions">
-      <a class="btn btn--cta" href="#topics"><span data-t="hero.cta1">주제 고르기</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--cta" href="#orderForm"><span data-t="hero.order">바로 의뢰하기</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#topics"><span data-t="hero.cta1">주제 고르기</span> <span aria-hidden="true">→</span></a>
       <a class="link-more" href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener" data-t="hero.cta2">무료 미니사주 먼저 해보기</a>
     </div>
     <div class="hero__jump" data-t-aria="hero.jumpAria" aria-label="주제 바로가기">
@@ -889,7 +893,7 @@ body.no-scroll{overflow:hidden}
         <span class="label"><i></i><span data-t="topics.eyebrow">Topics · 네 갈래 질문</span></span>
         <h2 data-th="topics.h2">지금 가장 궁금한<br><span class="s">한 가지로.</span></h2>
       </div>
-      <p data-t="topics.sub">같은 원국이라도 어디에 초점을 맞추느냐에 따라 읽는 법이 달라집니다. 주제를 누르면 그 주제의 요금과 구성을 나란히 펼쳐 보여 드립니다.</p>
+      <p data-t="topics.sub">같은 원국이라도 어디에 초점을 맞추느냐에 따라 읽는 법이 달라집니다. 주제를 누르면 그 주제로 의뢰서가 바로 열리고, 등급과 요금은 의뢰서 안에서 바꿀 수 있습니다.</p>
     </div>
 
     <div class="topics">

@@ -283,11 +283,18 @@
     return r ? r.value : 'partial';
   }
 
+  function setPartnerKnow(v) {
+    var r = form.querySelector('input[name="partnerKnow"][value="' + v + '"]');
+    if (r) r.checked = true;
+  }
+
   /* 주제 카드 · 히어로 필 · 패널을 같은 주제로 맞춥니다. */
   function setTopic(topic, opts) {
     opts = opts || {};
     if (topic == null) topic = '';
     topicSel.value = topic;
+    /* 궁합 프리미엄 등급을 고르면 폼의 '상대방 정보 모두 알고 있음' 조건도 함께 켠다. */
+    if (topic === 'love' && opts.plan === 'mt_premium') setPartnerKnow('full');
 
     topicCards.forEach(function (card) {
       var on = card.getAttribute('data-topic-go') === topic;
@@ -379,12 +386,11 @@
     });
   });
 
-  /* 주제 카드 · 히어로 주제 필 — 해당 주제의 등급 패널을 펼칩니다. */
+  /* 주제 카드의 '이 주제로 의뢰하기' — 그 주제를 고르고 의뢰서로 바로 이동합니다. */
   topicCards.forEach(function (card) {
     card.addEventListener('click', function () {
       setTopic(card.getAttribute('data-topic-go'), {});
-      var panel = document.getElementById('tierpanel');
-      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToOrderForm();
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-tp-link]'), function (a) {
@@ -470,15 +476,14 @@
       money: { single: 'wm_single', lite: 'wm_single' },
       study: { single: 'st_single', lite: 'st_single' }
     };
-    var wantPlan = legacy[plan] || (planMap[topic] && planMap[topic][plan]) || '';
-    if (wantPlan) {
-      var opt = optionByValue(wantPlan);
-      if (opt && !opt.disabled) { planSel.value = wantPlan; filled = true; }
-    }
+    var wantPlan = (planMap[topic] && planMap[topic][plan]) || legacy[plan] || '';
     if (topic) {
       topicSel.value = topic;
       filled = true;
     }
+    if (topic === 'love' && wantPlan === 'mt_premium') setPartnerKnow('full');
+    applyPlanOptions(wantPlan);
+    if (wantPlan && planSel.value === wantPlan) filled = true;
 
     var gender = q.get('gender');
     if (gender === 'male' || gender === 'female') {
@@ -486,7 +491,6 @@
       if (gRadio) { gRadio.checked = true; filled = true; }
     }
 
-    applyPlanOptions(planSel.value);
     syncConditional();
 
     if (filled) {
