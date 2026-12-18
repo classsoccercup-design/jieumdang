@@ -7,7 +7,7 @@
 <meta name="description" content="만세력으로 세운 사주 원국 위에 주제별 풀이를 얹은 맞춤 PDF 리포트. 2027 정미년 신년운세, 관계·2인 궁합, 재물·이직·사업·이사운, 학업·대학 진학운 — 네 주제, 5,000원부터. 지음당(知音堂).">
 <meta property="og:title" content="지음당 · 사주 PDF 리포트 — 네 주제, 5,000원부터">
 <meta property="og:description" content="2027 신년운세 · 관계·2인 궁합 · 재물·이직·사업·이사운 · 학업·대학 진학운. 절기 기준 만세력 원국 산출 + AI 초안 + 사람 검수.">
-<meta property="og:image" content="assets/img/sample-cover.png">
+<meta property="og:image" content="assets/img/sample-2027-cover.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -47,6 +47,9 @@
   --clay:#C66B44;
   --clay-2:#D8835C;
   --clay-deep:#B85E39;
+  --cta:#D95D24;
+  --cta-deep:#C24A15;
+  --cta-2:#EA7A42;
   --ink:#16211C;
   --muted:#5F6B62;
   --muted-2:#8A948C;
@@ -121,11 +124,11 @@ ul,ol{padding:0;margin:0;list-style:none}
   box-shadow:0 4px 10px -6px rgba(18,41,35,.5);
 }
 .brand__seal{
-  width:16px;height:22px;flex:none;display:block;
-  transform:rotate(-5deg);transform-origin:50% 60%;opacity:.96;
-  margin-left:-1px;
+  position:absolute;right:-7px;top:-13px;width:17px;height:24px;display:block;
+  transform:rotate(-50deg);transform-origin:50% 50%;opacity:.96;
+  filter:drop-shadow(0 2px 3px rgba(18,41,35,.18));pointer-events:none;
 }
-.brand__txt{display:flex;align-items:baseline;gap:7px;line-height:1}
+.brand__txt{position:relative;display:flex;align-items:baseline;gap:7px;line-height:1;padding-right:10px}
 .brand__txt b{font-size:.96rem;font-weight:700;letter-spacing:-.02em}
 .brand__txt span{font-family:var(--serif);font-size:.72rem;letter-spacing:.1em;color:var(--muted-2)}
 .nav{display:flex;align-items:center;gap:clamp(14px,1.8vw,24px);font-size:.81rem;font-weight:500;color:var(--muted)}
@@ -142,10 +145,12 @@ ul,ol{padding:0;margin:0;list-style:none}
 .hdr__cta{
   display:inline-flex;align-items:center;gap:8px;
   height:44px;padding:0 20px;border-radius:999px;
-  background:var(--pine);color:#F5F2E9;font-size:.82rem;font-weight:600;letter-spacing:-.01em;
-  transition:background .3s var(--ease),transform .3s var(--ease);white-space:nowrap;
+  background:var(--cta);color:#FFF8F2;font-size:.82rem;font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 12px 22px -14px rgba(217,93,36,.9);
+  transition:background .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);white-space:nowrap;
 }
-.hdr__cta:hover{background:var(--pine-2);transform:translateY(-1px)}
+.hdr__cta:hover{background:var(--cta-deep);transform:translateY(-1px);box-shadow:0 16px 26px -14px rgba(194,74,21,.95)}
+.hdr__cta:active{background:var(--cta-deep);transform:translateY(0)}
 .burger{
   display:none;width:38px;height:38px;border:0;background:transparent;cursor:pointer;
   place-items:center;align-content:center;gap:4px;border-radius:999px;
@@ -167,7 +172,7 @@ ul,ol{padding:0;margin:0;list-style:none}
   font-family:var(--serif);font-size:1.18rem;font-weight:600;letter-spacing:-.02em;color:#F3EFE4;
 }
 .mmenu a:not(.btn) em{font-style:normal;font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;color:rgba(237,241,234,.4)}
-.mmenu .btn{margin-top:22px;background:var(--clay);color:#FFF6F0}
+.mmenu .btn{margin-top:22px;background:var(--cta);color:#FFF8F2;box-shadow:0 14px 24px -16px rgba(217,93,36,.95)}
 body.no-scroll{overflow:hidden}
 
 /* ---------- 히어로 (타이포·CTA 중심) ---------- */
@@ -195,8 +200,8 @@ body.no-scroll{overflow:hidden}
   box-shadow:0 0 0 1px rgba(226,189,120,.25),0 16px 30px -20px rgba(18,41,35,.75);
 }
 .hero__brand-seal{
-  position:absolute;right:-10px;bottom:-8px;width:clamp(19px,2.2vw,24px);height:auto;display:block;
-  transform:rotate(-6deg);
+  position:absolute;right:-14px;top:-10px;width:clamp(20px,2.3vw,26px);height:auto;display:block;
+  transform:rotate(-50deg);transform-origin:50% 50%;
   filter:drop-shadow(0 4px 6px rgba(18,41,35,.22));
 }
 .hero h1{
@@ -224,8 +229,9 @@ body.no-scroll{overflow:hidden}
   transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
 }
 .btn:hover{background:var(--pine-2);transform:translateY(-2px);box-shadow:0 16px 30px -22px rgba(18,41,35,.9)}
-.btn--clay,.btn--gold{background:var(--clay)}
-.btn--clay:hover,.btn--gold:hover{background:var(--clay-deep)}
+.btn--clay,.btn--gold,.btn--cta{background:var(--cta);color:#FFF8F2;box-shadow:0 14px 26px -18px rgba(217,93,36,.92)}
+.btn--clay:hover,.btn--gold:hover,.btn--cta:hover{background:var(--cta-deep)}
+.btn--clay:active,.btn--gold:active,.btn--cta:active{background:var(--cta-deep);transform:translateY(0)}
 .btn--navy{background:var(--pine)}
 .btn--ghost{background:transparent;border-color:var(--line-2);color:var(--pine)}
 .btn--ghost:hover{background:rgba(18,41,35,.05);box-shadow:none}
@@ -304,11 +310,13 @@ body.no-scroll{overflow:hidden}
 .topic h3{font-size:clamp(1.05rem,1.5vw,1.18rem);font-weight:800;letter-spacing:-.035em}
 .topic p{margin-top:8px;font-size:.82rem;line-height:1.8;color:var(--muted)}
 .topic__go{
-  margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-  font-size:.8rem;font-weight:700;color:var(--pine);border-bottom:1px solid rgba(18,41,35,.28);padding-bottom:2px;
-  transition:color .25s,border-color .25s;
+  margin-top:auto;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;
+  font-size:.79rem;font-weight:700;color:#FFF8F2;background:var(--cta);border-radius:999px;
+  box-shadow:0 12px 20px -14px rgba(217,93,36,.95);
+  transition:background .25s,box-shadow .25s,transform .25s;
 }
-.topic:hover .topic__go{color:var(--clay);border-color:var(--clay)}
+.topic:hover .topic__go{background:var(--cta-deep);color:#FFF8F2}
+.topic:active .topic__go{background:var(--cta-deep);transform:translateY(1px)}
 .topic.is-on{background:var(--pine);border-color:var(--pine);color:#EDF1EA;box-shadow:0 28px 50px -42px rgba(18,41,35,.9)}
 .topic.is-on h3{color:#FAF8F1}
 .topic.is-on p{color:rgba(237,241,234,.68)}
@@ -316,7 +324,7 @@ body.no-scroll{overflow:hidden}
 .topic.is-on .topic__en{color:rgba(237,241,234,.45)}
 .topic.is-on .card__ic{background:rgba(255,255,255,.1);color:#F5F2E9}
 .topic.is-on .card__tag{color:#F0C4AB;background:rgba(198,107,68,.22)}
-.topic.is-on .topic__go{color:#F3C4AC;border-color:rgba(243,196,172,.6)}
+.topic.is-on .topic__go{color:#FFF8F2;background:var(--cta)}
 .topic__price{display:block;margin-top:12px;font-size:.7rem;font-weight:700;letter-spacing:0;color:var(--muted-2)}
 .topic.is-on .topic__price{color:rgba(237,241,234,.55)}
 
@@ -367,9 +375,9 @@ body.no-scroll{overflow:hidden}
 .plan:hover .plan__spec dt,.plan.is-on .plan__spec dt{color:rgba(237,241,234,.5)}
 .plan:hover .plan__spec dd,.plan.is-on .plan__spec dd{color:#EDF1EA}
 .plan__cta{margin-top:auto;padding-top:18px}
-.plan__cta .btn{width:100%;height:46px;font-size:.82rem}
-.plan:hover .plan__cta .btn,.plan.is-on .plan__cta .btn{background:var(--clay);color:#FFF6F0}
-.plan:hover .plan__cta .btn:hover,.plan.is-on .plan__cta .btn:hover{background:var(--clay-deep)}
+.plan__cta .btn{width:100%;height:46px;font-size:.82rem;background:var(--cta);color:#FFF8F2;box-shadow:0 12px 20px -14px rgba(217,93,36,.95)}
+.plan:hover .plan__cta .btn,.plan.is-on .plan__cta .btn{background:var(--cta);color:#FFF8F2}
+.plan__cta .btn:hover,.plan:hover .plan__cta .btn:hover,.plan.is-on .plan__cta .btn:hover{background:var(--cta-deep);color:#FFF8F2}
 .plans__note{margin-top:16px;font-size:.72rem;color:var(--muted-2);text-align:center;line-height:1.8}
 
 /* ---------- 조건부 입력 ---------- */
@@ -441,8 +449,10 @@ body.no-scroll{overflow:hidden}
 .shot:hover{transform:translateY(-3px)}
 .shot__frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#FFFDF8;box-shadow:0 24px 44px -38px rgba(18,41,35,.7)}
 .shot__frame img{width:100%;height:auto;display:block}
+.shot__frame img,.lb img{-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.shot__shield{position:absolute;inset:0;z-index:1;background:transparent}
 .shot__zoom{
-  position:absolute;right:10px;bottom:10px;font-size:.6rem;font-weight:600;letter-spacing:.02em;
+  position:absolute;right:10px;bottom:10px;z-index:2;font-size:.6rem;font-weight:600;letter-spacing:.02em;
   background:rgba(18,41,35,.82);color:#F5F2E9;padding:5px 10px;border-radius:999px;
   opacity:0;transition:opacity .25s;
 }
@@ -547,15 +557,21 @@ body.no-scroll{overflow:hidden}
   transition:background .25s,border-color .25s,transform .25s;
 }
 .paybtn:hover{transform:translateY(-1px)}
-.paybtn--gold{background:var(--pine);border-color:var(--pine);color:#F5F2E9}
-.paybtn--gold:hover{background:var(--pine-2)}
+.paybtn--gold{background:var(--cta);border-color:var(--cta);color:#FFF8F2;box-shadow:0 16px 26px -18px rgba(217,93,36,.98)}
+.paybtn--gold:hover{background:var(--cta-deep);border-color:var(--cta-deep)}
+.paybtn--gold:active{background:var(--cta-deep);transform:none}
 .paybtn--line:hover{border-color:var(--pine);background:#F7F5EF}
+.paybtn.is-soon{background:#F5F2EA;border-style:dashed;border-color:var(--line-2);color:var(--muted);cursor:default}
+.paybtn.is-soon:hover{transform:none;border-color:var(--line-2);background:#F5F2EA}
+.paybtn.is-soon .paybtn__tx b{color:#6E6A60}
+.paybtn.is-soon .soon{background:rgba(198,107,68,.14);color:var(--clay-deep)}
 .paybtn[disabled]{opacity:.7;cursor:default;transform:none}
 .paybtn__ic{width:20px;height:20px;flex:none}
 .paybtn__tx{display:grid;gap:1px;min-width:0}
 .paybtn__tx b{font-size:.84rem;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .paybtn__tx>span{font-size:.7rem;opacity:.72}
 .pay__note,.form__note{font-size:.68rem;line-height:1.8;color:var(--muted-2)}
+.pay__soon{margin:0;font-size:.68rem;line-height:1.6;color:var(--muted-2);text-align:center}
 
 /* ---------- 푸터 ---------- */
 .ft{background:var(--pine);color:#DCE4DA;margin-top:clamp(20px,3vw,40px);border-radius:36px 36px 0 0;padding:clamp(34px,4.6vw,56px) 0 26px}
@@ -579,6 +595,8 @@ body.no-scroll{overflow:hidden}
 .ft__lnk{background:none;border:0;padding:0;font-size:.72rem;color:rgba(237,241,234,.72);cursor:pointer;text-decoration:none;letter-spacing:-.01em}
 .ft__lnk:hover{color:#F3C4AC}
 .ft__lnk.is-key{color:#F3C4AC;font-weight:600}
+.ft__soon{display:inline-flex;align-items:center;gap:6px;color:rgba(237,241,234,.55)}
+.ft__soon em{font-style:normal;font-size:.6rem;font-weight:700;letter-spacing:.02em;color:#F3C4AC;border:1px solid rgba(243,196,172,.5);padding:1px 6px;border-radius:5px}
 .ft__disc{margin-top:12px;display:grid;gap:4px}
 .ft__disc p{font-size:.66rem;line-height:1.75;color:rgba(237,241,234,.42);max-width:none;margin:0}
 .ft__bottom{
@@ -660,6 +678,9 @@ body.no-scroll{overflow:hidden}
   .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad) 10px;-webkit-overflow-scrolling:touch}
   .shot{flex:0 0 66%;scroll-snap-align:start}
   .faq,.order{grid-template-columns:1fr;gap:26px}
+  /* 모바일에서는 의뢰 정보 입력 폼 카드를 안내 체크리스트보다 먼저 보여 준다. */
+  .order .form{order:-1}
+  .order__side{margin-top:4px}
   .ft__top{grid-template-columns:1fr 1fr}
   .ft__top>div:last-child{grid-column:auto;display:block}
   .ft__top>div:last-child h4{margin-top:18px}
@@ -671,7 +692,8 @@ body.no-scroll{overflow:hidden}
   .hdr__pill{height:56px;padding:0 8px 0 14px;gap:8px}
   .brand{gap:8px}
   .brand__mark{width:28px;height:28px;border-radius:9px}
-  .brand__seal{width:14px;height:19px}
+  .brand__seal{width:15px;height:21px;right:-6px;top:-11px}
+  .brand__txt{padding-right:9px}
   .brand__txt b{font-size:.88rem}
   .brand__txt span{display:none}
   .hdr__cta{display:none}
@@ -695,6 +717,8 @@ body.no-scroll{overflow:hidden}
   .topic p{font-size:.76rem;line-height:1.7}
   .topic__price{margin-top:8px;font-size:.64rem}
   .topics{gap:8px}
+  .topic{padding:16px 12px}
+  .topic__go{padding:8px 6px;font-size:.66rem;gap:4px}
   /* 요금 카드는 모바일에서도 가로 나열 — 컴팩트 3열 */
   .plans{gap:6px;margin-top:16px}
   .plans--2{gap:8px}
@@ -769,8 +793,7 @@ body.no-scroll{overflow:hidden}
   <div class="hdr__pill">
     <a class="brand" href="#top" data-t-aria="brand.aria">
       <img class="brand__mark" src="assets/img/mark-tile.svg" alt="" width="32" height="32" aria-hidden="true">
-      <span class="brand__txt"><b data-t="brand.name">지음당</b><span data-t="brand.sub">知音堂</span></span>
-      <img class="brand__seal" src="assets/img/seal-jieum.svg" alt="" width="16" height="22" aria-hidden="true">
+      <span class="brand__txt"><b data-t="brand.name">지음당</b><span data-t="brand.sub">知音堂</span><img class="brand__seal" src="assets/img/seal-jieum.svg" alt="" width="17" height="24" aria-hidden="true"></span>
     </a>
     <nav class="nav" data-t-aria="nav.aria">
       <a class="nav__link" href="#topic-newyear" data-t="nav.n1">신년운세</a>
@@ -785,7 +808,7 @@ body.no-scroll{overflow:hidden}
         <button class="lang__btn" type="button" data-lang-btn="ja" lang="ja" aria-pressed="false">JP</button>
         <button class="lang__btn" type="button" data-lang-btn="en" lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="hdr__cta" href="#order"><span data-t="nav.cta">리포트 의뢰</span> <span aria-hidden="true">→</span></a>
+      <a class="hdr__cta" href="#orderForm"><span data-t="nav.cta">리포트 의뢰</span> <span aria-hidden="true">→</span></a>
       <button class="burger" id="burger" data-t-aria="nav.menuOpen" aria-expanded="false" aria-controls="mmenu" aria-label="메뉴 열기">
         <span></span><span></span><span></span>
       </button>
@@ -800,7 +823,7 @@ body.no-scroll{overflow:hidden}
   <a href="#topic-study"><span data-t="nav.n4">학업·진학</span> <em>04</em></a>
   <a href="#plans"><span data-t="nav.plans">요금·구성</span> <em>05</em></a>
   <a href="#faq"><span data-t="nav.faq">자주 묻는 질문</span> <em>06</em></a>
-  <a class="btn" href="#order" data-t="mm.cta">리포트 의뢰하기</a>
+  <a class="btn btn--cta" href="#orderForm" data-t="mm.cta">리포트 의뢰하기</a>
 </div>
 
 <main id="main">
@@ -816,7 +839,7 @@ body.no-scroll{overflow:hidden}
     <h1 data-th="hero.title">2027년의 흐름을,<br><span class="u clay">내 사주</span>로 먼저.</h1>
     <p class="hero__lead" data-th="hero.lead">만세력으로 세운 원국 위에 정미년(丁未年)의 기운을 얹어 읽습니다. <b>한 장의 요약</b>과 <b>실속 있는 본문</b>을, 신년운세부터 궁합·재물·학업까지 네 주제의 리포트로. 필요한 만큼만, 5쪽에서 30쪽까지.</p>
     <div class="hero__actions">
-      <a class="btn" href="#topics"><span data-t="hero.cta1">주제 고르기</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--cta" href="#topics"><span data-t="hero.cta1">주제 고르기</span> <span aria-hidden="true">→</span></a>
       <a class="link-more" href="https://tossminiapp.com/s/T97mzLmi" target="_blank" rel="noopener" data-t="hero.cta2">무료 미니사주 먼저 해보기</a>
     </div>
     <div class="hero__jump" data-t-aria="hero.jumpAria" aria-label="주제 바로가기">
@@ -972,30 +995,30 @@ body.no-scroll{overflow:hidden}
         <span class="label"><i></i><span data-t="s3.eyebrow">Sample · 표본 미리보기</span></span>
         <h2 data-t="s3.h2">완성본을 먼저 보세요</h2>
       </div>
-      <p data-t="s3.sub">표지부터 1장 요약, 총운, 월별 흐름표까지 — 의뢰하시면 받으실 그대로의 표본입니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      <p data-t="s3.sub">표지부터 1장 요약, 2027 총운, 12개월 흐름표까지 — 의뢰하시면 받으실 그대로의 실속형 스탠다드 표본입니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
     </div>
 
     <p class="gallery__hint" data-t="s3.hint">옆으로 넘기면 네 장을 모두 보실 수 있습니다.</p>
     <div class="gallery">
-      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-4p-p1.png" data-cap-key="s3.c1cap" data-cap="표지 · 2027 정미년 신년운세 사주 맞춤 리포트 · 의뢰인 정보와 목차">
-        <span class="shot__frame"><img src="assets/img/sample-4p-p1.png" data-t-alt="s3.c1alt" alt="샘플 표지 - 2027 정미년 신년운세 사주 맞춤 리포트, 의뢰인 정보와 목차" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
-        <figcaption><b data-t="s3.c1b">표지 · 목차</b><span data-t="s3.c1t">4페이지 리포트</span></figcaption>
+      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-2027-cover.png" data-cap-key="s3.c1cap" data-cap="표지 · 스탠다드 18쪽 표본 · 의뢰인 정보와 목차">
+        <span class="shot__frame"><img src="assets/img/sample-2027-cover.png" data-t-alt="s3.c1alt" alt="샘플 표지 - 2027 정미년 신년운세 맞춤 리포트, 의뢰인 정보와 목차" loading="lazy" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <figcaption><b data-t="s3.c1b">표지 · 목차</b><span data-t="s3.c1t">스탠다드 18쪽</span></figcaption>
       </button>
-      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-summary.png" data-cap-key="s3.c2cap" data-cap="1장 요약 리포트 · 원국과 영역별 요약">
-        <span class="shot__frame"><img src="assets/img/sample-summary.png" data-t-alt="s3.c2alt" alt="샘플 1장 요약 리포트 - 사주 원국과 2027 총운, 영역별 요약" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
-        <figcaption><b data-t="s3.c2b">1장 요약</b><span data-t="s3.c2t">원국 · 총운 · 3영역</span></figcaption>
+      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-2027-summary.png" data-cap-key="s3.c2cap" data-cap="1장 요약 리포트 · 원국 · 총운 · 4영역">
+        <span class="shot__frame"><img src="assets/img/sample-2027-summary.png" data-t-alt="s3.c2alt" alt="샘플 1장 요약 리포트 - 사주 원국과 2027 총운, 영역별 요약" loading="lazy" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <figcaption><b data-t="s3.c2b">1장 요약</b><span data-t="s3.c2t">원국 · 총운 · 4영역</span></figcaption>
       </button>
-      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-page3.png" data-cap-key="s3.c3cap" data-cap="본문 3페이지 · 2027 정미년 총운과 영역별 운세">
-        <span class="shot__frame"><img src="assets/img/sample-page3.png" data-t-alt="s3.c3alt" alt="샘플 본문 3페이지 - 2027 정미년 총운과 영역별 운세" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
-        <figcaption><b data-t="s3.c3b">총운 · 영역별</b><span data-t="s3.c3t">본문 3페이지</span></figcaption>
+      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-2027-body.png" data-cap-key="s3.c3cap" data-cap="본문 6쪽 · 2027 정미년 총운과 영역별 요약">
+        <span class="shot__frame"><img src="assets/img/sample-2027-body.png" data-t-alt="s3.c3alt" alt="샘플 본문 6쪽 - 2027 정미년 총운과 영역별 요약" loading="lazy" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <figcaption><b data-t="s3.c3b">총운 · 영역 요약</b><span data-t="s3.c3t">본문 6쪽</span></figcaption>
       </button>
-      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-page4.png" data-cap-key="s3.c4cap" data-cap="본문 4페이지 · 12개월 흐름표와 분기별 실천 가이드">
-        <span class="shot__frame"><img src="assets/img/sample-page4.png" data-t-alt="s3.c4alt" alt="샘플 본문 4페이지 - 12개월 흐름표와 분기별 실천 가이드" loading="lazy"><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
-        <figcaption><b data-t="s3.c4b">월별 흐름</b><span data-t="s3.c4t">본문 4페이지</span></figcaption>
+      <button class="shot" type="button" data-reveal data-lg="assets/img/sample-2027-months.png" data-cap-key="s3.c4cap" data-cap="본문 12쪽 · 2027년 12개월 흐름표와 분기 한 줄">
+        <span class="shot__frame"><img src="assets/img/sample-2027-months.png" data-t-alt="s3.c4alt" alt="샘플 본문 12쪽 - 2027년 12개월 흐름표와 분기 한 줄" loading="lazy" draggable="false"><span class="shot__shield" aria-hidden="true"></span><span class="shot__zoom" data-t="s3.zoom">크게 보기</span></span>
+        <figcaption><b data-t="s3.c4b">12개월 흐름</b><span data-t="s3.c4t">본문 12쪽</span></figcaption>
       </button>
     </div>
 
-    <p class="gallery__note" data-t="s3.note">샘플 속 인물(김서연 · 1992.08.17 · 시간 미상)은 상품 소개를 위한 가상 인물이며, 실제 의뢰인의 자료가 아닙니다. 표본은 2027 신년운세 주제로 만든 예시입니다.</p>
+    <p class="gallery__note" data-t="s3.note">샘플 속 인물(김서연 · 1992.08.17 · 오전 5시)은 상품 소개를 위한 가상 인물이며, 실제 의뢰인의 자료가 아닙니다. 표본은 2027 신년운세 스탠다드 주제로 만든 예시이며, 도용 방지를 위해 'SAMPLE · 샘플' 워터마크가 들어 있습니다.</p>
   </div>
 </section>
 
@@ -1328,7 +1351,7 @@ body.no-scroll{overflow:hidden}
       <div class="order__side" data-reveal>
         <span class="label"><i></i><span data-t="o.eyebrow">Order · 의뢰 신청</span></span>
         <h2 data-th="o.h2">궁금한 주제로,<br>지금 의뢰해 보세요</h2>
-        <p data-t="o.p">아래 내용을 미리 적어 두시면 의뢰가 훨씬 빨라집니다. 결제는 이 페이지에서 카드·간편결제로, 또는 크몽에서 안전하게 진행하실 수 있습니다.</p>
+        <p data-t="o.p">아래 내용을 미리 적어 두시면 의뢰가 훨씬 빨라집니다. 홈페이지 직접 결제와 크몽 결제는 지금 오픈 준비 중이라, 의뢰서를 보내 주시면 차례로 안내드립니다.</p>
 
         <ul class="order__check">
           <li><i></i><div data-th="o.k1">원하는 주제 <span>네 갈래 중 하나 — 신년운세·궁합·재물·학업</span></div></li>
@@ -1348,7 +1371,7 @@ body.no-scroll{overflow:hidden}
             <li data-t="pay.chip3">카카오페이</li>
             <li data-t="pay.chip4">네이버페이</li>
           </ul>
-          <p class="order__pay-n" data-t="pay.sideNote">이 페이지에서 바로 결제하시면 신청 정보와 금액이 함께 전달됩니다. 크몽에서는 구매확정까지 보호되는 안전결제로 진행됩니다.</p>
+          <p class="order__pay-n" data-t="pay.sideNote">의뢰서를 보내시면 신청 정보와 금액이 함께 전달됩니다. 홈페이지 결제와 크몽 결제는 오픈 준비 중입니다.</p>
           <p class="order__pay-ov"><span class="soon soon--line" data-t="pay.soon">준비 중</span> <span data-t="pay.overseas">해외 카드 결제 (Visa · Mastercard · JCB)</span></p>
         </div>
       </div>
@@ -1563,15 +1586,15 @@ body.no-scroll{overflow:hidden}
                   <span data-t="pay.directSub">카드 · 간편결제</span>
                 </span>
               </button>
-              <a class="paybtn paybtn--line" href="https://kmong.com" target="_blank" rel="noopener" data-pay="kmong">
+              <div class="paybtn paybtn--line is-soon" role="note" data-pay="kmong" aria-disabled="true">
                 <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-bag"/></svg>
                 <span class="paybtn__tx">
-                  <b data-t="pay.kmong">크몽에서 결제하기</b>
-                  <span data-t="pay.kmongSub">안전결제 · 구매확정 보호</span>
+                  <b><span data-t="pay.kmong">크몽 결제</span> <span class="soon" data-t="pay.kmongSoon">심사 중 (오픈 예정)</span></b>
+                  <span data-t="pay.kmongSub">승인되면 열립니다 · 지금은 위 무료 의뢰서로 접수해 주세요</span>
                 </span>
-              </a>
+              </div>
             </div>
-            <p class="pay__note" data-t="pay.note">홈페이지 직접 결제는 오픈 준비 중입니다. 지금은 의뢰서 접수 또는 크몽 안전결제로 바로 의뢰하실 수 있습니다.</p>
+            <p class="pay__note" data-t="pay.note">홈페이지 직접 결제와 크몽 결제는 오픈 준비 중입니다. 지금은 위 '무료 의뢰서 먼저 접수하기'로 의뢰서를 보내 주시면 차례로 안내드립니다.</p>
           </div>
           <p class="form__note" data-th="form.note">결제 정보는 PG사(토스페이먼츠)를 통해 암호화되어 처리되며, 카드 정보는 저희 쪽에 저장되지 않습니다. 신청 내용은 리포트 작성 목적으로만 사용합니다.</p>
         </div>
@@ -1607,8 +1630,8 @@ body.no-scroll{overflow:hidden}
         <h4 data-t="ft.contact">Contact</h4>
         <ul>
           <li><a href="mailto:jieumdang@gmail.com">jieumdang@gmail.com</a></li>
-          <li><a href="https://kmong.com" target="_blank" rel="noopener"><span data-t="ft.kmong">크몽에서 의뢰하기</span> ↗</a></li>
-          <li><a href="#order" data-t="ft.order">의뢰 신청서 보기</a></li>
+          <li><span class="ft__soon"><span data-t="ft.kmong">크몽 심사 중 (오픈 예정)</span></span></li>
+          <li><a href="#orderForm" data-t="ft.order">의뢰 신청서 보기</a></li>
         </ul>
       </div>
       <div>
@@ -1616,9 +1639,6 @@ body.no-scroll{overflow:hidden}
         <dl>
           <div><dt data-t="ft.biz.companyK">상호</dt><dd data-t="brand.name">지음당</dd></div>
           <div><dt data-t="ft.biz.ceoK">대표자</dt><dd data-t="ft.biz.ceo">이석민</dd></div>
-          <div><dt data-t="ft.biz.regK">사업자등록번호</dt><dd data-t="ft.biz.reg">000-00-00000</dd></div>
-          <div><dt data-t="ft.biz.mailK">통신판매업신고</dt><dd data-t="ft.biz.mail">제2026-○○○-0000호</dd></div>
-          <div><dt data-t="ft.biz.addrK">주소</dt><dd data-t="ft.biz.addr">서울특별시 ○○구 ○○로 00, 0층</dd></div>
           <div><dt data-t="ft.biz.telK">문의</dt><dd><a href="mailto:jieumdang@gmail.com">jieumdang@gmail.com</a></dd></div>
         </dl>
         <p class="ft__paym" data-t="ft.paym">결제수단 · 토스카드, 신용카드, 토스페이, 카카오페이, 네이버페이</p>
@@ -1629,7 +1649,7 @@ body.no-scroll{overflow:hidden}
       <button class="ft__lnk" type="button" data-doc="terms" data-t="ft.terms">이용약관</button>
       <button class="ft__lnk is-key" type="button" data-doc="privacy" data-t="ft.privacy">개인정보처리방침</button>
       <button class="ft__lnk" type="button" data-doc="refund" data-t="ft.refund">환불규정</button>
-      <a class="ft__lnk" href="#order" data-t="ft.payinfo">결제 안내</a>
+      <a class="ft__lnk" href="#orderForm" data-t="ft.payinfo">결제 안내</a>
     </div>
 
     <div class="ft__disc">
@@ -1662,14 +1682,15 @@ body.no-scroll{overflow:hidden}
 <div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle" hidden>
   <div class="modal__panel">
     <h3 id="payModalTitle" data-t="pay.modal.title">결제를 준비하고 있습니다</h3>
-    <p data-th="pay.modal.body">홈페이지 직접 결제는 <b>오픈 준비 중</b>이며, 현재는 의뢰서 접수 또는 크몽 안전결제로 바로 의뢰하실 수 있습니다. 카드·간편결제와 해외 카드 결제는 <b>PG 연동</b>이 끝나는 대로 함께 열립니다.</p>
+    <p data-th="pay.modal.body">홈페이지 직접 결제는 <b>오픈 준비 중</b>이며, 크몽 결제도 <b>심사 중(오픈 예정)</b>입니다. 지금은 <b>무료 의뢰서 접수</b>로 의뢰하실 수 있고, 카드·간편결제와 해외 카드 결제는 <b>PG 연동</b>이 끝나는 대로 함께 열립니다.</p>
     <dl class="paysum">
       <div><dt data-t="pay.modal.planLabel">상품</dt><dd id="payPlanName">스탠다드 · 4~5쪽 심층</dd></div>
       <div><dt data-t="pay.modal.amountLabel">결제 금액</dt><dd id="payPlanAmount">24,900원</dd></div>
       <div><dt data-t="pay.modal.methodLabel">결제 수단</dt><dd id="payMethod">카드 · 간편결제</dd></div>
     </dl>
     <div class="acts">
-      <a class="btn btn--gold btn--block" href="https://kmong.com" target="_blank" rel="noopener" data-t="pay.modal.cta">크몽에서 결제하기</a>
+      <button class="btn btn--cta btn--block" id="payModalGoForm" type="button" data-t="pay.modal.cta">무료 의뢰서로 접수하기</button>
+      <p class="pay__soon" data-t="pay.modal.kmong">크몽 결제는 심사 중 (오픈 예정)입니다.</p>
       <button class="btn btn--block btn--ghost" id="payModalClose" type="button" data-t="pay.modal.close">닫기</button>
     </div>
   </div>

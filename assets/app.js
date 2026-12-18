@@ -199,6 +199,17 @@
   var lbCap = document.getElementById('lbCap');
   var cur = 0;
 
+  /* 표본 이미지 보호 — 우클릭·길게 누르기·드래그 저장 차단 */
+  document.addEventListener('contextmenu', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('.shot, .lb, .lb__cap')) e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('.shot, .lb')) e.preventDefault();
+  });
+  if (lbImg) lbImg.setAttribute('draggable', 'false');
+
   function refreshLbCaption() {
     if (!shots.length) return;
     var b = shots[cur];
@@ -256,6 +267,12 @@
   var partnerPlanHint = document.getElementById('partnerPlanHint');
   var topicCards = Array.prototype.slice.call(document.querySelectorAll('[data-topic-go]'));
   var tpPanels = Array.prototype.slice.call(document.querySelectorAll('[data-tpanel]'));
+
+  /* 의뢰하기 계열 버튼은 섹션 맨 위가 아니라 실제 입력 폼 카드로 바로 이동한다. */
+  function scrollToOrderForm() {
+    var target = document.getElementById('orderForm') || document.getElementById('order');
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   function optionByValue(v) {
     return Array.prototype.filter.call(planSel.options, function (o) { return o.value === v; })[0] || null;
@@ -357,8 +374,7 @@
       var plan = PLANS[pk];
       if (!plan) return;
       setTopic(plan.topic, { plan: pk });
-      var order = document.getElementById('order');
-      if (order && order.scrollIntoView) order.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToOrderForm();
       submitMode = 'email';
     });
   });
@@ -949,6 +965,13 @@
   }
   document.getElementById('payModalClose').addEventListener('click', hidePayModal);
   payModal.addEventListener('click', function (e) { if (e.target === payModal) hidePayModal(); });
+  var payModalGoForm = document.getElementById('payModalGoForm');
+  if (payModalGoForm) {
+    payModalGoForm.addEventListener('click', function () {
+      hidePayModal();
+      setTimeout(scrollToOrderForm, 80);
+    });
+  }
 
   /* ==========================================================================
      6. 약관 · 개인정보 · 환불 모달
