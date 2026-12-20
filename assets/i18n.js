@@ -1136,3 +1136,25 @@ window.JIEUM_I18N = {
     "ft.paym": "Payment · Jeonbuk Bank transfer, Toss Card, credit card, Toss Pay, Kakao Pay, Naver Pay, PayPal (overseas)"
   });
 })();
+
+/* ==========================================================================
+   2026-12-20 — 히어로 광고 영상(30초 팝업북) 캡션·소리 토글 번역
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  Object.assign(ja, {
+    "heroVideo.aria": "知音堂 四柱推命 30秒ポップアップブック映像",
+    "heroVideo.soundOn": "🔊 音を出す",
+    "heroVideo.soundOff": "🔇 ミュート",
+    "heroVideo.cap": "30秒のポップアップブック · 知音堂 2027新年運勢"
+  });
+
+  Object.assign(en, {
+    "heroVideo.aria": "Jieumdang saju 30-second pop-up book video",
+    "heroVideo.soundOn": "🔊 Sound on",
+    "heroVideo.soundOff": "🔇 Mute",
+    "heroVideo.cap": "30s pop-up book · Jieumdang 2027 New Year"
+  });
+})();

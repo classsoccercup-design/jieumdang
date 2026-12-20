@@ -187,13 +187,19 @@ ul,ol{padding:0;margin:0;list-style:none}
 .mmenu .btn{margin-top:22px;background:var(--cta);color:#FFF8F2;box-shadow:0 14px 24px -16px rgba(217,93,36,.95)}
 body.no-scroll{overflow:hidden}
 
-/* ---------- 히어로 (타이포·CTA 중심) ---------- */
-.hero{position:relative;padding:clamp(34px,5.4vw,78px) 0 clamp(40px,5.4vw,78px);overflow:hidden}
+/* ---------- 히어로 (좌측 타이포·CTA + 우측 9:16 광고 영상) ---------- */
+.hero{position:relative;padding:clamp(30px,4.4vw,62px) 0 clamp(36px,4.8vw,66px);overflow:hidden}
 .hero::before{
   content:"";position:absolute;left:50%;top:-160px;width:min(920px,120vw);height:520px;transform:translateX(-50%);
   background:radial-gradient(ellipse at center,rgba(198,107,68,.14),transparent 68%);pointer-events:none;
 }
-.hero__in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero__in{
+  position:relative;display:grid;align-items:center;
+  grid-template-columns:minmax(0,1fr) clamp(264px,23vw,332px);
+  grid-template-areas:"copy video" "jump video";
+  column-gap:clamp(32px,4.6vw,68px);row-gap:0;align-content:center;text-align:left;
+}
+.hero__copy{grid-area:copy;align-self:end;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .hero__badge{
   display:inline-flex;align-items:center;gap:10px;
   padding:7px 14px 7px 11px;border-radius:999px;
@@ -204,11 +210,11 @@ body.no-scroll{overflow:hidden}
 .hero__badge em{font-style:normal;font-family:var(--serif);font-weight:500;color:var(--muted-2);letter-spacing:.06em;font-size:.68rem}
 /* 히어로 상단 브랜드 심볼 + 낙관 */
 .hero__brand{
-  position:relative;display:inline-flex;margin-bottom:clamp(16px,2.2vw,24px);
+  position:relative;display:inline-flex;margin-bottom:clamp(14px,1.8vw,22px);
   filter:drop-shadow(0 22px 26px rgba(18,41,35,.16));
 }
 .hero__brand-sym{
-  width:clamp(62px,7vw,80px);height:auto;display:block;border-radius:50%;
+  width:clamp(56px,4.6vw,70px);height:auto;display:block;border-radius:50%;
   box-shadow:0 0 0 1px rgba(226,189,120,.25),0 16px 30px -20px rgba(18,41,35,.75);
 }
 .hero__brand-seal{
@@ -216,8 +222,8 @@ body.no-scroll{overflow:hidden}
   filter:drop-shadow(0 4px 6px rgba(18,41,35,.22));
 }
 .hero h1{
-  margin-top:clamp(18px,2.2vw,26px);max-width:16em;
-  font-size:clamp(2.5rem,6vw,4.35rem);
+  margin-top:clamp(14px,1.8vw,22px);max-width:14em;
+  font-size:clamp(2.35rem,4.9vw,3.95rem);
   font-weight:800;line-height:1.1;letter-spacing:-.058em;
 }
 .hero h1 .s{font-family:var(--serif);font-weight:600;letter-spacing:-.03em}
@@ -228,11 +234,11 @@ body.no-scroll{overflow:hidden}
   background:rgba(198,107,68,.15);z-index:-1;border-radius:3px;
 }
 .hero__lead{
-  margin-top:clamp(18px,2.2vw,26px);max-width:38em;
+  margin-top:clamp(14px,1.8vw,22px);max-width:36em;
   font-size:clamp(.94rem,1.1vw,1.04rem);line-height:1.95;color:var(--muted);font-weight:400;
 }
 .hero__lead b{color:var(--ink);font-weight:600}
-.hero__actions{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:clamp(24px,3vw,34px);flex-wrap:wrap}
+.hero__actions{display:flex;align-items:center;justify-content:flex-start;gap:14px;margin-top:clamp(22px,2.4vw,30px);flex-wrap:wrap}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;
@@ -250,7 +256,7 @@ body.no-scroll{overflow:hidden}
 .btn--block{width:100%}
 /* 히어로 아래 주제 바로가기 필 */
 .hero__jump{
-  position:relative;margin-top:clamp(28px,3.6vw,44px);display:flex;align-items:center;justify-content:center;
+  grid-area:jump;align-self:start;position:relative;margin-top:clamp(20px,2.2vw,28px);display:flex;align-items:center;justify-content:flex-start;
   gap:8px;flex-wrap:wrap;
 }
 .hero__jump a{
@@ -262,6 +268,49 @@ body.no-scroll{overflow:hidden}
 .hero__jump a em{font-style:normal;font-size:.66rem;font-weight:700;color:var(--clay);letter-spacing:0}
 .hero__jump a:hover{background:var(--pine);border-color:var(--pine);color:#F5F2E9;transform:translateY(-2px)}
 .hero__jump a:hover em{color:var(--clay-2)}
+
+/* ---------- 히어로 광고 영상 카드 (9:16 · 팝업북) ---------- */
+.hero-video{grid-area:video;align-self:center;justify-self:end;width:100%;min-width:0;margin:0}
+.hero-video__frame{
+  position:relative;padding:10px;border-radius:34px;
+  background:linear-gradient(158deg,#21453A 0%,#16332B 42%,#0C1D18 100%);
+  box-shadow:
+    0 46px 80px -46px rgba(18,41,35,.78),
+    0 22px 40px -30px rgba(18,41,35,.6),
+    inset 0 0 0 1px rgba(226,189,120,.26);
+}
+.hero-video__frame::before{
+  content:"";position:absolute;inset:-34px;z-index:-1;border-radius:52px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(198,107,68,.22),rgba(198,107,68,.06) 55%,transparent 76%);
+}
+.hero-video__el{
+  display:block;width:100%;height:auto;aspect-ratio:9 / 16;object-fit:cover;
+  border-radius:25px;background:#0C1D18;
+  box-shadow:0 0 0 1px rgba(245,242,233,.08);
+}
+.hero-video__sound{
+  position:absolute;top:20px;right:20px;z-index:2;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:8px 13px;border-radius:999px;
+  border:1px solid rgba(245,242,233,.3);
+  background:rgba(12,29,24,.62);color:#F5F2E9;
+  font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:-.01em;line-height:1.15;
+  cursor:pointer;white-space:nowrap;
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.75);
+  transition:background .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease);
+}
+.hero-video__sound:hover{background:rgba(18,41,35,.86);border-color:rgba(226,189,120,.6);transform:translateY(-1px)}
+.hero-video__sound:active{transform:translateY(0)}
+.hero-video__sound.is-on{background:rgba(18,41,35,.86);border-color:rgba(226,189,120,.6)}
+.hero-video__sound-off{display:none}
+.hero-video__sound.is-on .hero-video__sound-on{display:none}
+.hero-video__sound.is-on .hero-video__sound-off{display:inline}
+.hero-video__cap{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:14px;text-align:center;font-size:.72rem;font-weight:500;letter-spacing:.01em;line-height:1.5;color:var(--muted);text-wrap:balance;
+}
+.hero-video__cap::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--clay);flex:none}
 
 /* ---------- 마퀴 ---------- */
 .marquee{background:var(--pine);color:#DCE4DA;overflow:hidden;padding:16px 0;margin-top:clamp(10px,2vw,24px)}
@@ -696,6 +745,10 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
   .faq,.order{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}
 }
 @media (max-width:900px){
+  .hero__in{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "video" "jump";justify-items:center;align-content:normal;text-align:center}
+  .hero__copy{align-items:center;align-self:auto}
+  .hero__jump{justify-content:center;align-self:auto;margin-top:clamp(22px,3vw,30px)}
+  .hero-video{justify-self:center;width:min(284px,74vw);margin-top:clamp(26px,4.6vw,36px)}
   .sec__head{grid-template-columns:1fr;gap:12px}
   .cards{grid-template-columns:1fr}
   .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -730,6 +783,13 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
   .hdr__cta-short{display:inline}
   .lang__btn{padding:5px 6px;font-size:.62rem}
   .hero{padding-top:22px}
+  .hero__brand-sym{width:60px}
+  .hero-video{width:min(264px,72vw);margin-top:24px}
+  .hero-video__frame{padding:8px;border-radius:28px}
+  .hero-video__el{border-radius:21px}
+  .hero-video__sound{top:14px;right:14px;padding:9px 13px;font-size:.7rem}
+  .hero-video__cap{margin-top:10px;font-size:.68rem}
+  .hero__jump{margin-top:22px}
   .hero h1{font-size:clamp(2rem,9vw,2.6rem);line-height:1.16;letter-spacing:-.05em}
   .hero__lead{font-size:.87rem;line-height:1.85}
   .hero__actions{gap:10px;width:100%}
@@ -872,17 +932,31 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
 <!-- ================= 히어로 ================= -->
 <section class="hero" id="top">
   <div class="wrap hero__in">
-    <span class="hero__brand" aria-hidden="true">
-      <img class="hero__brand-sym" src="assets/img/mark-emblem.svg" alt="" width="80" height="80">
-      <img class="hero__brand-seal" src="assets/img/seal-jieum.svg" alt="" width="24" height="33">
-    </span>
-    <span class="hero__badge"><i></i><span data-t="hero.badge">2027 정미년 사주 리포트</span> <em data-t="hero.badgeEm">PDF · A4</em></span>
-    <h1 data-th="hero.title">2027년의 흐름을,<br><span class="u clay">내 사주</span>로 먼저.</h1>
-    <p class="hero__lead" data-th="hero.lead">만세력으로 세운 원국 위에 정미년(丁未年)의 기운을 얹어 읽습니다. <b>한 장의 요약</b>과 <b>실속 있는 본문</b>을, 신년운세부터 궁합·재물·학업까지 네 주제의 리포트로. 필요한 만큼만, 5쪽에서 30쪽까지.</p>
-    <div class="hero__actions">
-      <a class="btn btn--cta" href="#orderForm"><span data-t="hero.order">바로 의뢰하기</span> <span aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost" href="#topics"><span data-t="hero.cta1">주제 고르기</span> <span aria-hidden="true">→</span></a>
+    <div class="hero__copy">
+      <span class="hero__brand" aria-hidden="true">
+        <img class="hero__brand-sym" src="assets/img/mark-emblem.svg" alt="" width="80" height="80">
+        <img class="hero__brand-seal" src="assets/img/seal-jieum.svg" alt="" width="24" height="33">
+      </span>
+      <span class="hero__badge"><i></i><span data-t="hero.badge">2027 정미년 사주 리포트</span> <em data-t="hero.badgeEm">PDF · A4</em></span>
+      <h1 data-th="hero.title">2027년의 흐름을,<br><span class="u clay">내 사주</span>로 먼저.</h1>
+      <p class="hero__lead" data-th="hero.lead">만세력으로 세운 원국 위에 정미년(丁未年)의 기운을 얹어 읽습니다. <b>한 장의 요약</b>과 <b>실속 있는 본문</b>을, 신년운세부터 궁합·재물·학업까지 네 주제의 리포트로. 필요한 만큼만, 5쪽에서 30쪽까지.</p>
+      <div class="hero__actions">
+        <a class="btn btn--cta" href="#orderForm"><span data-t="hero.order">바로 의뢰하기</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#topics"><span data-t="hero.cta1">주제 고르기</span> <span aria-hidden="true">→</span></a>
+      </div>
     </div>
+
+    <figure class="hero-video">
+      <div class="hero-video__frame">
+        <video class="hero-video__el" id="heroVideo" src="assets/video/jieumdang-book-ad-web.mp4" poster="assets/video/jieumdang-book-ad-web-poster.jpg" width="720" height="1280" muted autoplay loop playsinline preload="metadata" data-t-aria="heroVideo.aria" aria-label="지음당 사주 30초 팝업북 영상"></video>
+        <button class="hero-video__sound" id="heroVideoSound" type="button" aria-pressed="false">
+          <span class="hero-video__sound-on" data-t="heroVideo.soundOn">🔊 소리 켜기</span>
+          <span class="hero-video__sound-off" data-t="heroVideo.soundOff">🔇 음소거</span>
+        </button>
+      </div>
+      <figcaption class="hero-video__cap"><span data-t="heroVideo.cap">30초 팝업북 · 지음당 2027 신년운세</span></figcaption>
+    </figure>
+
     <div class="hero__jump" data-t-aria="hero.jumpAria" aria-label="주제 바로가기">
       <a href="#topic-newyear" data-tp-link="newyear"><span data-t="nav.n1">신년운세</span> <em data-t="hjp.1">9,900원부터</em></a>
       <a href="#topic-love" data-tp-link="love"><span data-t="nav.n2">궁합·관계</span> <em data-t="hjp.2">5,000원부터</em></a>
@@ -1857,7 +1931,8 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261218b"></script>
+<script src="assets/i18n.js?v=20261220a"></script>
 <script src="assets/app.js?v=20261218b"></script>
+<script src="assets/hero-video.js?v=20261220a"></script>
 </body>
 </html>
