@@ -1276,3 +1276,27 @@ window.JIEUM_I18N = {
     "q.a5": "Choose <b>Relationship · two-person match</b> and fields appear for the relationship type (partner / friend / boss or colleague / same-sex) and your partner’s gender, birth date, solar/lunar calendar and birth time. Every partner detail is optional — enter what you know, or leave it blank. The match report is a <b>single KRW 15,000 plan</b>."
   });
 })();
+
+/* ==========================================================================
+   2026-12-21 (3) — 이든님 요청 3건
+   ① FAQ 취소·환불 답변 교체  ② 의뢰서 접수하기 버튼 아래 안내 문구
+   ③ 주제·요금 카드 의뢰 버튼 문구를 '사주 의뢰하기'로 통일
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  Object.assign(ja, {
+    "q.a7": "ご不満の場合は理由を問わず<b>全額返金</b>いたします。<br><br>ただし、悪意ある営業妨害を理由とする返金の場合は、当該アカウントからの四柱推命のご依頼を制限することがあります。",
+    "pay.after": "お支払いまたはご入金の確認後、四柱推命レポートをお送りします",
+    "topics.go": "四柱推命を申し込む",
+    "tr.pick": "四柱推命を申し込む"
+  });
+
+  Object.assign(en, {
+    "q.a7": "If you are not satisfied, we will give you a <b>full refund</b> for any reason.<br><br>However, if a refund is requested for malicious interference with our business, we may restrict saju orders from that account.",
+    "pay.after": "Your saju report is sent once payment or deposit is confirmed",
+    "topics.go": "Order a saju report",
+    "tr.pick": "Order a saju report"
+  });
+})();

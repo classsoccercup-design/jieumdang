@@ -591,6 +591,9 @@ body.no-scroll{overflow:hidden}
 .paybtn__tx b{font-size:.84rem;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .paybtn__tx>span{font-size:.7rem;opacity:.72}
 .pay__note,.form__note{font-size:.68rem;line-height:1.8;color:var(--muted-2)}
+/* 의뢰서 접수하기 버튼 바로 아래 — 결제·입금 확인 후 발송 안내 */
+.pay__after{display:flex;align-items:center;justify-content:center;gap:7px;margin:-2px 0 2px;padding:8px 12px;border-radius:11px;background:#EEF4EC;border:1px solid rgba(18,41,35,.16);font-size:.76rem;font-weight:700;line-height:1.5;letter-spacing:-.01em;color:var(--pine);text-align:center}
+.pay__after svg{flex:none;width:15px;height:15px;color:var(--clay)}
 .pay__soon{margin:0;font-size:.68rem;line-height:1.6;color:var(--muted-2);text-align:center}
 /* 무통장 입금(KR) · 해외 PayPal(JP·EN) 결제 안내 */
 .paybank{display:grid;gap:8px;margin-top:10px;padding:12px 14px;background:#F6F1E4;border:1px solid var(--line);border-radius:14px;min-width:0}
@@ -971,7 +974,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
         <p data-t="t1.desc">정미년(丁未年)의 기운이 내 원국 어디에 닿는지, 한 해 총운과 열두 달의 흐름, 올해 꼭 기억할 조언을 정리합니다. 프리미엄은 평생 사주·10년 대운까지 함께 담습니다.</p>
         <span class="card__tag" data-t="t1.tag">한 해 총운 · 12개월 · 영역별</span>
         <span class="topic__price" data-t="t1.price">9,900원 · 24,900원 · 49,000원</span>
-        <span class="topic__go"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></span>
+        <span class="topic__go"><span data-t="topics.go">사주 의뢰하기</span> <span aria-hidden="true">→</span></span>
       </button>
 
       <button class="card topic" type="button" id="topic-love" data-topic-go="love" data-reveal aria-controls="tpanel-love" aria-pressed="false">
@@ -981,7 +984,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
         <p data-t="t3.desc">두 사람의 원국을 나란히 놓고 서로에게 편한 지점과 부딪히는 지점을 읽습니다. 연인·배우자는 물론 친구, 직장 상사·동료, 동성 간의 궁합과 호흡까지 담습니다.</p>
         <span class="card__tag" data-t="t3.tag">연인·배우자 · 친구 · 상사·동료 · 동성</span>
         <span class="topic__price" data-t="t3.price">15,000원 단일</span>
-        <span class="topic__go"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></span>
+        <span class="topic__go"><span data-t="topics.go">사주 의뢰하기</span> <span aria-hidden="true">→</span></span>
       </button>
 
       <button class="card topic" type="button" id="topic-money" data-topic-go="money" data-reveal aria-controls="tpanel-money" aria-pressed="false">
@@ -991,7 +994,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
         <p data-t="t4.desc">돈이 새는 자리와 모이는 시기를 살피고, 이직·창업 타이밍과 리스크를 짚습니다. 회사·상호명을 반영하고, 이사할 때 재물운이 좋아지는 방위와 지역까지 골라 드립니다.</p>
         <span class="card__tag" data-t="t4.tag">금전 흐름 · 이직/사업 타이밍 · 이사 방위</span>
         <span class="topic__price" data-t="t4.price">9,900원 단일</span>
-        <span class="topic__go"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></span>
+        <span class="topic__go"><span data-t="topics.go">사주 의뢰하기</span> <span aria-hidden="true">→</span></span>
       </button>
 
       <button class="card topic" type="button" id="topic-study" data-topic-go="study" data-reveal aria-controls="tpanel-study" aria-pressed="false">
@@ -1001,7 +1004,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
         <p data-t="t5.desc">입시와 시험의 흐름, 전공·진로에 맞는 적성을 짚습니다. 희망 대학과 캠퍼스를 적어 주시면 지음당이 위치·지역을 찾아 사주 방위·기운과의 어울림까지 분석합니다.</p>
         <span class="card__tag" data-t="t5.tag">입시 · 시험 · 적성 · 대학 방위</span>
         <span class="topic__price" data-t="t5.price">9,900원 단일</span>
-        <span class="topic__go"><span data-t="topics.go">이 주제로 의뢰하기</span> <span aria-hidden="true">→</span></span>
+        <span class="topic__go"><span data-t="topics.go">사주 의뢰하기</span> <span aria-hidden="true">→</span></span>
       </button>
     </div>
   </div>
@@ -1126,7 +1129,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
               <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.12h">12시간</dd></div>
               <div><dt data-t="t.questions">질문</dt><dd data-t="pq.1">1개</dd></div>
             </dl>
-            <div class="plan__cta"><button class="btn" type="button" data-pick="ny_lite"><span data-t="tr.pick">이 등급으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="ny_lite"><span data-t="tr.pick">사주 의뢰하기</span> <span aria-hidden="true">→</span></button></div>
           </article>
 
           <article class="plan" data-tp="newyear" data-pk="ny_standard">
@@ -1145,7 +1148,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
               <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
               <div><dt data-t="t.questions">질문</dt><dd data-t="pq.2">2개</dd></div>
             </dl>
-            <div class="plan__cta"><button class="btn" type="button" data-pick="ny_standard"><span data-t="tr.pick">이 등급으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="ny_standard"><span data-t="tr.pick">사주 의뢰하기</span> <span aria-hidden="true">→</span></button></div>
           </article>
 
           <article class="plan" data-tp="newyear" data-pk="ny_premium">
@@ -1164,7 +1167,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
               <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
               <div><dt data-t="t.questions">질문</dt><dd data-t="pq.4">4개 + 추가 1회</dd></div>
             </dl>
-            <div class="plan__cta"><button class="btn" type="button" data-pick="ny_premium"><span data-t="tr.pick">이 등급으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="ny_premium"><span data-t="tr.pick">사주 의뢰하기</span> <span aria-hidden="true">→</span></button></div>
           </article>
         </div>
       </div>
@@ -1195,7 +1198,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
               <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
               <div><dt data-t="t.questions">질문</dt><dd data-t="pq.3">3개</dd></div>
             </dl>
-            <div class="plan__cta"><button class="btn" type="button" data-pick="mt_single"><span data-t="tr.pick">이 구성으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="mt_single"><span data-t="tr.pick">사주 의뢰하기</span> <span aria-hidden="true">→</span></button></div>
           </article>
         </div>
       </div>
@@ -1226,7 +1229,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
               <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
               <div><dt data-t="t.questions">질문</dt><dd data-t="pq.2">2개</dd></div>
             </dl>
-            <div class="plan__cta"><button class="btn" type="button" data-pick="wm_single"><span data-t="tr.pick">이 구성으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="wm_single"><span data-t="tr.pick">사주 의뢰하기</span> <span aria-hidden="true">→</span></button></div>
           </article>
         </div>
       </div>
@@ -1257,7 +1260,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
               <div><dt data-t="t.period">작업 기간</dt><dd data-t="pr.1d">1일</dd></div>
               <div><dt data-t="t.questions">질문</dt><dd data-t="pq.2">2개</dd></div>
             </dl>
-            <div class="plan__cta"><button class="btn" type="button" data-pick="st_single"><span data-t="tr.pick">이 구성으로 의뢰</span> <span aria-hidden="true">→</span></button></div>
+            <div class="plan__cta"><button class="btn" type="button" data-pick="st_single"><span data-t="tr.pick">사주 의뢰하기</span> <span aria-hidden="true">→</span></button></div>
           </article>
         </div>
       </div>
@@ -1348,7 +1351,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
         </details>
         <details class="faq__item">
           <summary><span class="q" data-t="q.q7">취소나 환불은 어떻게 되나요?</span><span class="ic" aria-hidden="true"></span></summary>
-          <div class="a" data-th="q.a7">작업 개시 전에는 전액 환불이 가능하고, 작업 개시 후에는 <b>아직 제공되지 않은 범위</b>에 대해 환불이 가능합니다. 전자상거래법에 따른 청약철회 기준이 그대로 적용됩니다. 판매자의 실수(정보 오기·오탈자)는 모든 판본에서 무료로 다시 만들어 드립니다.</div>
+          <div class="a" data-th="q.a7">불만족시 이유 불문하고 <b>전액 환불</b>해 드립니다.<br><br>단, 악의적인 영업 방해로 환불하는 경우 해당 아이디의 사주 의뢰를 제한할 수 있습니다.</div>
         </details>
         <details class="faq__item">
           <summary><span class="q" data-t="q.q8">보낸 개인정보는 어떻게 처리되나요?</span><span class="ic" aria-hidden="true"></span></summary>
@@ -1637,6 +1640,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
                   <span data-t="pay.emailSub">이메일 접수 · 접수 후 입금 안내</span>
                 </span>
               </button>
+              <p class="pay__after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.9"/></svg><span data-t="pay.after">결제 또는 입금 확인 후 사주 리포트 발송</span></p>
               <button class="paybtn paybtn--line" type="submit" id="payDirect" data-pay="direct" data-state="coming-soon">
                 <svg class="paybtn__ic" aria-hidden="true"><use href="#ic-card"/></svg>
                 <span class="paybtn__tx">

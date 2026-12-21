@@ -479,7 +479,7 @@
       ' · ' + (plan.pages[current] || plan.pages.ko) + ' · ' + money(plan.amount);
   }
 
-  /* 등급 카드의 '이 등급으로 의뢰' — 주제·등급을 채우고 의뢰서로 이동 */
+  /* 요금·구성 카드의 '사주 의뢰하기' — 주제·등급을 채우고 의뢰서로 이동 */
   Array.prototype.forEach.call(document.querySelectorAll('[data-pick]'), function (btn) {
     btn.addEventListener('click', function () {
       var pk = btn.getAttribute('data-pick');
@@ -491,7 +491,7 @@
     });
   });
 
-  /* 주제 카드의 '이 주제로 의뢰하기' — 그 주제를 고르고 의뢰서로 바로 이동합니다. */
+  /* 주제 카드의 '사주 의뢰하기' — 그 주제를 고르고 의뢰서로 바로 이동합니다. */
   topicCards.forEach(function (card) {
     card.addEventListener('click', function () {
       setTopic(card.getAttribute('data-topic-go'), {});
