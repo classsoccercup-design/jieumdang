@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>지음당 · 초승달 엠블럼</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="32%" r="76%">
+      <stop offset="0" stop-color="#1D3E35"/>
+      <stop offset="60%" stop-color="#122923"/>
+      <stop offset="100%" stop-color="#0C1D18"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128.0" cy="128.0" r="127.0" fill="url(#bg)"/>
+  <circle cx="128.0" cy="128.0" r="123.5" fill="none" stroke="#E2BD78" stroke-opacity=".5" stroke-width="2.0"/>
+  <circle cx="128.0" cy="128.0" r="118.5" fill="none" stroke="#E2BD78" stroke-opacity=".1" stroke-width="3.1"/>
+  <g transform="translate(17.92 17.92) scale(5.5040)">
+      <mask id="mc" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+        <rect width="40" height="40" fill="#000"/>
+        <circle cx="19.6" cy="20.4" r="9.1" fill="#fff"/>
+        <circle cx="24.2" cy="16.1" r="8.5" fill="#000"/>
+      </mask>
+      <circle cx="20" cy="20" r="13.6" fill="none" stroke="#E2BD78" stroke-opacity=".62"
+              stroke-width=".8" stroke-dasharray="1 2.5"/>
+      <circle cx="20" cy="20" r="9.1" fill="#E2BD78" mask="url(#mc)"/>
+      <circle cx="25.9" cy="13.2" r="1.1" fill="#C66B44"/>
+    </g>
+</svg>
