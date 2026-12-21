@@ -26,9 +26,9 @@
   var MAX_LOCAL_MSGS = 80;
 
   /* ------------------------------------------------------------ 주문 접수 설정 */
-  /* 홈페이지 의뢰 폼과 같은 FormSubmit 해시(jieumdang@gmail.com) — AJAX 엔드포인트로 보냅니다. */
-  var FORM_ID = '64e8d0265acfb6d1e3ef06ef15a7c643';
-  var ORDER_ENDPOINT = (script.getAttribute('data-order-endpoint') || ('https://formsubmit.co/ajax/' + FORM_ID)).trim();
+  /* 지음당 자체 주문 API(/api/order, Vercel Serverless + Upstash Redis)로 보냅니다.
+     다른 주소로 보내려면 <script data-order-endpoint="..."> 로 지정합니다. */
+  var ORDER_ENDPOINT = (script.getAttribute('data-order-endpoint') || '/api/order').trim();
   var REL_VALUES = ['연인·배우자', '친구', '직장 상사·동료', '동성 지인·파트너'];
   var PURPOSE_VALUES = ['이직', '사업·창업', '이사', '종합'];
   /* 메일 파이프라인(mailparse.py)이 읽는 한국어 기준 주제·상품명 — 화면에는 언어별 라벨을 보여 줍니다. */
@@ -1220,7 +1220,7 @@
         timer = window.setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000);
       }
     } catch (e) { ctrl = null; }
-    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), credentials: 'omit' };
+    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ source: 'chat', fields: payload }), credentials: 'same-origin' };
     if (ctrl) opts.signal = ctrl.signal;
     return fetch(ORDER_ENDPOINT, opts).then(function (res) {
       return res.json().catch(function () { return null; }).then(function (data) {
@@ -1231,50 +1231,6 @@
     }).catch(function () { return false; }).then(function (ok) {
       if (timer) window.clearTimeout(timer);
       return ok;
-    });
-  }
-
-  /* AJAX 가 막혔을 때(네트워크·CORS·챌린지 등) 홈페이지 의뢰 폼과 같은 일반 POST를 숨은 iframe으로 보냅니다.
-     iframe onload가 오면 접수된 것으로 보고, 페이지는 이동하지 않습니다. */
-  function sendOrderMailFallback(payload) {
-    return new Promise(function (resolve) {
-      if (!FORM_ID) { resolve(false); return; }
-      try {
-        var frameName = 'jdc_order_sink_' + Date.now().toString(36) + Math.floor(Math.random() * 1e4);
-        var iframe = document.createElement('iframe');
-        iframe.name = frameName;
-        iframe.setAttribute('aria-hidden', 'true');
-        iframe.tabIndex = -1;
-        iframe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;border:0;';
-        document.body.appendChild(iframe);
-        var form = document.createElement('form');
-        form.method = 'POST';
-        form.action = 'https://formsubmit.co/' + FORM_ID;
-        form.target = frameName;
-        form.acceptCharset = 'UTF-8';
-        form.style.display = 'none';
-        Object.keys(payload).forEach(function (k) {
-          var input = document.createElement('input');
-          input.type = 'hidden'; input.name = k; input.value = payload[k];
-          form.appendChild(input);
-        });
-        var done = false, submitted = false, timer = null;
-        var finish = function (ok) {
-          if (done) return;
-          done = true;
-          if (timer) window.clearTimeout(timer);
-          window.setTimeout(function () {
-            if (form.parentNode) form.parentNode.removeChild(form);
-            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-          }, 1500);
-          resolve(ok);
-        };
-        iframe.addEventListener('load', function () { if (submitted) finish(true); });
-        document.body.appendChild(form);
-        submitted = true;
-        form.submit();
-        timer = window.setTimeout(function () { finish(false); }, 12000);
-      } catch (e) { resolve(false); }
     });
   }
 
@@ -1305,11 +1261,8 @@
     }
 
     var payload = buildOrderPayload(d);
-    sendOrderMail(payload).then(function (mailOk) {
-      if (mailOk) return true;
-      return sendOrderMailFallback(payload);
-    }).then(function (mailOk) {
-      if (!mailOk) throw new Error('order_mail_failed');
+    sendOrderMail(payload).then(function (ok) {
+      if (!ok) throw new Error('order_failed');
       return sendOrderToChat(summary, d);
     }).then(function (chatData) {
       finishOrder(d, summary, chatData);

@@ -720,13 +720,13 @@
   });
 
   /* ==========================================================================
-     4-b. 의뢰서 이메일 접수 — FormSubmit
+     4-b. 의뢰서 접수 — 지음당 자체 주문 API (/api/order)
      --------------------------------------------------------------------------
-     정적 페이지(GitHub Pages)에서 서버 없이 jieumdang@gmail.com 으로
-     의뢰서를 보냅니다. FormSubmit 무료 플랜은 하루 50건까지 전달합니다.
-     ENDPOINT 는 메일 주소 대신 FormSubmit 이 인증 후 발급하는 해시 주소를 씁니다.
+     Vercel Serverless(`api/order.js`)가 의뢰서 JSON 을 검증해 Upstash Redis 에
+     저장합니다. FormSubmit 은 쓰지 않습니다(2026-12-21 500 장애로 전환).
+     5분 감시(사이트 의뢰 감시)가 status=pending 주문을 확인합니다.
      ========================================================================== */
-  var REQUEST_ENDPOINT = 'https://formsubmit.co/64e8d0265acfb6d1e3ef06ef15a7c643'; // jieumdang@gmail.com 의 FormSubmit 발급 문자열(주소 노출 최소화)
+  var REQUEST_ENDPOINT = '/api/order'; // 지음당 자체 주문 API (Vercel Serverless + Upstash Redis)
 
   var reqBtn = document.getElementById('payEmail');
   var reqBtnSub = reqBtn ? reqBtn.querySelector('.paybtn__tx span') : null;
@@ -892,31 +892,52 @@
     syncReqBtn();
     showPanel(okPanel, false);
     showPanel(errPanel, false);
+    setErrMail(d);
 
-    /* 브라우저 fetch 대신 실제 폼 POST 로 보냅니다(CORS·사전요청 없음).
-       FormSubmit 이 접수를 마치면 _next 로 알려 준 페이지로 넘어오고,
-       그 페이지가 ?sent=1 을 보고 '접수 완료' 안내를 띄웁니다. */
-    var form2 = document.createElement('form');
-    form2.method = 'POST';
-    form2.action = REQUEST_ENDPOINT;
-    form2.target = '_self';
-    form2.acceptCharset = 'UTF-8';
-    form2.style.display = 'none';
+    /* 페이지 이동 없이 JSON POST — 성공하면 접수 완료 패널(#formOk),
+       실패하면 오류 패널(#formErr)을 보여 줍니다. */
+    var ctrl = null, timer = null;
+    try {
+      if (window.AbortController) {
+        ctrl = new AbortController();
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (err) {} }, 15000);
+      }
+    } catch (err) { ctrl = null; }
 
-    var payload = requestPayload(d);
-    payload._next = location.href.split('#')[0].split('?')[0] + '?sent=1';
-    Object.keys(payload).forEach(function (k) {
-      var input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = k;
-      input.value = payload[k];
-      form2.appendChild(input);
-    });
-    document.body.appendChild(form2);
-    form2.submit();
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ source: 'web', fields: requestPayload(d) }),
+      credentials: 'same-origin'
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+
+    fetch(REQUEST_ENDPOINT, opts).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!res.ok || !data || data.ok !== true) throw new Error('order_failed');
+        return data;
+      });
+    }).then(function () {
+      reqState = 'sent';
+      syncReqBtn();
+      showPanel(errPanel, false);
+      showPanel(okPanel, true);
+      setTimeout(function () {
+        if (okPanel && okPanel.scrollIntoView) okPanel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 80);
+    }).catch(function () {
+      reqState = 'idle';
+      submitting = false;
+      syncReqBtn();
+      showPanel(okPanel, false);
+      showPanel(errPanel, true);
+      setTimeout(function () {
+        if (errPanel && errPanel.scrollIntoView) errPanel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 80);
+    }).then(function () { if (timer) clearTimeout(timer); });
   }
 
-  /* FormSubmit 이 돌려보낸 ?sent=1 을 받으면 접수 완료를 보여 줍니다. */
+  /* (이전 FormSubmit 시절의) ?sent=1 주소로 들어온 경우에도 접수 완료를 보여 줍니다. */
   function checkSent() {
     if (!/[?&]sent=1(?:&|$)/.test(location.search)) return;
     reqState = 'sent';
@@ -943,6 +964,7 @@
       var seg = form.querySelector('.seg[data-seg="gender"]');
       if (seg) seg.removeAttribute('aria-invalid');
       reqState = 'idle';
+      submitting = false;
       syncReqBtn();
       showPanel(okPanel, false);
       showPanel(errPanel, false);
