@@ -1158,3 +1158,121 @@ window.JIEUM_I18N = {
     "heroVideo.cap": "30s pop-up book · Jieumdang 2027 New Year"
   });
 })();
+
+/* ==========================================================================
+   2026-12-21 — 홈페이지 개편: 무료 미니앱 섹션 제거 · 관계·2인 궁합 15,000원 단일 ·
+   궁합 통합 입력폼(상대방 정보 선택 입력) · 스팸함 확인 안내
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  /* 없어진 무료 기능·조건부 궁합 등급·구버전(3단 요금·위젯)의 번역 키 정리 */
+  [
+    'fr.eyebrow', 'fr.h2', 'fr.sub', 'fr.free', 'fr.m1h', 'fr.m1p', 'fr.m1go', 'fr.m1web',
+    'fr.m2h', 'fr.m2p', 'fr.m2go', 'fr.foot1',
+    'form.oMtLite', 'form.oMtPrm', 'form.prefill', 'form.partnerHint',
+    'cond.premiumLock', 'cond.partnerKnow', 'cond.partnerKnowAria', 'cond.full', 'cond.partial',
+    'mt.lite.for', 'mt.lite.b1', 'mt.lite.b2', 'mt.lite.b3',
+    'err.partnerReq', 'pv.4',
+    /* 구버전 5주제·3단 요금·위젯 키 */
+    'form.optLite', 'form.optPrem', 'form.optStd', 'form.t2',
+    'hero.proof1', 'hero.proof2', 'hero.proof3', 'mq.11', 'mt.prm.for',
+    'nav.t1', 'nav.t2', 'nav.t3', 'nav.t4', 'nav.t5', 'tp.note',
+    'p.cta', 'p.eyebrow', 'p.h2', 'p.lite.for', 'p.lite.li1', 'p.lite.li2', 'p.lite.li3', 'p.lite.li4', 'p.lite.name',
+    'p.prm.for', 'p.prm.li1', 'p.prm.li2', 'p.prm.li3', 'p.prm.li4', 'p.prm.li5', 'p.prm.li6', 'p.prm.name',
+    'p.q1', 'p.q2', 'p.q4x', 'p.spec.period', 'p.spec.q',
+    'p.std.for', 'p.std.li1', 'p.std.li2', 'p.std.li3', 'p.std.li4', 'p.std.li5', 'p.std.name',
+    'p.sub', 'p.t12', 'p.t1d', 't2.desc', 't2.name', 't2.tag',
+    'w.aria', 'w.e1', 'w.e2', 'w.e3', 'w.e4', 'w.free', 'w.han', 'w.mini1', 'w.mini2',
+    'w.p1', 'w.p2', 'w.p3', 'w.p4', 'w.price', 'w.reportSub', 'w.reportTitle', 'w.tab1', 'w.tab2', 'w.tab3', 'w.title'
+  ].forEach(function (k) { delete ja[k]; delete en[k]; });
+
+  Object.assign(ja, {
+    "meta.desc": "万年暦で立てた命式にテーマ別の読み解きを重ねたオーダーメイドPDFレポート。2027年 丁未の新年運勢、関係・二人の相性、財運・転職・事業・引越し運、学業・大学進学運——四つのテーマ、9,900ウォンから。知音堂（JIEUMDANG）。",
+    "hjp.2": "15,000ウォン",
+    "mq.10": "9,900ウォンから",
+    "t3.price": "15,000ウォン（単一）",
+    "tp.love.h": "関係・二人の相性<br><span>15,000ウォン単一</span>",
+    "tp.love.note": "相手の生年月日時はわかる範囲でご記入ください。不明な場合は空欄のまま、または「不明」とご記入いただいても相性を鑑定します。",
+    "mt.single.for": "二人の関係を深く読み解く",
+    "form.oMt": "単一プラン · 全10〜12ページ — 15,000ウォン",
+    "form.partnerPh": "例）1993-04-02 · 新暦 · 時刻不明（わかる範囲で、不明なら空欄）",
+    "cond.partnerNote": "わかる範囲でご記入ください。相手の生年月日時がわからない場合は空欄のまま、または「不明」とご記入いただいても大丈夫です。",
+    "q.a4": "A4の<b>PDF</b>でお届けします。新年運勢はライト5ページ・スタンダード15〜18ページ・プレミアム25〜30ページ、相性は10〜12ページ、財運と学業は1枚要約＋5〜6ページ（全6〜7ページ）です。すべてに1枚要約と命式表が入り、スマートフォンでも開け、印刷もできます。",
+    "q.a5": "テーマで<b>「関係・二人の相性」</b>を選ぶと、関係タイプ（恋人・配偶者／友人／職場の上司・同僚／同性の知人・パートナー）と相手の生年月日時の欄が表示されます。相手の生年月日時は任意入力で、わかる範囲でご記入いただければ結構です。わからない場合は空欄のまま、または「不明」とご記入ください。相性レポートは<b>15,000ウォンの単一プラン</b>です。",
+    "pay.email": "依頼書を送信する",
+    "pay.emailSub": "メール受付 · 受付後に振込のご案内",
+    "pay.kmongSub": "承認後にご利用いただけます · いまは上の依頼書でお申し込みください",
+    "pay.note": "このサイトでのカード・かんたん決済とKmong決済はオープン準備中です。海外のお客さまはPayPalでお支払いいただけます。上のPayPalボタン、または「依頼書を送信する」からお進みください。",
+    "pay.modal.body": "このサイトでの直接決済は<b>オープン準備中</b>で、Kmong決済も<b>審査中（公開予定）</b>です。いまは<b>依頼書の提出</b>でお申し込みいただけます。カード・かんたん決済と海外発行カードでの決済は、<b>PG連携</b>が整いしだい公開します。",
+    "pay.modal.cta": "依頼書で申し込む",
+    "spam.title": "迷惑メールフォルダも必ずご確認ください",
+    "spam.body": "お送りした四柱推命レポートのメールが迷惑メールフォルダやプロモーションフォルダに分類される場合があります。メールが届かないときは、迷惑メールフォルダもあわせてご確認ください。"
+  });
+
+  Object.assign(en, {
+    "meta.desc": "A custom PDF report that lays a topic-by-topic reading over the chart cast from the calendar. 2027 Jeongmi New Year, relationship & two-person match, wealth, career & moving, study & university admission — four topics, from KRW 9,900. JIEUMDANG.",
+    "hjp.2": "KRW 15,000",
+    "mq.10": "from KRW 9,900",
+    "t3.price": "KRW 15,000 · one plan",
+    "tp.love.h": "Relationship · two-person match<br><span>KRW 15,000 · one plan</span>",
+    "tp.love.note": "Enter as much of your partner's birth details as you know. If you don't know, leave it blank or write “unknown” — we can still read the match.",
+    "mt.single.for": "A deep read of the two of you",
+    "form.oMt": "One plan · 10–12 pages — KRW 15,000",
+    "form.partnerPh": "e.g. 1993-04-02 · solar · time unknown (what you know; leave blank if unknown)",
+    "cond.partnerNote": "Enter what you know. If you don't know your partner's birth details, leave it blank or write “unknown”.",
+    "q.a4": "Delivered as an A4 <b>PDF</b>. New Year: Lite 5 pages, Standard 15–18, Premium 25–30. Match: 10–12 pages. Wealth and Study: a one-page summary plus 5–6 pages (6–7 in total). Every edition includes the summary and chart table, opens on a phone and prints.",
+    "q.a5": "Choose <b>Relationship · two-person match</b> and fields appear for the relationship type (partner / friend / boss or colleague / same-sex) and your partner's birth details. The partner's birth details are optional — enter what you know, or leave it blank or write “unknown”. The match report is a <b>single KRW 15,000 plan</b>.",
+    "pay.email": "Send the request form",
+    "pay.emailSub": "By email · payment guide after we receive it",
+    "pay.kmongSub": "Opens once approved · for now, use the request form above",
+    "pay.note": "Card and quick payment on this site, and Kmong payment, are coming soon. From overseas you can pay with PayPal — use the PayPal button above, or submit the request form.",
+    "pay.modal.body": "Direct payment on this site is <b>coming soon</b>, and Kmong payment is <b>under review (coming soon)</b>. For now you can order by <b>submitting the request form</b>. Card and quick pay here, and overseas-issued cards, open together once our <b>PG integration</b> is complete.",
+    "pay.modal.cta": "Submit the request form",
+    "spam.title": "Please check your spam folder too",
+    "spam.body": "The saju report email we send may be sorted into your spam or promotions folder. When you check your mail, please look in your spam folder as well."
+  });
+})();
+
+/* ==========================================================================
+   2026-12-21 (2) — 궁합 입력폼: 상대방 정보를 본인과 같은 칸으로 분리
+   상대방 성별 · 생년월일 · 양력/음력 · 태어난 시간 선택 입력
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  /* 한 줄 입력칸이 사라지며 쓰지 않게 된 키 정리 */
+  ['form.partner', 'form.partnerPh'].forEach(function (k) { delete ja[k]; delete en[k]; });
+
+  Object.assign(ja, {
+    "cond.partnerHead": "相手の情報",
+    "cond.partnerHint": "任意 · わかる範囲で",
+    "cond.partnerGender": "相手の性別",
+    "cond.partnerGenderAria": "相手の性別（任意・もう一度押すと解除できます）",
+    "cond.partnerBirth": "相手の生年月日",
+    "cond.partnerBirthPh": "例）1993-04-02",
+    "cond.partnerCal": "相手の新暦 / 旧暦",
+    "cond.partnerCalAria": "相手の新暦・旧暦",
+    "cond.partnerTime": "相手の生まれた時刻",
+    "cond.partnerLeap": "<b>相手は旧暦の閏月生まれです</b> — 閏月かどうかチェックしてください",
+    "cond.partnerNote": "相手の情報はすべて任意入力です。わかる範囲でご記入いただき、生年月日がわからない場合は空欄のままでも相性を鑑定します。",
+    "q.a5": "テーマで<b>「関係・二人の相性」</b>を選ぶと、関係タイプ（恋人・配偶者／友人／職場の上司・同僚／同性の知人・パートナー）と、相手の性別・生年月日・新暦/旧暦・生まれた時刻の欄が表示されます。相手の情報はすべて任意入力で、わかる範囲でご記入いただければ結構です。わからない場合は空欄のままでも相性を鑑定します。相性レポートは<b>15,000ウォンの単一プラン</b>です。"
+  });
+
+  Object.assign(en, {
+    "cond.partnerHead": "Partner’s details",
+    "cond.partnerHint": "optional · what you know",
+    "cond.partnerGender": "Partner’s gender",
+    "cond.partnerGenderAria": "Partner’s gender (optional — tap again to clear)",
+    "cond.partnerBirth": "Partner’s date of birth",
+    "cond.partnerBirthPh": "e.g. 1993-04-02",
+    "cond.partnerCal": "Partner’s solar / lunar",
+    "cond.partnerCalAria": "Partner’s calendar: solar or lunar",
+    "cond.partnerTime": "Partner’s birth time",
+    "cond.partnerLeap": "<b>Your partner was born in a leap month</b> — tick if this applies",
+    "cond.partnerNote": "Every partner detail is optional. Enter what you know — if you don’t know the birth date, leave it blank and we can still read the match.",
+    "q.a5": "Choose <b>Relationship · two-person match</b> and fields appear for the relationship type (partner / friend / boss or colleague / same-sex) and your partner’s gender, birth date, solar/lunar calendar and birth time. Every partner detail is optional — enter what you know, or leave it blank. The match report is a <b>single KRW 15,000 plan</b>."
+  });
+})();
