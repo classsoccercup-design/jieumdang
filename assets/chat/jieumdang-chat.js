@@ -33,12 +33,12 @@
   var PURPOSE_VALUES = ['이직', '사업·창업', '이사', '종합'];
   /* 메일 파이프라인(mailparse.py)이 읽는 한국어 기준 주제·상품명 — 화면에는 언어별 라벨을 보여 줍니다. */
   var PRODUCTS = [
-    { id: 'ny_lite',     topic: 'newyear', mailTopic: '2027 정미년 신년운세',   mailPlan: '라이트 · 총 5쪽 — 9,900원',       mailPlanName: '라이트' },
-    { id: 'ny_standard', topic: 'newyear', mailTopic: '2027 정미년 신년운세',   mailPlan: '스탠다드 · 총 15~18쪽 — 24,900원', mailPlanName: '스탠다드' },
-    { id: 'ny_premium',  topic: 'newyear', mailTopic: '2027 정미년 신년운세',   mailPlan: '프리미엄 · 총 25~30쪽 — 49,000원', mailPlanName: '프리미엄' },
-    { id: 'mt_single',   topic: 'love',    mailTopic: '관계·2인 궁합 리포트',    mailPlan: '단일 구성 · 총 10~12쪽 — 15,000원', mailPlanName: '단일 구성' },
-    { id: 'wm_single',   topic: 'money',   mailTopic: '재물·이직·사업·이사운',   mailPlan: '단일 구성 · 총 6~7쪽 — 9,900원',   mailPlanName: '단일 구성' },
-    { id: 'st_single',   topic: 'study',   mailTopic: '학업·대학 진학운',       mailPlan: '단일 구성 · 총 6쪽 — 9,900원',     mailPlanName: '단일 구성' }
+    { id: 'ny_lite',     topic: 'newyear', mailTopic: '2027 정미년 신년운세',   mailPlan: '라이트 · 총 10~12쪽 — 9,900원',       mailPlanName: '라이트' },
+    { id: 'ny_standard', topic: 'newyear', mailTopic: '2027 정미년 신년운세',   mailPlan: '스탠다드 · 총 24~25쪽 — 24,900원', mailPlanName: '스탠다드' },
+    { id: 'ny_premium',  topic: 'newyear', mailTopic: '2027 정미년 신년운세',   mailPlan: '프리미엄 · 총 35~40쪽 — 49,000원', mailPlanName: '프리미엄' },
+    { id: 'mt_single',   topic: 'love',    mailTopic: '관계·2인 궁합 리포트',    mailPlan: '단일 구성 · 총 18~20쪽 — 15,000원', mailPlanName: '단일 구성' },
+    { id: 'wm_single',   topic: 'money',   mailTopic: '재물·이직·사업·이사운',   mailPlan: '단일 구성 · 총 10~12쪽 — 9,900원',   mailPlanName: '단일 구성' },
+    { id: 'st_single',   topic: 'study',   mailTopic: '학업·대학 진학운',       mailPlan: '단일 구성 · 총 10~12쪽 — 9,900원',     mailPlanName: '단일 구성' }
   ];
   function productById(id) {
     for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].id === id) return PRODUCTS[i]; }
@@ -154,15 +154,15 @@
         study: '학업·대학 진학운'
       },
       order_products: {
-        ny_lite: '2027 신년운세 · 라이트 (5쪽) — 9,900원',
-        ny_standard: '2027 신년운세 · 스탠다드 (15~18쪽) — 24,900원',
-        ny_premium: '2027 신년운세 · 프리미엄 (25~30쪽) — 49,000원',
-        mt_single: '관계·2인 궁합 · 단일 (10~12쪽) — 15,000원',
-        wm_single: '재물·이직·사업·이사운 · 단일 (6~7쪽) — 9,900원',
-        st_single: '학업·대학 진학운 · 단일 (6쪽) — 9,900원'
+        ny_lite: '2027 신년운세 · 라이트 (10~12쪽) — 9,900원',
+        ny_standard: '2027 신년운세 · 스탠다드 (24~25쪽) — 24,900원',
+        ny_premium: '2027 신년운세 · 프리미엄 (35~40쪽) — 49,000원',
+        mt_single: '관계·2인 궁합 · 단일 (18~20쪽) — 15,000원',
+        wm_single: '재물·이직·사업·이사운 · 단일 (10~12쪽) — 9,900원',
+        st_single: '학업·대학 진학운 · 단일 (10~12쪽) — 9,900원'
       },
       demo: {
-        price: '2027 신년운세는 라이트 9,900원(5쪽) · 스탠다드 24,900원(15~18쪽) · 프리미엄 49,000원(25~30쪽)이에요.\n관계·2인 궁합은 5,000원·15,000원, 재물·이직·사업·이사운과 학업·대학 진학운은 각 9,900원입니다.\n의뢰서를 보내 주시면 보통 1~2일 안에 PDF 리포트로 보내드려요.',
+        price: '2027 신년운세는 라이트 9,900원(10~12쪽) · 스탠다드 24,900원(24~25쪽) · 프리미엄 49,000원(35~40쪽)이에요.\n관계·2인 궁합은 18~20쪽 15,000원, 재물·이직·사업·이사운과 학업·대학 진학운은 각 10~12쪽 9,900원입니다.\n의뢰서를 보내 주시면 보통 1~2일 안에 PDF 리포트로 보내드려요.',
         birth: '네, 아직 리포트 작업 전이라면 생년월일과 태어난 시간을 바로 고칠 수 있어요.\n의뢰하신 이름과 바꿀 내용을 남겨 주시면 확인 후 처리해 드릴게요.',
         followup: '리포트를 받아 보신 뒤 궁금한 점을 이곳에 남겨 주시면 확인하고 답변드릴게요.\n질문하신 내용과 리포트 이름을 함께 적어 주시면 더 빨리 확인할 수 있어요.',
         pay: '한국은 전북은행 1021031370297 (예금주 이석민)으로 입금해 주시고, 해외 고객님은 PayPal(jieumdang@gmail.com)로 보내 주세요.\n입금 확인 후 제작을 시작해요.',
@@ -276,15 +276,15 @@
         study: '学業・大学進学運'
       },
       order_products: {
-        ny_lite: '2027年 新年運勢 · ライト（5ページ）— 9,900ウォン',
-        ny_standard: '2027年 新年運勢 · スタンダード（15〜18ページ）— 24,900ウォン',
-        ny_premium: '2027年 新年運勢 · プレミアム（25〜30ページ）— 49,000ウォン',
-        mt_single: '関係・二人の相性 · 単一（10〜12ページ）— 15,000ウォン',
-        wm_single: '財運・転職・事業・引っ越し運 · 単一（6〜7ページ）— 9,900ウォン',
-        st_single: '学業・大学進学運 · 単一（6ページ）— 9,900ウォン'
+        ny_lite: '2027年 新年運勢 · ライト（10〜12ページ）— 9,900ウォン',
+        ny_standard: '2027年 新年運勢 · スタンダード（24〜25ページ）— 24,900ウォン',
+        ny_premium: '2027年 新年運勢 · プレミアム（35〜40ページ）— 49,000ウォン',
+        mt_single: '関係・二人の相性 · 単一（18〜20ページ）— 15,000ウォン',
+        wm_single: '財運・転職・事業・引っ越し運 · 単一（10〜12ページ）— 9,900ウォン',
+        st_single: '学業・大学進学運 · 単一（10〜12ページ）— 9,900ウォン'
       },
       demo: {
-        price: '2027年 新年運勢は ライト 9,900ウォン（5ページ）・スタンダード 24,900ウォン（15〜18ページ）・プレミアム 49,000ウォン（25〜30ページ）です。\n相性鑑定は 5,000ウォン・15,000ウォン、金運・転職・事業・引っ越し運と学業・大学進学運は各 9,900ウォンです。\nご依頼書をお送りいただければ、通常1〜2日でPDF鑑定書をお届けします。',
+        price: '2027年 新年運勢は ライト 9,900ウォン（10〜12ページ）・スタンダード 24,900ウォン（24〜25ページ）・プレミアム 49,000ウォン（35〜40ページ）です。\n相性鑑定は 18〜20ページ 15,000ウォン、金運・転職・事業・引っ越し運と学業・大学進学運は各 10〜12ページ 9,900ウォンです。\nご依頼書をお送りいただければ、通常1〜2日でPDF鑑定書をお届けします。',
         birth: 'はい、まだ作成前でしたら生年月日と出生時刻をすぐに修正できます。\nご依頼のお名前と変更内容をお書きください。確認のうえ対応いたします。',
         followup: '鑑定書をお受け取りになった後、ご不明な点をこちらにお書きください。確認してご返信いたします。\nご質問の内容と鑑定書のお名前を添えていただくと、より早く確認できます。',
         pay: '韓国国内は全北銀行 1021031370297（名義：イ・ソクミン）へお振込みください。海外のお客様は PayPal（jieumdang@gmail.com）をご利用ください。\n入金確認後、作成を開始いたします。',
@@ -398,15 +398,15 @@
         study: 'Study & Admission'
       },
       order_products: {
-        ny_lite: '2027 New Year Reading · Lite (5 pages) — ₩9,900',
-        ny_standard: '2027 New Year Reading · Standard (15–18 pages) — ₩24,900',
-        ny_premium: '2027 New Year Reading · Premium (25–30 pages) — ₩49,000',
-        mt_single: 'Relationship & Two-Person Match · Single (10–12 pages) — ₩15,000',
-        wm_single: 'Wealth, Career & Move · Single (6–7 pages) — ₩9,900',
-        st_single: 'Study & Admission · Single (6 pages) — ₩9,900'
+        ny_lite: '2027 New Year Reading · Lite (10–12 pages) — ₩9,900',
+        ny_standard: '2027 New Year Reading · Standard (24–25 pages) — ₩24,900',
+        ny_premium: '2027 New Year Reading · Premium (35–40 pages) — ₩49,000',
+        mt_single: 'Relationship & Two-Person Match · Single (18–20 pages) — ₩15,000',
+        wm_single: 'Wealth, Career & Move · Single (10–12 pages) — ₩9,900',
+        st_single: 'Study & Admission · Single (10–12 pages) — ₩9,900'
       },
       demo: {
-        price: 'The 2027 New Year reading is Lite ₩9,900 (5 pages), Standard ₩24,900 (15–18 pages) and Premium ₩49,000 (25–30 pages).\nCompatibility readings are ₩5,000 / ₩15,000, and Wealth·Move & Study·Admission readings are ₩9,900 each.\nOnce you send the request form, your PDF reading usually arrives within 1–2 days.',
+        price: 'The 2027 New Year reading is Lite ₩9,900 (10–12 pages), Standard ₩24,900 (24–25 pages) and Premium ₩49,000 (35–40 pages).\nThe two-person relationship reading is ₩15,000 (18–20 pages), and Wealth·Move & Study·Admission readings are ₩9,900 each (10–12 pages).\nOnce you send the request form, your PDF reading usually arrives within 1–2 days.',
         birth: "Yes — as long as work hasn't started, we can correct your birth date and time right away.\nLeave the name on the request and what should change, and we'll fix it after checking.",
         followup: "After you receive your reading, leave any follow-up question here and we'll check and answer it.\nAdding the reading name and your question helps us reply faster.",
         pay: 'In Korea, please transfer to Jeonbuk Bank 1021031370297 (holder: Seokmin Lee). From abroad, use PayPal (jieumdang@gmail.com).\nWe start once the payment is confirmed.',

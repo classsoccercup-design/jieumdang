@@ -1003,17 +1003,17 @@
      buildPaymentRequest() 에서 만들어 둡니다.)
      ========================================================================== */
   var PLANS = {
-    ny_lite:     { topic: 'newyear', amount: 9900,  pages: { ko: '총 5쪽', ja: '全5ページ', en: '5 pages' },
+    ny_lite:     { topic: 'newyear', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
                    name: { ko: '라이트', ja: 'ライト', en: 'Lite' } },
-    ny_standard: { topic: 'newyear', amount: 24900, pages: { ko: '총 15~18쪽', ja: '全15〜18ページ', en: '15–18 pages' },
+    ny_standard: { topic: 'newyear', amount: 24900, pages: { ko: '총 24~25쪽', ja: '全24〜25ページ', en: '24–25 pages' },
                    name: { ko: '스탠다드', ja: 'スタンダード', en: 'Standard' } },
-    ny_premium:  { topic: 'newyear', amount: 49000, pages: { ko: '총 25~30쪽', ja: '全25〜30ページ', en: '25–30 pages' },
+    ny_premium:  { topic: 'newyear', amount: 49000, pages: { ko: '총 35~40쪽', ja: '全35〜40ページ', en: '35–40 pages' },
                    name: { ko: '프리미엄', ja: 'プレミアム', en: 'Premium' } },
-    mt_single:   { topic: 'love', amount: 15000, pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
+    mt_single:   { topic: 'love', amount: 15000, pages: { ko: '총 18~20쪽', ja: '全18〜20ページ', en: '18–20 pages' },
                    name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan' } },
-    wm_single:   { topic: 'money', amount: 9900,  pages: { ko: '총 6~7쪽', ja: '全6〜7ページ', en: '6–7 pages' },
+    wm_single:   { topic: 'money', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
                    name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan' } },
-    st_single:   { topic: 'study', amount: 9900,  pages: { ko: '총 6쪽', ja: '全6ページ', en: '6 pages' },
+    st_single:   { topic: 'study', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
                    name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan' } }
   };
 
