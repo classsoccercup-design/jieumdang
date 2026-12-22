@@ -31,6 +31,7 @@
   var ORDER_ENDPOINT = (script.getAttribute('data-order-endpoint') || '/api/order').trim();
   var REL_VALUES = ['연인·배우자', '친구', '직장 상사·동료', '동성 지인·파트너'];
   var PURPOSE_VALUES = ['이직', '사업·창업', '이사', '종합'];
+  var NAMING_VALUES = ['신생아 작명', '성인 개명', '아호·예명'];
   /* 메일 파이프라인(mailparse.py)이 읽는 한국어 기준 주제·상품명 — 화면에는 언어별 라벨을 보여 줍니다. */
   var PRODUCTS = [
     { id: 'ny_lite',     topic: 'newyear', mailTopic: '2027 정미년 신년운세',   mailPlan: '라이트 · 총 10~12쪽 — 9,900원',       mailPlanName: '라이트' },
@@ -38,7 +39,9 @@
     { id: 'ny_premium',  topic: 'newyear', mailTopic: '2027 정미년 신년운세',   mailPlan: '프리미엄 · 총 35~40쪽 — 49,000원', mailPlanName: '프리미엄' },
     { id: 'mt_single',   topic: 'love',    mailTopic: '관계·2인 궁합 리포트',    mailPlan: '단일 구성 · 총 18~20쪽 — 15,000원', mailPlanName: '단일 구성' },
     { id: 'wm_single',   topic: 'money',   mailTopic: '재물·이직·사업·이사운',   mailPlan: '단일 구성 · 총 10~12쪽 — 9,900원',   mailPlanName: '단일 구성' },
-    { id: 'st_single',   topic: 'study',   mailTopic: '학업·대학 진학운',       mailPlan: '단일 구성 · 총 10~12쪽 — 9,900원',     mailPlanName: '단일 구성' }
+    { id: 'st_single',   topic: 'study',   mailTopic: '학업·대학 진학운',       mailPlan: '단일 구성 · 총 10~12쪽 — 9,900원',     mailPlanName: '단일 구성' },
+    { id: 'nm_deluxe',   topic: 'naming',  mailTopic: '작명·개명',             mailPlan: '디럭스 · 추천 이름 2개 · 총 10~12쪽 — 29,000원',   mailPlanName: '디럭스' },
+    { id: 'nm_premium',  topic: 'naming',  mailTopic: '작명·개명',             mailPlan: '프리미엄 · 추천 이름 5개 · 총 16~20쪽 — 59,000원', mailPlanName: '프리미엄' }
   ];
   function productById(id) {
     for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].id === id) return PRODUCTS[i]; }
@@ -116,6 +119,19 @@
       order_study_head: '학업·진학 추가 정보',
       order_univ: '희망 대학 · 캠퍼스',
       order_univ_ph: '예) 연세대학교 신촌캠퍼스',
+      order_naming_head: '작명·개명 추가 정보',
+      order_naming_type: '구분',
+      order_naming_type_ph: '구분을 골라 주세요',
+      order_naming_type_opts: ['신생아 작명', '성인 개명', '아호·예명'],
+      order_surname: '성씨 (한글)',
+      order_surname_ph: '예) 김',
+      order_surname_hanja: '성씨 (한자)',
+      order_surname_hanja_ph: '예) 金',
+      order_current_name: '현재 이름 (성인 개명 시 · 선택)',
+      order_current_name_ph: '예) 김서연 (한자 포함 가능)',
+      order_naming_wish: '희망 이미지 · 돌림자 · 피하고 싶은 글자 (선택)',
+      order_naming_wish_ph: '예) 순하고 따뜻한 느낌 / 돌림자 ‘하’ / ‘수’가 들어간 글자는 피하고 싶어요',
+      order_naming_note: '성씨 한자는 수리격 계산에 필요해요. 아호·예명은 성씨 한자를 비워 두셔도 괜찮아요. 성인 개명을 고르시면 개명 절차·신고 안내도 리포트 하단에 함께 담겨요.',
       order_agree: '개인정보 수집·이용에 동의해요 — 이름·성별·생년월일시·이메일은 리포트 작성과 전달에만 쓰고 완료 후 파기해요.',
       order_submit: '주문 접수하기',
       order_submitting: '접수 중…',
@@ -131,6 +147,9 @@
       order_err_email_fmt: '이메일 형식을 확인해 주세요. 예) name@example.com',
       order_err_q: '가장 궁금한 점을 한 줄이라도 적어 주세요.',
       order_err_rel: '관계 유형을 골라 주세요.',
+      order_err_naming_type: '구분을 골라 주세요.',
+      order_err_surname: '성씨를 적어 주세요.',
+      order_err_surname_hanja: '성씨의 한자를 적어 주세요. (예: 金)',
       order_err_agree: '개인정보 수집·이용에 동의해 주세요.',
       order_err_send: '접수하지 못했어요. 잠시 후 다시 시도해 주시거나 jieumdang@gmail.com으로 보내 주세요.',
       order_ok_head: '[주문 접수 완료]',
@@ -147,11 +166,16 @@
       order_label_purpose: '세부 목적',
       order_label_univ: '희망 대학·캠퍼스',
       order_label_partner: '상대방',
+      order_label_naming_type: '작명 구분',
+      order_label_surname: '성씨',
+      order_label_current_name: '현재 이름',
+      order_label_wish: '희망 이미지·돌림자·피할 글자',
       order_topics: {
         newyear: '2027 신년운세',
         love: '관계·2인 궁합',
         money: '재물·이직·사업·이사운',
-        study: '학업·대학 진학운'
+        study: '학업·대학 진학운',
+        naming: '작명·개명'
       },
       order_products: {
         ny_lite: '2027 신년운세 · 라이트 (10~12쪽) — 9,900원',
@@ -159,10 +183,12 @@
         ny_premium: '2027 신년운세 · 프리미엄 (35~40쪽) — 49,000원',
         mt_single: '관계·2인 궁합 · 단일 (18~20쪽) — 15,000원',
         wm_single: '재물·이직·사업·이사운 · 단일 (10~12쪽) — 9,900원',
-        st_single: '학업·대학 진학운 · 단일 (10~12쪽) — 9,900원'
+        st_single: '학업·대학 진학운 · 단일 (10~12쪽) — 9,900원',
+        nm_deluxe: '작명·개명 · 디럭스 (추천 이름 2개 — 29,000원)',
+        nm_premium: '작명·개명 · 프리미엄 (추천 이름 5개 — 59,000원)'
       },
       demo: {
-        price: '2027 신년운세는 라이트 9,900원(10~12쪽) · 스탠다드 24,900원(24~25쪽) · 프리미엄 49,000원(35~40쪽)이에요.\n관계·2인 궁합은 18~20쪽 15,000원, 재물·이직·사업·이사운과 학업·대학 진학운은 각 10~12쪽 9,900원입니다.\n의뢰서를 보내 주시면 보통 1~2일 안에 PDF 리포트로 보내드려요.',
+        price: '2027 신년운세는 라이트 9,900원(10~12쪽) · 스탠다드 24,900원(24~25쪽) · 프리미엄 49,000원(35~40쪽)이에요.\n관계·2인 궁합은 18~20쪽 15,000원, 재물·이직·사업·이사운과 학업·대학 진학운은 각 10~12쪽 9,900원, 작명·개명(좋은 이름 짓기)은 디럭스(추천 이름 2개) 10~12쪽 29,000원 · 프리미엄(추천 이름 5개) 16~20쪽 59,000원이에요.\n의뢰서를 보내 주시면 보통 1~2일 안에 PDF 리포트로 보내드려요.',
         birth: '네, 아직 리포트 작업 전이라면 생년월일과 태어난 시간을 바로 고칠 수 있어요.\n의뢰하신 이름과 바꿀 내용을 남겨 주시면 확인 후 처리해 드릴게요.',
         followup: '리포트를 받아 보신 뒤 궁금한 점을 이곳에 남겨 주시면 확인하고 답변드릴게요.\n질문하신 내용과 리포트 이름을 함께 적어 주시면 더 빨리 확인할 수 있어요.',
         pay: '한국은 전북은행 1021031370297 (예금주 이석민)으로 입금해 주시고, 해외 고객님은 PayPal(jieumdang@gmail.com)로 보내 주세요.\n입금 확인 후 제작을 시작해요.',
@@ -238,6 +264,19 @@
       order_study_head: '学業・進学の追加情報',
       order_univ: '希望大学・キャンパス',
       order_univ_ph: '例）延世大学 新村キャンパス',
+      order_naming_head: '名付け・改名の追加情報',
+      order_naming_type: '区分',
+      order_naming_type_ph: '区分をお選びください',
+      order_naming_type_opts: ['新生児の名付け', '成人の改名', '雅号・雅名'],
+      order_surname: '姓（ハングル）',
+      order_surname_ph: '例）キム',
+      order_surname_hanja: '姓（漢字）',
+      order_surname_hanja_ph: '例）金',
+      order_current_name: '現在の名前（成人の改名の場合・任意）',
+      order_current_name_ph: '例）キム・ソヨン（漢字も可）',
+      order_naming_wish: '希望するイメージ・回り字・避けたい文字（任意）',
+      order_naming_wish_ph: '例）やわらかく温かい感じ / 回り字「ハ」 / 「ス」が入る文字は避けたい',
+      order_naming_note: '姓の漢字は数理格の計算に必要です。雅号・雅名の場合は姓の漢字を空欄のままでも大丈夫です。成人の改名をお選びいただくと、改名の手続き・届出の案内もレポート下部に添えます。',
       order_agree: '個人情報の収集・利用に同意します — 名前・性別・生年月日時刻・メールは鑑定書の作成とお届けのみに使用し、完了後に破棄します。',
       order_submit: '注文を送信する',
       order_submitting: '送信中…',
@@ -253,6 +292,9 @@
       order_err_email_fmt: 'メールアドレスの形式をご確認ください。例）name@example.com',
       order_err_q: 'いちばん知りたいことを一行でもご入力ください。',
       order_err_rel: '関係の種類をお選びください。',
+      order_err_naming_type: '区分をお選びください。',
+      order_err_surname: '姓をご入力ください。',
+      order_err_surname_hanja: '姓の漢字をご入力ください。（例：金）',
       order_err_agree: '個人情報の収集・利用に同意してください。',
       order_err_send: '送信できませんでした。少し時間をおいて再送するか、jieumdang@gmail.com までご連絡ください。',
       order_ok_head: '[注文受付完了]',
@@ -269,11 +311,16 @@
       order_label_purpose: '詳しい目的',
       order_label_univ: '希望大学・キャンパス',
       order_label_partner: '相手',
+      order_label_naming_type: '名付けの区分',
+      order_label_surname: '姓',
+      order_label_current_name: '現在の名前',
+      order_label_wish: '希望イメージ・回り字・避ける文字',
       order_topics: {
         newyear: '2027年 新年運勢',
         love: '関係・二人の相性',
         money: '財運・転職・事業・引っ越し運',
-        study: '学業・大学進学運'
+        study: '学業・大学進学運',
+        naming: '名付け・改名'
       },
       order_products: {
         ny_lite: '2027年 新年運勢 · ライト（10〜12ページ）— 9,900ウォン',
@@ -281,10 +328,12 @@
         ny_premium: '2027年 新年運勢 · プレミアム（35〜40ページ）— 49,000ウォン',
         mt_single: '関係・二人の相性 · 単一（18〜20ページ）— 15,000ウォン',
         wm_single: '財運・転職・事業・引っ越し運 · 単一（10〜12ページ）— 9,900ウォン',
-        st_single: '学業・大学進学運 · 単一（10〜12ページ）— 9,900ウォン'
+        st_single: '学業・大学進学運 · 単一（10〜12ページ）— 9,900ウォン',
+        nm_deluxe: '名付け・改名 · デラックス（推薦名2案 — 29,000ウォン）',
+        nm_premium: '名付け・改名 · プレミアム（推薦名5案 — 59,000ウォン）'
       },
       demo: {
-        price: '2027年 新年運勢は ライト 9,900ウォン（10〜12ページ）・スタンダード 24,900ウォン（24〜25ページ）・プレミアム 49,000ウォン（35〜40ページ）です。\n相性鑑定は 18〜20ページ 15,000ウォン、金運・転職・事業・引っ越し運と学業・大学進学運は各 10〜12ページ 9,900ウォンです。\nご依頼書をお送りいただければ、通常1〜2日でPDF鑑定書をお届けします。',
+        price: '2027年 新年運勢は ライト 9,900ウォン（10〜12ページ）・スタンダード 24,900ウォン（24〜25ページ）・プレミアム 49,000ウォン（35〜40ページ）です。\n相性鑑定は 18〜20ページ 15,000ウォン、金運・転職・事業・引っ越し運と学業・大学進学運は各 10〜12ページ 9,900ウォン、名付け・改名（良い名前づくり）は デラックス（推薦名2案）10〜12ページ 29,000ウォン・プレミアム（推薦名5案）16〜20ページ 59,000ウォンです。\nご依頼書をお送りいただければ、通常1〜2日でPDF鑑定書をお届けします。',
         birth: 'はい、まだ作成前でしたら生年月日と出生時刻をすぐに修正できます。\nご依頼のお名前と変更内容をお書きください。確認のうえ対応いたします。',
         followup: '鑑定書をお受け取りになった後、ご不明な点をこちらにお書きください。確認してご返信いたします。\nご質問の内容と鑑定書のお名前を添えていただくと、より早く確認できます。',
         pay: '韓国国内は全北銀行 1021031370297（名義：イ・ソクミン）へお振込みください。海外のお客様は PayPal（jieumdang@gmail.com）をご利用ください。\n入金確認後、作成を開始いたします。',
@@ -360,6 +409,19 @@
       order_study_head: 'Study & admission details',
       order_univ: 'Target university / campus',
       order_univ_ph: 'e.g. Yonsei University, Sinchon campus',
+      order_naming_head: 'Naming & rename details',
+      order_naming_type: 'Type',
+      order_naming_type_ph: 'Choose a type',
+      order_naming_type_opts: ['Newborn naming', 'Adult rename', 'Pen name'],
+      order_surname: 'Surname (Hangul)',
+      order_surname_ph: 'e.g. Kim',
+      order_surname_hanja: 'Surname (Hanja)',
+      order_surname_hanja_ph: 'e.g. 金',
+      order_current_name: 'Current name (adult rename · optional)',
+      order_current_name_ph: 'e.g. Kim Seoyeon (Hanja welcome)',
+      order_naming_wish: 'Desired feel · shared syllable · letters to avoid (optional)',
+      order_naming_wish_ph: 'e.g. soft and warm / shared syllable "Ha" / avoid names with "Su"',
+      order_naming_note: 'The Hanja surname is needed for the stroke-count reading. For a pen name, you can leave the Hanja surname blank. If you choose an adult rename, the report also includes a rename procedure and filing guide at the end.',
       order_agree: 'I agree to the collection and use of my details — name, gender, birth date/time and email are used only to prepare and deliver the reading, then deleted.',
       order_submit: 'Send order',
       order_submitting: 'Sending…',
@@ -375,6 +437,9 @@
       order_err_email_fmt: 'Check the email format. e.g. name@example.com',
       order_err_q: 'Please write at least one line about what you most want to know.',
       order_err_rel: 'Please choose the relationship.',
+      order_err_naming_type: 'Please choose a type.',
+      order_err_surname: 'Please enter the surname.',
+      order_err_surname_hanja: 'Please enter the Hanja surname. (e.g. 金)',
       order_err_agree: 'Please agree to the privacy terms.',
       order_err_send: 'Could not send. Please try again in a moment, or email jieumdang@gmail.com.',
       order_ok_head: '[Order received]',
@@ -391,11 +456,16 @@
       order_label_purpose: 'Main focus',
       order_label_univ: 'Target university / campus',
       order_label_partner: 'Other person',
+      order_label_naming_type: 'Naming type',
+      order_label_surname: 'Surname',
+      order_label_current_name: 'Current name',
+      order_label_wish: 'Desired feel · shared syllable · avoid',
       order_topics: {
         newyear: '2027 New Year Reading',
         love: 'Relationship & Two-Person Match',
         money: 'Wealth, Career & Move',
-        study: 'Study & Admission'
+        study: 'Study & Admission',
+        naming: 'Naming & Rename'
       },
       order_products: {
         ny_lite: '2027 New Year Reading · Lite (10–12 pages) — ₩9,900',
@@ -403,10 +473,12 @@
         ny_premium: '2027 New Year Reading · Premium (35–40 pages) — ₩49,000',
         mt_single: 'Relationship & Two-Person Match · Single (18–20 pages) — ₩15,000',
         wm_single: 'Wealth, Career & Move · Single (10–12 pages) — ₩9,900',
-        st_single: 'Study & Admission · Single (10–12 pages) — ₩9,900'
+        st_single: 'Study & Admission · Single (10–12 pages) — ₩9,900',
+        nm_deluxe: 'Naming & Rename · Deluxe (2 name options — ₩29,000)',
+        nm_premium: 'Naming & Rename · Premium (5 name options — ₩59,000)'
       },
       demo: {
-        price: 'The 2027 New Year reading is Lite ₩9,900 (10–12 pages), Standard ₩24,900 (24–25 pages) and Premium ₩49,000 (35–40 pages).\nThe two-person relationship reading is ₩15,000 (18–20 pages), and Wealth·Move & Study·Admission readings are ₩9,900 each (10–12 pages).\nOnce you send the request form, your PDF reading usually arrives within 1–2 days.',
+        price: 'The 2027 New Year reading is Lite ₩9,900 (10–12 pages), Standard ₩24,900 (24–25 pages) and Premium ₩49,000 (35–40 pages).\nThe two-person relationship reading is ₩15,000 (18–20 pages), Wealth·Move & Study·Admission are ₩9,900 each (10–12 pages), and Naming & Rename (good name) is Deluxe (2 name options) ₩29,000 (10–12 pages) or Premium (5 name options) ₩59,000 (16–20 pages).\nOnce you send the request form, your PDF reading usually arrives within 1–2 days.',
         birth: "Yes — as long as work hasn't started, we can correct your birth date and time right away.\nLeave the name on the request and what should change, and we'll fix it after checking.",
         followup: "After you receive your reading, leave any follow-up question here and we'll check and answer it.\nAdding the reading name and your question helps us reply faster.",
         pay: 'In Korea, please transfer to Jeonbuk Bank 1021031370297 (holder: Seokmin Lee). From abroad, use PayPal (jieumdang@gmail.com).\nWe start once the payment is confirmed.',
@@ -586,6 +658,32 @@
     '          <input class="jdc-ofield" id="jdc-o-univ" type="text" maxlength="80" data-of="univ" data-o-ph="order_univ_ph">',
     '        </div>',
     '      </div>',
+    '      <div class="jdc-osec" data-of="sec-naming" hidden>',
+    '        <p class="jdc-osec__head" data-o="order_naming_head"></p>',
+    '        <div class="jdc-of">',
+    '          <label class="jdc-of__lb" for="jdc-o-naming-type" data-o="order_naming_type"></label>',
+    '          <select class="jdc-ofield" id="jdc-o-naming-type" data-of="namingType"><option value="" data-o="order_naming_type_ph"></option></select>',
+    '        </div>',
+    '        <div class="jdc-ofrow">',
+    '          <div class="jdc-of">',
+    '            <label class="jdc-of__lb" for="jdc-o-surname" data-o="order_surname"></label>',
+    '            <input class="jdc-ofield" id="jdc-o-surname" type="text" maxlength="20" data-of="surname" data-o-ph="order_surname_ph">',
+    '          </div>',
+    '          <div class="jdc-of">',
+    '            <label class="jdc-of__lb" for="jdc-o-surname-hanja" data-o="order_surname_hanja"></label>',
+    '            <input class="jdc-ofield" id="jdc-o-surname-hanja" type="text" maxlength="10" data-of="surnameHanja" data-o-ph="order_surname_hanja_ph">',
+    '          </div>',
+    '        </div>',
+    '        <div class="jdc-of">',
+    '          <label class="jdc-of__lb" for="jdc-o-current-name" data-o="order_current_name"></label>',
+    '          <input class="jdc-ofield" id="jdc-o-current-name" type="text" maxlength="40" data-of="currentName" data-o-ph="order_current_name_ph">',
+    '        </div>',
+    '        <div class="jdc-of">',
+    '          <label class="jdc-of__lb" for="jdc-o-naming-wish" data-o="order_naming_wish"></label>',
+    '          <textarea class="jdc-ofield jdc-ofield--area" id="jdc-o-naming-wish" rows="2" maxlength="300" data-of="namingWish" data-o-ph="order_naming_wish_ph"></textarea>',
+    '        </div>',
+    '        <p class="jdc-osec__note" data-o="order_naming_note"></p>',
+    '      </div>',
     '      <div class="jdc-of">',
     '        <label class="jdc-of__lb" for="jdc-o-email" data-o="order_email"></label>',
     '        <input class="jdc-ofield" id="jdc-o-email" type="email" inputmode="email" maxlength="80" autocomplete="email" data-of="email" data-o-ph="order_email_ph">',
@@ -641,8 +739,10 @@
     email: o('email'), q: o('q'), leap: o('leap'), leapWrap: o('leap-wrap'),
     rel: o('rel'), pbirth: o('pbirth'), ptime: o('ptime'), pleap: o('pleap'), pleapWrap: o('pleap-wrap'),
     purpose: o('purpose'), univ: o('univ'), agree: o('agree'),
+    namingType: o('namingType'), surname: o('surname'), surnameHanja: o('surnameHanja'),
+    currentName: o('currentName'), namingWish: o('namingWish'),
     gender: o('gender'), cal: o('cal'), pgender: o('pgender'), pcal: o('pcal'),
-    secLove: o('sec-love'), secMoney: o('sec-money'), secStudy: o('sec-study')
+    secLove: o('sec-love'), secMoney: o('sec-money'), secStudy: o('sec-study'), secNaming: o('sec-naming')
   };
   function fillTimeOptions(sel) {
     for (var h = 0; h < 24; h++) {
@@ -996,6 +1096,7 @@
     if (ord.product.value !== cur) ord.product.value = '';
     fillOrderSelect(ord.rel, REL_VALUES, t('order_rel_opts') || [], t('order_rel_ph'));
     fillOrderSelect(ord.purpose, PURPOSE_VALUES, t('order_purpose_opts') || [], t('order_purpose_ph'));
+    fillOrderSelect(ord.namingType, NAMING_VALUES, t('order_naming_type_opts') || [], t('order_naming_type_ph'));
     syncOrderSubmit();
     if (orderErrKey && !ord.err.hidden) ord.err.textContent = t(orderErrKey) || '';
     syncOrderCond();
@@ -1023,6 +1124,7 @@
     ord.secLove.hidden = topic !== 'love';
     ord.secMoney.hidden = topic !== 'money';
     ord.secStudy.hidden = topic !== 'study';
+    ord.secNaming.hidden = topic !== 'naming';
     var isLunar = orderRadioVal('cal') === 'lunar';
     ord.leapWrap.hidden = !isLunar;
     if (!isLunar) ord.leap.checked = false;
@@ -1093,7 +1195,12 @@
       pleap: !!ord.pleap.checked,
       ptime: ord.ptime.value || 'unknown',
       purpose: ord.purpose.value || '',
-      univ: ord.univ.value.trim().slice(0, 80)
+      univ: ord.univ.value.trim().slice(0, 80),
+      namingType: ord.namingType.value || '',
+      surname: ord.surname.value.trim().slice(0, 20),
+      surnameHanja: ord.surnameHanja.value.trim().slice(0, 10),
+      currentName: ord.currentName.value.trim().slice(0, 40),
+      namingWish: ord.namingWish.value.trim().slice(0, 300)
     };
   }
 
@@ -1111,6 +1218,11 @@
       if (d.pbirth && (!/^\d{4}-\d{2}-\d{2}$/.test(d.pbirth) || orderCheckBirthDate(d.pbirth) !== 'ok')) {
         return { key: 'order_err_pbirth', el: ord.pbirth };
       }
+    }
+    if (d.topic === 'naming') {
+      if (!d.namingType) return { key: 'order_err_naming_type', el: ord.namingType };
+      if (!d.surname) return { key: 'order_err_surname', el: ord.surname };
+      if (d.namingType !== '아호·예명' && !d.surnameHanja) return { key: 'order_err_surname_hanja', el: ord.surnameHanja };
     }
     if (!d.email) return { key: 'order_err_email_req', el: ord.email };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return { key: 'order_err_email_fmt', el: ord.email };
@@ -1166,6 +1278,13 @@
     }
     if (d.topic === 'money' && d.purpose) payload['세부유형'] = d.purpose;
     if (d.topic === 'study' && d.univ) payload['대학/캠퍼스'] = d.univ;
+    if (d.topic === 'naming') {
+      if (d.namingType) payload['작명구분'] = d.namingType;
+      if (d.surname) payload['성씨(한글)'] = d.surname;
+      if (d.surnameHanja) payload['성씨(한자)'] = d.surnameHanja;
+      if (d.currentName) payload['현재이름'] = d.currentName;
+      if (d.namingWish) payload['희망이미지/돌림자/피할글자'] = d.namingWish;
+    }
     if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) payload['_replyto'] = d.email;
     return payload;
   }
@@ -1200,6 +1319,14 @@
       lines.push(t('order_label_purpose') + ': ' + (pi >= 0 ? purs[pi] : d.purpose));
     }
     if (d.topic === 'study' && d.univ) lines.push(t('order_label_univ') + ': ' + d.univ);
+    if (d.topic === 'naming') {
+      var nts = t('order_naming_type_opts') || [];
+      var ni = NAMING_VALUES.indexOf(d.namingType);
+      if (d.namingType) lines.push(t('order_label_naming_type') + ': ' + (ni >= 0 ? nts[ni] : d.namingType));
+      if (d.surname || d.surnameHanja) lines.push(t('order_label_surname') + ': ' + [d.surname, d.surnameHanja].filter(function (x) { return !!x; }).join(' · '));
+      if (d.currentName) lines.push(t('order_label_current_name') + ': ' + d.currentName);
+      if (d.namingWish) lines.push(t('order_label_wish') + ': ' + d.namingWish);
+    }
     lines.push(t('order_label_email') + ': ' + d.email);
     lines.push(t('order_label_q') + ': ' + d.q);
     return lines.join('\n');

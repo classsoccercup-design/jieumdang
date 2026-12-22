@@ -265,6 +265,12 @@
   var purposeSel = document.getElementById('f-purpose');
   var resideWrap = document.getElementById('f-reside-wrap');
   var univInput = document.getElementById('f-univ');
+  var condNaming = document.getElementById('cond-naming');
+  var namingTypeSel = document.getElementById('f-naming-type');
+  var surnameInput = document.getElementById('f-surname');
+  var surnameHanjaInput = document.getElementById('f-surname-hanja');
+  var currentNameInput = document.getElementById('f-current-name');
+  var namingWishInput = document.getElementById('f-naming-wish');
   var pickSum = document.getElementById('pickSum');
   var pickSumText = document.getElementById('pickSumText');
   var topicCards = Array.prototype.slice.call(document.querySelectorAll('[data-topic-go]'));
@@ -454,6 +460,7 @@
     if (condLove) condLove.hidden = t !== 'love';
     if (condMoney) condMoney.hidden = t !== 'money';
     if (condStudy) condStudy.hidden = t !== 'study';
+    if (condNaming) condNaming.hidden = t !== 'naming';
     if (resideWrap) {
       var p = purposeSel ? purposeSel.value : '';
       resideWrap.hidden = !(t === 'money' && (p === '이사' || p === '종합'));
@@ -463,7 +470,7 @@
 
   function optionText(sel) {
     var o = sel && sel.options[sel.selectedIndex];
-    return o ? o.textContent.replace(/^[①-④]\s*/, '').split(' — ')[0].trim() : '';
+    return o ? o.textContent.replace(/^[①-⑤]\s*/, '').split(' — ')[0].trim() : '';
   }
 
   function updatePickSum() {
@@ -510,6 +517,7 @@
   if (topicSel) topicSel.addEventListener('change', function () { setErr('f-topic', ''); setTopic(topicSel.value, {}); });
   if (planSel) planSel.addEventListener('change', function () { setErr('f-plan', ''); updatePickSum(); });
   if (purposeSel) purposeSel.addEventListener('change', function () { setErr('f-purpose', ''); syncConditional(); });
+  if (namingTypeSel) namingTypeSel.addEventListener('change', function () { setErr('f-naming-type', ''); setErr('f-surname-hanja', ''); });
 
   /* 생년월일 칸은 숫자만 입력해도 1992-08-17 형식으로 하이픈을 넣어 줍니다. */
   function formatBirthInput(el) {
@@ -645,6 +653,17 @@
       else setErr('f-univ', '');
     }
 
+    if (tid === 'naming') {
+      if (!namingTypeSel.value) { setErr('f-naming-type', t('err.namingType') || '구분을 골라 주세요.'); ok = false; }
+      else setErr('f-naming-type', '');
+      if (!surnameInput.value.trim()) { setErr('f-surname', t('err.surname') || '성씨를 적어 주세요.'); ok = false; }
+      else setErr('f-surname', '');
+      /* 성씨 한자는 수리격 계산에 필요합니다. 아호·예명은 성씨 없이 지을 수 있어 제외합니다. */
+      if (namingTypeSel.value && namingTypeSel.value !== '아호·예명' && !surnameHanjaInput.value.trim()) {
+        setErr('f-surname-hanja', t('err.surnameHanja') || '성씨의 한자를 적어 주세요. (예: 金)'); ok = false;
+      } else setErr('f-surname-hanja', '');
+    }
+
     /* 리포트(PDF)를 받아 보실 이메일 — 필수. 형식이 아니면 제출하지 않습니다. */
     var cv = emailInput ? emailInput.value.trim() : '';
     if (!cv) { setErr('f-email', t('err.emailReq') || '이메일 주소를 적어 주세요.'); ok = false; }
@@ -689,6 +708,11 @@
       company: tid === 'money' && document.getElementById('f-company') ? document.getElementById('f-company').value.trim() : '',
       residence: resideActive && document.getElementById('f-reside') ? document.getElementById('f-reside').value.trim() : '',
       university: tid === 'study' && univInput ? univInput.value.trim() : '',
+      namingType: tid === 'naming' && namingTypeSel ? namingTypeSel.value : '',
+      surname: tid === 'naming' && surnameInput ? surnameInput.value.trim() : '',
+      surnameHanja: tid === 'naming' && surnameHanjaInput ? surnameHanjaInput.value.trim() : '',
+      currentName: tid === 'naming' && currentNameInput ? currentNameInput.value.trim() : '',
+      namingWish: tid === 'naming' && namingWishInput ? namingWishInput.value.trim() : '',
       method: 'card',
       customerName: form.name.value.trim(),
       customerEmail: emailInput ? emailInput.value.trim() : '',
@@ -762,13 +786,15 @@
     newyear: '2027 정미년 신년운세',
     love: '관계·2인 궁합 리포트',
     money: '재물·이직·사업·이사운',
-    study: '학업·대학 진학운'
+    study: '학업·대학 진학운',
+    naming: '작명·개명'
   };
   var TOPIC_LABEL = {
     newyear: { ko: '2027 정미년 신년운세', ja: '2027年 丁未 新年の運勢', en: '2027 Jeongmi New Year' },
     love: { ko: '관계·2인 궁합 리포트', ja: '関係・二人の相性レポート', en: 'Relationship & two-person match' },
     money: { ko: '재물·이직·사업·이사운', ja: '財運・転職・事業・引越し運', en: 'Wealth, career & move' },
-    study: { ko: '학업·대학 진학운', ja: '学業・大学進学運', en: 'Study & university admission' }
+    study: { ko: '학업·대학 진학운', ja: '学業・大学進学運', en: 'Study & university admission' },
+    naming: { ko: '작명·개명 (좋은 이름 짓기)', ja: '名付け・改名（良い名前づくり）', en: 'Naming & rename (good name)' }
   };
 
   function planLabel(planId) {
@@ -845,6 +871,13 @@
     if (d.topicId === 'study' && d.university) {
       payload['대학/캠퍼스'] = d.university;
     }
+    if (d.topicId === 'naming') {
+      if (d.namingType) payload['작명구분'] = d.namingType;
+      if (d.surname) payload['성씨(한글)'] = d.surname;
+      if (d.surnameHanja) payload['성씨(한자)'] = d.surnameHanja;
+      if (d.currentName) payload['현재이름'] = d.currentName;
+      if (d.namingWish) payload['희망이미지/돌림자/피할글자'] = d.namingWish;
+    }
     if (/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.customerEmail)) payload._replyto = d.customerEmail;
     return payload;
   }
@@ -881,6 +914,11 @@
     if (d.company) lines.push('회사/상호명: ' + d.company);
     if (d.residence) lines.push('현재 거주 지역: ' + d.residence);
     if (d.university) lines.push('대학/캠퍼스: ' + d.university);
+    if (d.namingType) lines.push('작명 구분: ' + d.namingType);
+    if (d.surname) lines.push('성씨(한글): ' + d.surname);
+    if (d.surnameHanja) lines.push('성씨(한자): ' + d.surnameHanja);
+    if (d.currentName) lines.push('현재 이름: ' + d.currentName);
+    if (d.namingWish) lines.push('희망 이미지·돌림자·피할 글자: ' + d.namingWish);
     var subject = '지음당 의뢰서 — ' + d.customerName + ' · ' + (TOPIC_KO[d.topicId] || '주제 미선택');
     errMail.setAttribute('href', 'mailto:jieumdang@gmail.com?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\n')));
@@ -958,7 +996,7 @@
       syncLeap();
       syncPartnerLeap();
       setTopic('newyear', {});
-      ['f-topic', 'f-plan', 'f-name', 'f-birth', 'f-email', 'f-q', 'f-agree', 'f-rel', 'f-partner-birth', 'f-purpose', 'f-univ'].forEach(function (id) { setErr(id, ''); });
+      ['f-topic', 'f-plan', 'f-name', 'f-birth', 'f-email', 'f-q', 'f-agree', 'f-rel', 'f-partner-birth', 'f-purpose', 'f-univ', 'f-naming-type', 'f-surname', 'f-surname-hanja'].forEach(function (id) { setErr(id, ''); });
       var gErr = form.querySelector('[data-err="f-gender"]');
       if (gErr) gErr.textContent = '';
       var seg = form.querySelector('.seg[data-seg="gender"]');
@@ -1036,7 +1074,11 @@
     wm_single:   { topic: 'money', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
                    name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan' } },
     st_single:   { topic: 'study', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
-                   name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan' } }
+                   name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan' } },
+    nm_deluxe:   { topic: 'naming', amount: 29000, pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
+                   name: { ko: '디럭스', ja: 'デラックス', en: 'Deluxe' } },
+    nm_premium:  { topic: 'naming', amount: 59000, pages: { ko: '총 16~20쪽', ja: '全16〜20ページ', en: '16–20 pages' },
+                   name: { ko: '프리미엄', ja: 'プレミアム', en: 'Premium' } }
   };
 
   var PG = {
@@ -1085,7 +1127,12 @@
         calendar: input.calendar,
         leap: !!input.leap,
         birthTime: input.birthTime,
-        note: input.note
+        note: input.note,
+        namingType: input.namingType || '',
+        surname: input.surname || '',
+        surnameHanja: input.surnameHanja || '',
+        currentName: input.currentName || '',
+        namingWish: input.namingWish || ''
       }
     };
   }

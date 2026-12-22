@@ -1300,3 +1300,188 @@ window.JIEUM_I18N = {
     "tr.pick": "Order a saju report"
   });
 })();
+
+
+/* ==========================================================================
+   2026-12-22 — 5번째 주제 '작명 · 개명 (좋은 이름 짓기)' 시안
+   다섯 주제 문구 · 작명·개명 카드 · 요금 · 의뢰 폼 전용 칸 번역
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  Object.assign(ja, {
+    "meta.title": "知音堂｜四柱推命 PDFレポート — 2027新年運勢・相性・財運・学業・名付け・改名",
+    "meta.desc": "万年暦で立てた命式にテーマ別の読み解きを重ねたオーダーメイドPDFレポート。2027年 丁未の新年運勢、関係・二人の相性、財運・転職・事業・引っ越し運、学業・大学進学運、名付け・改名（良い名前づくり）——五つのテーマ、9,900ウォンから。知音堂（JIEUMDANG）。",
+    "nav.n5": "名付け・改名",
+    "hjp.4": "29,000ウォン",
+    "mq.naming": "名付け・改名・良い名前づくり",
+    "hero.lead": "万年暦で立てた命式に、丁未年（2027）の気を重ねて読みます。<b>1枚の要約</b>と<b>実のある本文</b>を、新年運勢から相性・財運・学業、名付け・改名まで五つのテーマのレポートに。必要な分だけ、10ページから40ページまで。",
+    "topics.eyebrow": "Topics · 五つの問い",
+    "t6.name": "名付け · 改名",
+    "t6.sub": "良い名前づくり",
+    "t6.desc": "子どもにどんな名前をつけるか、新しい名前に変えるか迷うとき。命式で足りない五行を補ってくれる名前を選び、推薦する名前5案を漢字の意味・数理格・発音五行までまとめて読み解きます。",
+    "t6.tag": "推薦名5案 · 漢字の意味 · 数理格 · 発音五行",
+    "t6.price": "29,000ウォン（単一）",
+    "tp.naming.en": "NAMING & RENAME · 良い名前づくり",
+    "tp.naming.h": "名付け · 改名<br><span>29,000ウォン単一</span>",
+    "tp.naming.note": "命式で足りない五行を補う名前を選び、推薦する名前5案を漢字の意味・数理格・発音五行の解説とともに12〜15ページのPDFにまとめます。",
+    "nm.for": "良い名前づくり — 新生児の名付け・成人の改名・雅号・雅名",
+    "nm.b1": "命式の不足五行を補う分析",
+    "nm.b2": "推薦する名前5案",
+    "nm.b3": "漢字の意味 · 数理格 · 発音五行の解説",
+    "nm.b4": "新生児の名付け・成人の改名・雅号・雅名に合わせた構成",
+    "pv.6n": "全12〜15ページ PDF",
+    "form.t6": "⑤ 名付け・改名 — 良い名前づくり",
+    "form.oNm": "単一プラン · 全12〜15ページ — 29,000ウォン",
+    "cond.namingHead": "名付け・改名の追加情報",
+    "cond.namingType": "区分",
+    "cond.namingTypePh": "区分をお選びください",
+    "cond.namingT1": "新生児の名付け",
+    "cond.namingT2": "成人の改名",
+    "cond.namingT3": "雅号 · 雅名",
+    "cond.surname": "姓（ハングル）",
+    "cond.surnamePh": "例）キム",
+    "cond.surnameHanja": "姓（漢字）",
+    "cond.surnameHanjaHint": "名付け・改名の場合は必須",
+    "cond.surnameHanjaPh": "例）金",
+    "cond.currentName": "現在の名前",
+    "cond.currentNameHint": "成人の改名の場合 · 任意",
+    "cond.currentNamePh": "例）キム・ソヨン（漢字も可）",
+    "cond.namingWish": "希望するイメージ · 回り字 · 避けたい文字",
+    "cond.namingWishPh": "例）やわらかく温かい感じ / 回り字「ハ」 / 「ス」が入る文字は避けたい",
+    "cond.namingNote": "希望する名前や雅号があれば一緒にご記入ください。自由にご記入いただいて大丈夫です。",
+    "err.namingType": "区分をお選びください。",
+    "err.surname": "姓をご入力ください。",
+    "err.surnameHanja": "姓の漢字をご入力ください。（例：金）",
+    "c.2tag": "五つのテーマ",
+    "q.a2": "① 2027年 丁未 新年運勢 ② 関係・二人の相性 ③ 財運・転職・事業・引っ越し運 ④ 学業・大学進学運 ⑤ 名付け・改名（良い名前づくり） のうち、<b>いま一番知りたいひとつ</b>をお選びください。ひとつのレポートはひとつのテーマで作成し、別のテーマは別途お申し込みください。一生の四柱推命・10年大運は新年運勢プレミアムに含まれます。",
+    "q.a4": "A4の<b>PDF</b>でお届けします。新年運勢はライト10〜12ページ・スタンダード24〜25ページ・プレミアム35〜40ページ、相性は18〜20ページ、財運と学業は1枚要約＋9〜11ページ（全10〜12ページ）、名付け・改名は12〜15ページです。すべてに1枚要約と命式表が入り、スマートフォンでも開け、印刷もできます。",
+    "pr.s1p": "五つのテーマからひとつを選び、そのテーマの版を選んで依頼書を送ります。気になる点は版に合わせてご記入ください。",
+    "o.k1": "ご希望のテーマ <span>五つからひとつ — 新年運勢・相性・財運・学業・名付け</span>",
+    "o.k6": "テーマ別の追加情報 <span>相性の関係タイプ・相手情報／会社・屋号／大学・キャンパス／姓・希望イメージ・回り字</span>"
+  });
+
+  Object.assign(en, {
+    "meta.title": "Jieumdang | Saju PDF Reports — 2027 New Year, match, wealth, study & naming",
+    "meta.desc": "A custom PDF report that lays a topic-by-topic reading over the chart cast from the calendar. 2027 Jeongmi New Year, relationship & two-person match, wealth, career & moving, study & university admission, naming & rename (a good name) — five topics, from KRW 9,900. JIEUMDANG.",
+    "nav.n5": "Naming",
+    "hjp.4": "KRW 29,000",
+    "mq.naming": "Naming · rename · a good name",
+    "hero.lead": "We lay the energy of the Jeongmi year over the chart cast from the calendar. <b>A one-page summary</b> and <b>a body with no filler</b>, in five topics from the new year to match, wealth, study and naming. As much as you need — 10 to 40 pages.",
+    "topics.eyebrow": "Topics · five questions",
+    "t6.name": "Naming · rename",
+    "t6.sub": "A good name",
+    "t6.desc": "When you are choosing a name for a child or a new name for yourself. We read the elements your chart lacks, build a name that fills them, and present five name suggestions with Hanja meanings, stroke-count numbers and pronunciation elements.",
+    "t6.tag": "5 name options · Hanja meaning · stroke count · sound elements",
+    "t6.price": "KRW 29,000 · one plan",
+    "tp.naming.en": "NAMING & RENAME · a good name",
+    "tp.naming.h": "Naming · rename<br><span>KRW 29,000 · one plan</span>",
+    "tp.naming.note": "We choose names that fill the elements your chart lacks and set out five suggestions with Hanja meanings, stroke-count numbers and pronunciation elements in a 12–15 page PDF.",
+    "nm.for": "A good name — newborn, adult rename, pen name",
+    "nm.b1": "Element balance your chart needs",
+    "nm.b2": "Five name suggestions",
+    "nm.b3": "Hanja meaning · stroke count · sound elements",
+    "nm.b4": "Built for newborn naming, adult rename or a pen name",
+    "pv.6n": "12–15-page PDF",
+    "form.t6": "⑤ Naming & rename — a good name",
+    "form.oNm": "One plan · 12–15 pages — KRW 29,000",
+    "cond.namingHead": "Naming & rename details",
+    "cond.namingType": "Type",
+    "cond.namingTypePh": "Choose a type",
+    "cond.namingT1": "Newborn naming",
+    "cond.namingT2": "Adult rename",
+    "cond.namingT3": "Pen name",
+    "cond.surname": "Surname (Hangul)",
+    "cond.surnamePh": "e.g. Kim",
+    "cond.surnameHanja": "Surname (Hanja)",
+    "cond.surnameHanjaHint": "required for naming · rename",
+    "cond.surnameHanjaPh": "e.g. 金",
+    "cond.currentName": "Current name",
+    "cond.currentNameHint": "for adult rename · optional",
+    "cond.currentNamePh": "e.g. Kim Seoyeon (Hanja welcome)",
+    "cond.namingWish": "Desired feel · shared syllable · letters to avoid",
+    "cond.namingWishPh": "e.g. soft and warm / shared syllable \"Ha\" / avoid names with \"Su\"",
+    "cond.namingNote": "If you have a name or pen name in mind, add it here. Write as much or as little as you like.",
+    "err.namingType": "Please choose a type.",
+    "err.surname": "Please enter the surname.",
+    "err.surnameHanja": "Please enter the Hanja surname. (e.g. 金)",
+    "c.2tag": "Five topics",
+    "q.a2": "Choose the <b>one you most want to know</b> from ① 2027 Jeongmi New Year ② relationship & two-person match ③ wealth, career & moving ④ study & university admission ⑤ naming & rename (a good name). One report covers one topic; order another separately. The life chart and ten-year daeun come inside New Year Premium.",
+    "q.a4": "Delivered as an A4 <b>PDF</b>. New Year: Lite 10–12 pages, Standard 24–25, Premium 35–40. Match: 18–20 pages. Wealth and Study: a one-page summary plus 9–11 pages (10–12 in total). Naming & rename: 12–15 pages. Every edition includes the summary and chart table, opens on a phone and prints.",
+    "pr.s1p": "Pick one of five topics, choose its edition, then send the request. Write your questions to match the edition.",
+    "o.k1": "The topic you want <span>one of five — New Year, match, wealth, study, naming</span>",
+    "o.k6": "Topic details <span>relationship type & partner details / company name / university & campus / surname, desired feel & shared syllable</span>"
+  });
+})();
+
+/* ==========================================================================
+   2026-12-22 (2) — 작명·개명 2티어 (디럭스 29,000원 / 프리미엄 59,000원)
+   버튼 문구 '의뢰하기' · 개명 절차·신고 안내 · 의뢰 폼 두 등급 · FAQ 보강
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  Object.assign(ja, {
+    "hjp.4": "29,000ウォンから",
+    "t6.desc": "命式で足りない五行を補ってくれる名前を、デラックス（推薦名2案）とプレミアム（推薦名5案）の二つのプランでご提案し、漢字の意味・数理格・発音五行まで読み解きます。どちらのプランにも改名の手続き・届出の案内を添えます。",
+    "t6.tag": "推薦名2案・5案 · 漢字の意味 · 数理格 · 発音五行",
+    "t6.go": "申し込む",
+    "tp.naming.h": "名付け · 改名<br><span>29,000ウォン · 59,000ウォン</span>",
+    "tp.naming.note": "命式で足りない五行を補う名前を選び、デラックスは推薦名2案を10〜12ページ、プレミアムは命式の詳しい補完分析と推薦名5案を16〜20ページのPDFにまとめます。どちらのプランにも改名の手続き・届出の案内が入ります。",
+    "nm.deluxe": "デラックス",
+    "nm.deluxe.for": "推薦名2案 — 要点をすっきり",
+    "nm.deluxe.pages": "全10〜12ページ PDF",
+    "nm.deluxe.b1": "命式で足りない五行を補う分析",
+    "nm.deluxe.b2": "推薦名2案",
+    "nm.deluxe.b3": "漢字の意味 · 数理格 · 発音五行の解説",
+    "nm.deluxe.b4": "改名の手続き・届出の案内（全プラン共通）",
+    "nm.premium": "プレミアム",
+    "nm.premium.for": "詳細な補完分析＋推薦名5案・ご質問拡大",
+    "nm.premium.pages": "全16〜20ページ PDF",
+    "nm.premium.b1": "命式の詳しい補完分析",
+    "nm.premium.b2": "推薦名5案",
+    "nm.premium.b3": "漢字の意味 · 数理格 · 発音五行の解説",
+    "nm.premium.b4": "ご質問拡大 · 改名の手続き・届出の案内（共通）",
+    "nm.renameNote": "<b>改名のご案内 · 全プラン共通</b> 成人の改名をお選びいただくと、レポート下部に改名の手続きと届出の情報をまとめて添えます。管轄の家庭裁判所への改名許可申請、基本書類、許可後の市・区役所または住民センターでの改名届と、住民登録・パスポートなど各種証明書の後続変更のご案内まで記載します。申請を助けるための参考情報であり、法律相談に代わるものではありません。",
+    "form.oNmDeluxe": "デラックス（推薦名2案 — 29,000ウォン）",
+    "form.oNmPremium": "プレミアム（推薦名5案 — 59,000ウォン）",
+    "o.k7": "成人の改名 <span>手続きのご案内 — 家庭裁判所への許可申請・基本書類・市・区役所への届出と後続変更をレポート下部に</span>",
+    "cond.namingNote": "希望する名前や雅号があれば一緒にご記入ください。自由にご記入いただいて大丈夫です。成人の改名をお選びいただくと、改名の手続き・届出の案内もレポート下部に添えます。",
+    "q.a4": "A4の<b>PDF</b>でお届けします。新年運勢はライト10〜12ページ・スタンダード24〜25ページ・プレミアム35〜40ページ、相性は18〜20ページ、財運と学業は1枚要約＋9〜11ページ（全10〜12ページ）、名付け・改名はデラックス10〜12ページ・プレミアム16〜20ページです。すべてに1枚要約と命式表が入り、スマートフォンでも開け、印刷もできます。",
+    "q.q9": "成人の改名も頼めますか？改名の手続きの案内も入っていますか？",
+    "q.a9": "はい、デラックス・プレミアムのどちらも成人の改名を承ります。レポート下部に<b>改名の手続き・届出の情報</b>を添えます — 管轄の家庭裁判所への改名許可申請、基本書類、許可後の市・区役所または住民センターでの改名届、住民登録・パスポートなど後続の変更のご案内です。ただし知音堂は名前を作り手続きを案内する場所であり、改名許可の可否を保証したり、法律相談の代わりになるものではありません。"
+  });
+
+  Object.assign(en, {
+    "hjp.4": "from KRW 29,000",
+    "t6.desc": "We build names that fill the elements your chart lacks — two suggestions in Deluxe, five in Premium — and set out Hanja meanings, stroke-count numbers and pronunciation elements. Both tiers include a rename procedure guide.",
+    "t6.tag": "2 or 5 name options · Hanja meaning · stroke count · sound elements",
+    "t6.go": "Order now",
+    "tp.naming.h": "Naming · rename<br><span>KRW 29,000 · 59,000</span>",
+    "tp.naming.note": "We choose names that fill the elements your chart lacks. Deluxe sets out two name suggestions in 10–12 pages; Premium adds a deeper chart analysis and five suggestions in 16–20 pages. Both tiers include a rename procedure and filing guide.",
+    "nm.deluxe": "Deluxe",
+    "nm.deluxe.for": "2 name options — just the essentials",
+    "nm.deluxe.pages": "10–12-page PDF",
+    "nm.deluxe.b1": "Analysis of the elements your chart needs",
+    "nm.deluxe.b2": "Two name suggestions",
+    "nm.deluxe.b3": "Hanja meaning · stroke count · sound elements",
+    "nm.deluxe.b4": "Rename procedure & filing guide (both tiers)",
+    "nm.premium": "Premium",
+    "nm.premium.for": "Deeper analysis + 5 name options · more questions",
+    "nm.premium.pages": "16–20-page PDF",
+    "nm.premium.b1": "In-depth analysis of your chart's needed elements",
+    "nm.premium.b2": "Five name suggestions",
+    "nm.premium.b3": "Hanja meaning · stroke count · sound elements",
+    "nm.premium.b4": "More questions · rename procedure & filing guide (both tiers)",
+    "nm.renameNote": "<b>Rename guide · both tiers</b> When you choose an adult rename, the end of the report includes a guide to the rename procedure and filing: the application for permission at the competent family court, the basic documents, and — after permission — the rename report at the city/district office or community service center plus follow-up changes to your resident registration, passport and other records. This is general reference to help with the application, not legal advice.",
+    "form.oNmDeluxe": "Deluxe (2 name options — KRW 29,000)",
+    "form.oNmPremium": "Premium (5 name options — KRW 59,000)",
+    "o.k7": "Adult rename <span>procedure and filing guide — family court application, basic documents, local office filing and follow-up changes at the end of the report</span>",
+    "cond.namingNote": "If you have a name or pen name in mind, add it here. Write as much or as little as you like. If you choose an adult rename, the report's closing section also covers the rename procedure and filing guide.",
+    "q.a4": "Delivered as an A4 <b>PDF</b>. New Year: Lite 10–12 pages, Standard 24–25, Premium 35–40. Match: 18–20 pages. Wealth and Study: a one-page summary plus 9–11 pages (10–12 in total). Naming & rename: Deluxe 10–12 pages, Premium 16–20 pages. Every edition includes the summary and chart table, opens on a phone and prints.",
+    "q.q9": "Can I order an adult rename? Does the report include the rename procedure?",
+    "q.a9": "Yes — both Deluxe and Premium cover adult rename. The end of the report includes a <b>rename procedure and filing guide</b>: the application for permission at the competent family court, the basic documents, the rename report at the city/district office or community service center after permission, and follow-up changes such as resident registration and passport. Jieumdang names and explains the steps; we do not guarantee that permission will be granted or replace legal advice."
+  });
+})();
