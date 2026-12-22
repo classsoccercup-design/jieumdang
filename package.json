@@ -3,7 +3,7 @@
   "private": true,
   "description": "지음당 홈페이지 + Vercel Serverless API (주문·채팅·사주 아침 브리핑 푸시)",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "dependencies": {
     "web-push": "^3.6.7"
