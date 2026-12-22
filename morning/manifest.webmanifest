@@ -1,0 +1,34 @@
+{
+  "name": "지음당 사주 아침 브리핑",
+  "short_name": "지음당 아침",
+  "description": "매일 아침 내 사주와 오늘의 일진을 대조해 오늘 꼭 할 일·피할 일·길방위를 알려 주는 지음당 아침 브리핑.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/morning/",
+  "start_url": "/morning/",
+  "scope": "/morning/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F5F8",
+  "theme_color": "#16233A",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
