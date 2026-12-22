@@ -296,7 +296,8 @@ select.input {
 
 /* 푸시 알림 클릭(?autoplay=) 자동 재생이 막혔을 때뜨는 원터치 재생 배너 */
 .voice-autoplay {
-  position: fixed; z-index: 110; left: 50%; top: max(10px, env(safe-area-inset-top)); transform: translateX(-50%);
+  position: fixed; z-index: 110; left: 0; right: 0; margin-left: auto; margin-right: auto;
+  top: max(10px, env(safe-area-inset-top));
   width: min(430px, calc(100vw - 20px));
   display: flex; align-items: center; gap: 10px; padding: 11px 12px;
   background: rgba(22, 35, 58, 0.97); color: #F8FAFC; border-radius: 18px;
