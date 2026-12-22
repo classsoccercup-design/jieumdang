@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/morning.js": {
+      "maxDuration": 60
+    }
+  }
+}
