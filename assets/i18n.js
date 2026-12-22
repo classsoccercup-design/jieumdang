@@ -1311,8 +1311,8 @@ window.JIEUM_I18N = {
   var en = window.JIEUM_I18N.en;
 
   Object.assign(ja, {
-    "meta.title": "知音堂｜四柱推命 PDFレポート — 2027新年運勢・相性・財運・学業・名付け・改名",
-    "meta.desc": "万年暦で立てた命式にテーマ別の読み解きを重ねたオーダーメイドPDFレポート。2027年 丁未の新年運勢、関係・二人の相性、財運・転職・事業・引っ越し運、学業・大学進学運、名付け・改名（良い名前づくり）——五つのテーマ、9,900ウォンから。知音堂（JIEUMDANG）。",
+    "meta.title": "韓国 四柱推命 鑑定書PDF | 2027年運勢・相性・名付け — 知音堂",
+    "meta.desc": "韓国式の四柱推命（四柱八字）で生年月日時から命式を立て、2027年（丁未）の運勢・二人の相性（宮合）・名付け・改名・財運・学業を読み解くオーダーメイド鑑定書PDF。万年暦の命式表・1枚要約・月別ガイドを収録し、全10〜40ページのA4 PDFでお届けします。韓国語・日本語・英語対応、9,900ウォン（PayPal 約1,100円から）。K-POP・Kドラマで見かける韓国の四柱推命と韓国名の命名を本格的に。知音堂（JIEUMDANG）。",
     "nav.n5": "名付け・改名",
     "hjp.4": "29,000ウォン",
     "mq.naming": "名付け・改名・良い名前づくり",
@@ -1363,8 +1363,8 @@ window.JIEUM_I18N = {
   });
 
   Object.assign(en, {
-    "meta.title": "Jieumdang | Saju PDF Reports — 2027 New Year, match, wealth, study & naming",
-    "meta.desc": "A custom PDF report that lays a topic-by-topic reading over the chart cast from the calendar. 2027 Jeongmi New Year, relationship & two-person match, wealth, career & moving, study & university admission, naming & rename (a good name) — five topics, from KRW 9,900. JIEUMDANG.",
+    "meta.title": "Korean Saju Reading PDF | Four Pillars of Destiny 2027 — JIEUMDANG",
+    "meta.desc": "A personalized Korean Saju (Four Pillars of Destiny) reading PDF — the Korean fortune telling you see in K-dramas and K-pop: 2027 Jeongmi yearly fortune, Korean compatibility (Gung-hap), Korean naming & rename, wealth and study. Chart cast from the Korean lunisolar manseryeok calendar, with a one-page summary, chart table and monthly guide — 10–40 pages, A4 PDF, in English, Japanese or Korean. From KRW 9,900 (approx. USD 6.99 / JPY 1,100 via PayPal). JIEUMDANG.",
     "nav.n5": "Naming",
     "hjp.4": "KRW 29,000",
     "mq.naming": "Naming · rename · a good name",

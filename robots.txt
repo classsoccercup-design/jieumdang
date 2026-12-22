@@ -1,0 +1,9 @@
+# 지음당 (知音堂 · JIEUMDANG) — https://jieumdang.vercel.app/
+# 사주 PDF 리포트 (한국어 · 日本語 · English) · /morning/ 아침 브리핑
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /chat-admin/
+Disallow: /chat-admin
+
+Sitemap: https://jieumdang.vercel.app/sitemap.xml

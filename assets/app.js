@@ -62,6 +62,19 @@
     return has(d, key) ? d[key] : null;
   }
 
+  /* 해외 SEO(hreflang)용 언어별 주소 — ko 는 기본 주소, en/ja 는 ?lang= 쿼리 주소 */
+  var SITE_URL = 'https://jieumdang.vercel.app/';
+  var OG_LOCALE = { ko: 'ko_KR', ja: 'ja_JP', en: 'en_US' };
+  function langUrl(lang) {
+    return lang === 'ko' ? SITE_URL : SITE_URL + '?lang=' + lang;
+  }
+  function setUrlMeta(lang) {
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute('href', langUrl(lang));
+    setMeta('og:url', langUrl(lang));
+    setMeta('og:locale', OG_LOCALE[lang] || 'ko_KR');
+  }
+
   function applyLang(lang) {
     if (LANGS.indexOf(lang) === -1) lang = 'ko';
     current = lang;
@@ -83,6 +96,9 @@
     setMeta('description', desc);
     setMeta('og:title', title);
     setMeta('og:description', desc);
+    setMeta('twitter:title', title);
+    setMeta('twitter:description', desc);
+    setUrlMeta(lang);
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'), function (b) {
       var on = b.getAttribute('data-lang-btn') === lang;
@@ -105,13 +121,19 @@
   }
 
   function initLang() {
+    /* 언어 정하기: ① ?lang=en|ja|ko 주소(검색엔진 hreflang) ② 저장된 선택 ③ 기본 한국어.
+       브라우저 언어 자동 감지는 쓰지 않는다 — 검색 로봇(영문 로케일)이 기본 주소 / 를 영어로 렌더해
+       ?lang=en 과 같은 내용이 겹쳐 색인되기 때문. 언어 버튼으로 고른 값은 저장되어 그대로 유지된다. */
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (err) { q = null; }
+    q = q ? String(q).toLowerCase().slice(0, 2) : null;
+    if (LANGS.indexOf(q) === -1) q = null;
+
     var saved = null;
     try { saved = window.localStorage.getItem(STORE_KEY); } catch (err) { saved = null; }
-    if (LANGS.indexOf(saved) === -1) {
-      var nav = (navigator.language || 'ko').toLowerCase();
-      saved = nav.indexOf('ja') === 0 ? 'ja' : (nav.indexOf('en') === 0 ? 'en' : 'ko');
-    }
-    applyLang(saved);
+    if (LANGS.indexOf(saved) === -1) saved = null;
+
+    applyLang(q || saved || 'ko');
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'), function (b) {
       b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang-btn')); });
