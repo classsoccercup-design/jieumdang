@@ -153,7 +153,7 @@
       order_err_agree: '개인정보 수집·이용에 동의해 주세요.',
       order_err_send: '접수하지 못했어요. 잠시 후 다시 시도해 주시거나 jieumdang@gmail.com으로 보내 주세요.',
       order_ok_head: '[주문 접수 완료]',
-      order_ok_pay: '주문이 접수되었어요! 아래 계좌로 입금해 주시면 확인 후 제작을 시작해요.\n· 전북은행 1021031370297 (예금주 이석민)\n· 해외 고객님은 PayPal: https://www.paypal.me/jieumdang\n입금자명은 고객명과 같게 적어 주시면 확인이 빨라요. 리포트는 입금 확인 후 영업일 기준 1~2일 안에 이메일로 보내드려요.',
+      order_ok_pay: '주문이 접수되었어요! 아래 계좌로 입금해 주시면 확인 후 제작을 시작해요.\n· 전북은행 1021031370297 (예금주 이석민)\n· 해외 고객님은 PayPal: https://www.paypal.me/jieumdang\n입금자명은 고객명과 같게 적어 주시면 확인이 빨라요. 리포트는 입금 확인 후 라이트 12시간, 그 외 1일 안에 이메일로 보내드려요.',
       order_label_topic: '주제',
       order_label_product: '상품',
       order_label_name: '고객명',
@@ -188,10 +188,10 @@
         nm_premium: '작명·개명 · 프리미엄 (추천 이름 5개 — 59,000원)'
       },
       demo: {
-        price: '2027 신년운세는 라이트 9,900원(10~12쪽) · 스탠다드 24,900원(24~25쪽) · 프리미엄 49,000원(35~40쪽)이에요.\n관계·2인 궁합은 18~20쪽 15,000원, 재물·이직·사업·이사운과 학업·대학 진학운은 각 10~12쪽 9,900원, 작명·개명(좋은 이름 짓기)은 디럭스(추천 이름 2개) 10~12쪽 29,000원 · 프리미엄(추천 이름 5개) 16~20쪽 59,000원이에요.\n의뢰서를 보내 주시면 보통 1~2일 안에 PDF 리포트로 보내드려요.',
+        price: '2027 신년운세는 라이트 9,900원(10~12쪽) · 스탠다드 24,900원(24~25쪽) · 프리미엄 49,000원(35~40쪽)이에요.\n관계·2인 궁합은 18~20쪽 15,000원, 재물·이직·사업·이사운과 학업·대학 진학운은 각 10~12쪽 9,900원, 작명·개명(좋은 이름 짓기)은 디럭스(추천 이름 2개) 10~12쪽 29,000원 · 프리미엄(추천 이름 5개) 16~20쪽 59,000원이에요.\n의뢰서를 보내 주시면 라이트는 12시간, 그 외는 1일 안에 PDF 리포트로 보내드려요.',
         birth: '네, 아직 리포트 작업 전이라면 생년월일과 태어난 시간을 바로 고칠 수 있어요.\n의뢰하신 이름과 바꿀 내용을 남겨 주시면 확인 후 처리해 드릴게요.',
         followup: '리포트를 받아 보신 뒤 궁금한 점을 이곳에 남겨 주시면 확인하고 답변드릴게요.\n질문하신 내용과 리포트 이름을 함께 적어 주시면 더 빨리 확인할 수 있어요.',
-        pay: '한국은 전북은행 1021031370297 (예금주 이석민)으로 입금해 주시고, 해외 고객님은 PayPal(jieumdang@gmail.com)로 보내 주세요.\n입금 확인 후 제작을 시작해요.',
+        pay: '한국은 전북은행 1021031370297 (예금주 이석민)으로 입금해 주시고, 해외 고객님은 PayPal(https://www.paypal.me/jieumdang)로 보내 주세요.\n홈페이지 카드·간편결제는 준비 중이고, 크몽에서도 결제하실 수 있어요(https://kmong.com/gig/921398).\n입금 확인 후 제작을 시작해요.',
         fallback: '확인 후 답변드릴게요. 이메일을 남겨 주시면 답변을 메일로도 보내드려요.'
       }
     },
@@ -298,7 +298,7 @@
       order_err_agree: '個人情報の収集・利用に同意してください。',
       order_err_send: '送信できませんでした。少し時間をおいて再送するか、jieumdang@gmail.com までご連絡ください。',
       order_ok_head: '[注文受付完了]',
-      order_ok_pay: 'ご注文を受け付けました！下記口座にお振込みいただければ確認後、作成を開始します。\n· 全北銀行 1021031370297（名義：イ・ソクミン）\n· 海外のお客様は PayPal: https://www.paypal.me/jieumdang\n振込名義は顧客名と同じにしていただくと確認がスムーズです。鑑定書は入金確認後、通常1〜2日でメールでお送りします。',
+      order_ok_pay: 'ご注文を受け付けました！下記口座にお振込みいただければ確認後、作成を開始します。\n· 全北銀行 1021031370297（名義：イ・ソクミン）\n· 海外のお客様は PayPal: https://www.paypal.me/jieumdang\n振込名義は顧客名と同じにしていただくと確認がスムーズです。鑑定書は入金確認後、ライト12時間・その他1日以内にメールでお送りします。',
       order_label_topic: 'テーマ',
       order_label_product: '商品',
       order_label_name: '顧客名',
@@ -333,10 +333,10 @@
         nm_premium: '名付け・改名 · プレミアム（推薦名5案 — 59,000ウォン）'
       },
       demo: {
-        price: '2027年 新年運勢は ライト 9,900ウォン（10〜12ページ）・スタンダード 24,900ウォン（24〜25ページ）・プレミアム 49,000ウォン（35〜40ページ）です。\n相性鑑定は 18〜20ページ 15,000ウォン、金運・転職・事業・引っ越し運と学業・大学進学運は各 10〜12ページ 9,900ウォン、名付け・改名（良い名前づくり）は デラックス（推薦名2案）10〜12ページ 29,000ウォン・プレミアム（推薦名5案）16〜20ページ 59,000ウォンです。\nご依頼書をお送りいただければ、通常1〜2日でPDF鑑定書をお届けします。',
+        price: '2027年 新年運勢は ライト 9,900ウォン（10〜12ページ）・スタンダード 24,900ウォン（24〜25ページ）・プレミアム 49,000ウォン（35〜40ページ）です。\n相性鑑定は 18〜20ページ 15,000ウォン、金運・転職・事業・引っ越し運と学業・大学進学運は各 10〜12ページ 9,900ウォン、名付け・改名（良い名前づくり）は デラックス（推薦名2案）10〜12ページ 29,000ウォン・プレミアム（推薦名5案）16〜20ページ 59,000ウォンです。\nご依頼書をお送りいただければ、ライトは12時間・その他は1日以内にPDF鑑定書をお届けします。',
         birth: 'はい、まだ作成前でしたら生年月日と出生時刻をすぐに修正できます。\nご依頼のお名前と変更内容をお書きください。確認のうえ対応いたします。',
         followup: '鑑定書をお受け取りになった後、ご不明な点をこちらにお書きください。確認してご返信いたします。\nご質問の内容と鑑定書のお名前を添えていただくと、より早く確認できます。',
-        pay: '韓国国内は全北銀行 1021031370297（名義：イ・ソクミン）へお振込みください。海外のお客様は PayPal（jieumdang@gmail.com）をご利用ください。\n入金確認後、作成を開始いたします。',
+        pay: '韓国国内は全北銀行 1021031370297（名義：イ・ソクミン）へお振込みください。海外のお客様は PayPal（https://www.paypal.me/jieumdang）をご利用ください。\nサイトでのカード・かんたん決済は準備中で、Kmongでもご決済いただけます（https://kmong.com/gig/921398）。\n入金確認後、作成を開始いたします。',
         fallback: '確認のうえご返信いたします。メールを残していただくと、ご返信をメールでもお送りします。'
       }
     },
@@ -443,7 +443,7 @@
       order_err_agree: 'Please agree to the privacy terms.',
       order_err_send: 'Could not send. Please try again in a moment, or email jieumdang@gmail.com.',
       order_ok_head: '[Order received]',
-      order_ok_pay: 'Your order is in! Once you transfer to the account below, we confirm and start on your reading.\n· Jeonbuk Bank 1021031370297 (holder: Seokmin Lee)\n· From abroad, use PayPal: https://www.paypal.me/jieumdang\nUsing the customer name as the sender helps us confirm faster. Your PDF arrives by email within 1–2 business days after payment is confirmed.',
+      order_ok_pay: 'Your order is in! Once you transfer to the account below, we confirm and start on your reading.\n· Jeonbuk Bank 1021031370297 (holder: Seokmin Lee)\n· From abroad, use PayPal: https://www.paypal.me/jieumdang\nUsing the customer name as the sender helps us confirm faster. Your PDF arrives by email within 12 hours for Lite and 1 day for others after payment is confirmed.',
       order_label_topic: 'Topic',
       order_label_product: 'Product',
       order_label_name: 'Customer name',
@@ -478,10 +478,10 @@
         nm_premium: 'Naming & Rename · Premium (5 name options — ₩59,000)'
       },
       demo: {
-        price: 'The 2027 New Year reading is Lite ₩9,900 (10–12 pages), Standard ₩24,900 (24–25 pages) and Premium ₩49,000 (35–40 pages).\nThe two-person relationship reading is ₩15,000 (18–20 pages), Wealth·Move & Study·Admission are ₩9,900 each (10–12 pages), and Naming & Rename (good name) is Deluxe (2 name options) ₩29,000 (10–12 pages) or Premium (5 name options) ₩59,000 (16–20 pages).\nOnce you send the request form, your PDF reading usually arrives within 1–2 days.',
+        price: 'The 2027 New Year reading is Lite ₩9,900 (10–12 pages), Standard ₩24,900 (24–25 pages) and Premium ₩49,000 (35–40 pages).\nThe two-person relationship reading is ₩15,000 (18–20 pages), Wealth·Move & Study·Admission are ₩9,900 each (10–12 pages), and Naming & Rename (good name) is Deluxe (2 name options) ₩29,000 (10–12 pages) or Premium (5 name options) ₩59,000 (16–20 pages).\nOnce you send the request form, your PDF reading arrives within 12 hours for Lite and 1 day for others.',
         birth: "Yes — as long as work hasn't started, we can correct your birth date and time right away.\nLeave the name on the request and what should change, and we'll fix it after checking.",
         followup: "After you receive your reading, leave any follow-up question here and we'll check and answer it.\nAdding the reading name and your question helps us reply faster.",
-        pay: 'In Korea, please transfer to Jeonbuk Bank 1021031370297 (holder: Seokmin Lee). From abroad, use PayPal (jieumdang@gmail.com).\nWe start once the payment is confirmed.',
+        pay: 'In Korea, please transfer to Jeonbuk Bank 1021031370297 (holder: Seokmin Lee). From abroad, use PayPal (https://www.paypal.me/jieumdang).\nCard and quick payment on this site are coming soon; you can also pay on Kmong (https://kmong.com/gig/921398).\nWe start once the payment is confirmed.',
         fallback: "We'll check and get back to you. If you leave your email, we can also send the reply by mail."
       }
     }
