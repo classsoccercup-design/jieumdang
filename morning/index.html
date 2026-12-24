@@ -104,14 +104,6 @@
         </div>
       </div>
 
-      <div class="field field--voice">
-        <span class="field__label" id="l-setup-voice">음성 안내 목소리 <span class="field__opt">브리핑을 읽어 줄 목소리</span></span>
-        <div class="seg seg--sm" role="radiogroup" aria-labelledby="l-setup-voice">
-          <label class="seg__opt"><input type="radio" name="setupVoiceGender" value="female" checked><span>👩 여성</span></label>
-          <label class="seg__opt"><input type="radio" name="setupVoiceGender" value="male"><span>👨 남성</span></label>
-        </div>
-      </div>
-
       <p id="form-error" class="form-error" role="alert" hidden></p>
 
       <button type="submit" class="btn btn--primary btn--submit" id="btn-submit">
@@ -126,38 +118,21 @@
   <!-- ============================== 2. 오늘의 아침 브리핑 ============================== -->
   <div id="view-briefing" class="view view-briefing wrap-brief" hidden>
     <header class="topbar">
-      <div class="topbar__row">
-        <div class="topbar__brand">
-          <img class="topbar__mark" src="./assets/mark-emblem.svg" alt="" width="30" height="30">
-          <span class="topbar__title">지음당</span>
-          <span class="topbar__sep" aria-hidden="true">·</span>
-          <span class="topbar__sub">아침 브리핑</span>
-        </div>
-        <div class="topbar__right">
-          <span class="topbar__who" id="topbar-who">오늘의 브리핑</span>
-          <button type="button" class="iconbtn" id="btn-settings" aria-label="내 정보 수정" title="내 정보 수정">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3.1"></circle>
-              <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h0a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h0a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v0a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"></path>
-            </svg>
-          </button>
-        </div>
+      <div class="topbar__brand">
+        <img class="topbar__mark" src="./assets/mark-emblem.svg" alt="" width="30" height="30">
+        <span class="topbar__title">지음당</span>
+        <span class="topbar__sep" aria-hidden="true">·</span>
+        <span class="topbar__sub">아침 브리핑</span>
       </div>
-
-      <!-- 🎙 음성 안내 액션 바 (오늘 브리핑 듣기 · 여자/남자 목소리 선택) -->
-      <div class="voice-bar" id="voice-bar" role="group" aria-label="음성 안내">
-        <button type="button" class="voice-play" id="btn-voice-briefing" aria-pressed="false">
-          <span class="voice-play__ico" id="voice-briefing-ico" aria-hidden="true">🔊</span>
-          <span class="voice-play__label" id="voice-briefing-label">오늘 브리핑 듣기</span>
-          <span class="voice-eq" id="voice-briefing-eq" aria-hidden="true" hidden><i></i><i></i><i></i></span>
-          <span class="voice-play__time" id="voice-briefing-time" hidden>0:00</span>
+      <div class="topbar__right">
+        <span class="topbar__who" id="topbar-who">오늘의 브리핑</span>
+        <button type="button" class="iconbtn" id="btn-settings" aria-label="내 정보 수정" title="내 정보 수정">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.1"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h0a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h0a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v0a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"></path>
+          </svg>
         </button>
-        <div class="voice-gender" role="radiogroup" aria-label="목소리 선택">
-          <label class="voice-chip"><input type="radio" name="voiceGender" value="female" checked><span>👩 여자 목소리</span></label>
-          <label class="voice-chip"><input type="radio" name="voiceGender" value="male"><span>👨 남자 목소리</span></label>
-        </div>
-        <div class="voice-progress" id="voice-progress" aria-hidden="true"><span class="voice-progress__bar" id="voice-progress-bar"></span></div>
       </div>
     </header>
 
@@ -221,7 +196,7 @@
             <div class="notify-row__time">
               <span class="notify-row__cap">✨ 오늘의 길시 응원</span>
               <strong id="lucky-time">오후 3~5시</strong>
-              <span class="notify-row__sub-line"><span class="notify-row__sub" id="lucky-sub">신시(申時) · 15:00~17:00</span><span class="notify-row__sub notify-row__voice" id="lucky-voice-hint">👩 여자 목소리</span></span>
+              <span class="notify-row__sub" id="lucky-sub">신시(申時) · 15:00~17:00</span>
             </div>
             <label class="switch" for="lucky-toggle">
               <input type="checkbox" id="lucky-toggle" checked>
@@ -232,8 +207,7 @@
           <div class="notify-actions">
             <button type="button" class="btn btn--soft" id="btn-push-test">🔔 알림 테스트</button>
             <button type="button" class="btn btn--soft btn--mint" id="btn-lucky-test">✨ 길시 응원 테스트</button>
-            <button type="button" class="btn btn--soft btn--mint" id="btn-voice-lucky" aria-pressed="false">🔊 길시 음성 듣기</button>
-            <button type="button" class="btn btn--soft" id="btn-install">📲 홈 화면에 추가</button>
+            <button type="button" class="btn btn--soft btn--wide" id="btn-install">📲 홈 화면에 추가</button>
           </div>
           <p class="notify-note" id="notify-note">알림을 켜면 매일 설정한 시간에 오늘의 한 줄과 꼭 할 일을, 오늘의 행운 시간이 시작될 때 <b>길시 응원</b>을 <b>실제 푸시</b>로 보내 드려요. 알림 권한을 허용해야 도착해요.</p>
         </section>
@@ -293,16 +267,6 @@
       <button type="button" class="btn btn--primary" id="btn-install-prompt" hidden>지금 설치하기</button>
       <button type="button" class="btn btn--ghost" data-close>닫기</button>
     </div>
-  </div>
-
-  <!-- 🔔 푸시 알림 클릭(?autoplay=)으로 왔는데 브라우저가 자동 재생을 막았을 때 뜨는 원터치 재생 배너 -->
-  <div id="voice-autoplay" class="voice-autoplay" role="status" aria-live="polite" hidden>
-    <div class="voice-autoplay__txt">
-      <b id="voice-autoplay-title">🔊 오늘의 브리핑 음성이 준비됐어요</b>
-      <span id="voice-autoplay-desc">탭 한 번으로 오늘 브리핑을 들어 보세요</span>
-    </div>
-    <button type="button" class="btn voice-autoplay__btn" id="btn-voice-autoplay">▶ 듣기</button>
-    <button type="button" class="voice-autoplay__close" id="btn-voice-autoplay-close" aria-label="닫기">✕</button>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

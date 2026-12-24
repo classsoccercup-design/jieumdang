@@ -15,13 +15,6 @@ import {
   DEFAULT_PUSH_TIME,
   STORAGE_KEY,
 } from './briefing.js'
-import {
-  buildBriefingSpeech,
-  buildLuckySpeech,
-  createVoiceController,
-  normalizeVoiceGender,
-  voiceGenderInfo,
-} from './voice.js'
 
 const PUSH_RECORD_KEY = 'jieumdang_morning_push_v1'
 const PUSH_API = '/api/morning'
@@ -73,7 +66,6 @@ const el = {
   luckyRow: $('#lucky-row'),
   luckyTime: $('#lucky-time'),
   luckySub: $('#lucky-sub'),
-  luckyVoiceHint: $('#lucky-voice-hint'),
   luckyToggle: $('#lucky-toggle'),
   luckyState: $('#lucky-state'),
   btnLuckyTest: $('#btn-lucky-test'),
@@ -85,23 +77,6 @@ const el = {
   pushSub: $('#push-banner-sub'),
   pushTime: $('#push-banner-time'),
   pushWhen: $('#push-banner-when'),
-
-  // 🎙 음성 안내 (Web Speech API)
-  voiceBar: $('#voice-bar'),
-  btnVoiceBriefing: $('#btn-voice-briefing'),
-  voiceBriefingIco: $('#voice-briefing-ico'),
-  voiceBriefingLabel: $('#voice-briefing-label'),
-  voiceBriefingEq: $('#voice-briefing-eq'),
-  voiceBriefingTime: $('#voice-briefing-time'),
-  voiceProgressBar: $('#voice-progress-bar'),
-  voiceGenderInputs: $$('input[name="voiceGender"]'),
-  setupVoiceInputs: $$('input[name="setupVoiceGender"]'),
-  btnVoiceLucky: $('#btn-voice-lucky'),
-  voiceAutoplay: $('#voice-autoplay'),
-  voiceAutoplayTitle: $('#voice-autoplay-title'),
-  voiceAutoplayDesc: $('#voice-autoplay-desc'),
-  btnVoiceAutoplay: $('#btn-voice-autoplay'),
-  btnVoiceAutoplayClose: $('#btn-voice-autoplay-close'),
 
   sheet: $('#sheet-install'),
   btnInstallPrompt: $('#btn-install-prompt'),
@@ -120,8 +95,6 @@ const state = {
     vapidKey: null,
     lastError: null,
   },
-  voice: null,
-  pendingAutoplay: null,
 }
 
 /* ---------------------------------------------------------------- 실서버 Web Push 구독 */
@@ -359,7 +332,6 @@ function normalizeProfile(p) {
     pushTime: /^\d{2}:\d{2}$/.test(p.pushTime || '') ? p.pushTime : DEFAULT_PUSH_TIME,
     pushEnabled: p.pushEnabled !== false,
     luckyPushEnabled: p.luckyPushEnabled !== false,
-    voiceGender: p.voiceGender === 'male' ? 'male' : 'female',
   }
 }
 
@@ -450,8 +422,6 @@ function fillForm(profile) {
   el.leapRow.hidden = !profile.isLunar
   el.hour.value = profile.hour === null ? '' : String(profile.hour)
   renderTimeChips(profile.pushTime)
-  const setupVoice = el.form.querySelector(`input[name="setupVoiceGender"][value="${normalizeVoiceGender(profile.voiceGender)}"]`)
-  if (setupVoice) setupVoice.checked = true
   hideError()
 }
 
@@ -470,7 +440,6 @@ function resetForm() {
 function gatherForm() {
   const gender = el.form.querySelector('input[name="gender"]:checked')?.value === 'female' ? 'female' : 'male'
   const isLunar = el.form.querySelector('input[name="calendar"]:checked')?.value === 'lunar'
-  const voiceGender = el.form.querySelector('input[name="setupVoiceGender"]:checked')?.value === 'male' ? 'male' : 'female'
   const checkedChip = el.timeChips.querySelector('input[name="push"]:checked')
   let pushTime = checkedChip ? checkedChip.value : el.timeCustom.value
   if (!/^\d{2}:\d{2}$/.test(pushTime || '')) pushTime = DEFAULT_PUSH_TIME
@@ -487,7 +456,6 @@ function gatherForm() {
     pushTime,
     pushEnabled: state.profile?.pushEnabled !== false,
     luckyPushEnabled: state.profile?.luckyPushEnabled !== false,
-    voiceGender,
   })
 }
 
@@ -506,7 +474,6 @@ function showSetupView() {
   el.briefing.hidden = true
   el.btnEditCancel.hidden = !state.profile
   el.btnSubmitLabel.textContent = state.editing ? '저장하고 브리핑 보기' : '내 아침 브리핑 만들기'
-  if (state.voice) state.voice.stop()
   window.scrollTo(0, 0)
 }
 
@@ -579,19 +546,11 @@ function renderBriefing(briefing) {
   // ✨ 오늘의 길시(운 좋은 시간) 응원 알림
   const lh = briefing.luckyHour
   el.luckyTime.textContent = lh.short
-  renderLuckySub()
+  el.luckySub.textContent = `${lh.label} · ${lh.range}`
   const luckyOn = state.profile.luckyPushEnabled !== false
   el.luckyToggle.checked = luckyOn
   el.luckyState.textContent = luckyOn ? '길시 알림 켜짐' : '길시 알림 꺼짐'
   el.luckyRow.classList.toggle('is-off', !luckyOn)
-
-  // 🎙 음성 안내 — 읽어 줄 문장 준비 + 목소리 칩 동기화
-  if (state.voice) {
-    state.voice.stop()
-    state.voice.setGender(normalizeVoiceGender(state.profile?.voiceGender))
-  }
-  syncVoiceGenderUi()
-  refreshVoiceTexts()
   syncNotifyNote()
 }
 
@@ -700,128 +659,6 @@ async function triggerInstall() {
   closeInstallSheet()
 }
 
-/* ---------------------------------------------------------------- 음성 안내 (Web Speech API · 0원 TTS) */
-function fmtTime(seconds) {
-  const total = Math.max(0, Math.floor(seconds || 0))
-  const m = Math.floor(total / 60)
-  const r = total % 60
-  return `${m}:${String(r).padStart(2, '0')}`
-}
-
-function currentVoiceInfo() {
-  return voiceGenderInfo(state.profile?.voiceGender)
-}
-
-function renderLuckySub() {
-  const lh = state.briefing?.luckyHour
-  if (!lh) return
-  el.luckySub.textContent = `${lh.label} · ${lh.range}`
-  const info = currentVoiceInfo()
-  el.luckyVoiceHint.textContent = `${info.emoji} ${info.label}`
-}
-
-function syncVoiceGenderUi() {
-  const gender = normalizeVoiceGender(state.profile?.voiceGender)
-  el.voiceGenderInputs.forEach((input) => {
-    input.checked = input.value === gender
-  })
-  el.setupVoiceInputs.forEach((input) => {
-    input.checked = input.value === gender
-  })
-}
-
-function voiceTextFor(kind) {
-  if (!state.briefing) return ''
-  return kind === 'lucky'
-    ? buildLuckySpeech(state.briefing)
-    : buildBriefingSpeech(state.briefing, state.profile?.nickname || '')
-}
-
-function refreshVoiceTexts() {
-  if (!state.briefing) return
-  // 검증 스크립트·디버깅용 (화면에는 영향 없음)
-  window.__MS_VOICE_TEXTS__ = {
-    morning: voiceTextFor('morning'),
-    lucky: voiceTextFor('lucky'),
-  }
-}
-
-function renderVoice(snapshot) {
-  window.__MS_VOICE__ = snapshot
-  const playing = snapshot.status === 'playing'
-  const kind = snapshot.kind
-  const briefPlaying = playing && kind === 'morning'
-  const luckyPlaying = playing && kind === 'lucky'
-  const root = document.documentElement
-  if (playing) {
-    root.dataset.voiceState = 'playing'
-    root.dataset.voiceKind = kind || ''
-  } else {
-    root.dataset.voiceState = 'idle'
-    delete root.dataset.voiceKind
-  }
-  el.voiceBar.dataset.state = playing ? 'playing' : 'idle'
-  el.voiceBar.dataset.kind = playing ? kind || '' : ''
-
-  el.btnVoiceBriefing.classList.toggle('is-playing', briefPlaying)
-  el.btnVoiceBriefing.setAttribute('aria-pressed', briefPlaying ? 'true' : 'false')
-  el.voiceBriefingIco.textContent = briefPlaying ? '⏹' : '🔊'
-  el.voiceBriefingLabel.textContent = briefPlaying ? '멈추기' : '오늘 브리핑 듣기'
-  el.voiceBriefingEq.hidden = !briefPlaying
-  el.voiceBriefingTime.hidden = !briefPlaying
-  if (briefPlaying) {
-    el.voiceBriefingTime.textContent = `${fmtTime(snapshot.elapsed)} / ${fmtTime(snapshot.duration)}`
-  }
-
-  el.btnVoiceLucky.classList.toggle('is-playing', luckyPlaying)
-  el.btnVoiceLucky.setAttribute('aria-pressed', luckyPlaying ? 'true' : 'false')
-  el.btnVoiceLucky.textContent = luckyPlaying ? `⏹ 멈추기 · ${fmtTime(snapshot.elapsed)}` : '🔊 길시 음성 듣기'
-
-  el.voiceProgressBar.style.width = `${playing ? Math.max(0, Math.min(100, Math.round(snapshot.progress * 100))) : 0}%`
-}
-
-function startVoice(kind, opts = {}) {
-  if (!state.voice || !state.briefing || !state.profile) return false
-  const gender = normalizeVoiceGender(state.profile.voiceGender)
-  return state.voice.start(kind, voiceTextFor(kind), gender, opts)
-}
-
-function toggleVoice(kind) {
-  if (!state.voice || !state.briefing || !state.profile) return
-  const current = state.voice.getState()
-  if (current.status === 'playing' && current.kind === kind) {
-    state.voice.stop()
-    return
-  }
-  startVoice(kind)
-}
-
-function hideAutoplayBanner() {
-  el.voiceAutoplay.hidden = true
-}
-
-function showAutoplayBanner(kind) {
-  state.pendingAutoplay = kind
-  el.voiceAutoplayTitle.textContent = kind === 'lucky' ? '✨ 길시 응원 음성이 준비됐어요' : '🔊 오늘의 브리핑 음성이 준비됐어요'
-  el.voiceAutoplayDesc.textContent = kind === 'lucky' ? '탭 한 번으로 길시 응원을 들어 보세요' : '탭 한 번으로 오늘 브리핑을 들어 보세요'
-  el.voiceAutoplay.hidden = false
-}
-
-function tryAutoplay() {
-  const kind = state.pendingAutoplay
-  if (!kind || !state.briefing || !state.profile) return
-  state.pendingAutoplay = null
-  hideAutoplayBanner()
-  startVoice(kind, { autoplay: true })
-}
-
-function startPendingFromBanner() {
-  const kind = state.pendingAutoplay
-  state.pendingAutoplay = null
-  hideAutoplayBanner()
-  if (kind) startVoice(kind)
-}
-
 /* ---------------------------------------------------------------- 이벤트 연결 */
 function bindEvents() {
   // 양력 · 음력 전환 → 윤달 체크 표시
@@ -866,7 +703,6 @@ function bindEvents() {
     if (wasEditing) showToast('저장했어요 — 오늘 브리핑을 다시 만들었어요')
     // 이미 푸시 구독 중이면 바뀐 시간·사주 파생값을 서버에 동기화
     if (loadPushRecord()) syncPushIfSubscribed().catch(() => {})
-    if (state.pendingAutoplay) setTimeout(tryAutoplay, 350)
   })
 
   el.btnEditCancel.addEventListener('click', () => {
@@ -884,29 +720,6 @@ function bindEvents() {
 
   el.btnPushTest.addEventListener('click', () => { handlePushTest('morning') })
   el.btnLuckyTest.addEventListener('click', () => { handlePushTest('lucky') })
-
-  // 🎙 음성 안내
-  el.btnVoiceBriefing.addEventListener('click', () => toggleVoice('morning'))
-  el.btnVoiceLucky.addEventListener('click', () => toggleVoice('lucky'))
-  el.voiceGenderInputs.forEach((input) => {
-    input.addEventListener('change', () => {
-      if (!input.checked || !state.profile) return
-      const gender = normalizeVoiceGender(input.value)
-      if (state.profile.voiceGender === gender) return
-      state.profile.voiceGender = gender
-      saveProfile(state.profile)
-      syncVoiceGenderUi()
-      renderLuckySub()
-      if (state.voice) state.voice.setGender(gender)
-      const info = voiceGenderInfo(gender)
-      showToast(`${info.emoji} ${info.label}로 바꿨어요`)
-    })
-  })
-  el.btnVoiceAutoplay.addEventListener('click', startPendingFromBanner)
-  el.btnVoiceAutoplayClose.addEventListener('click', () => {
-    state.pendingAutoplay = null
-    hideAutoplayBanner()
-  })
 
   el.notifyToggle.addEventListener('change', async () => {
     const on = el.notifyToggle.checked
@@ -995,20 +808,8 @@ function registerServiceWorker() {
 function boot() {
   populateSelects()
   renderTimeChips(DEFAULT_PUSH_TIME)
-  state.voice = createVoiceController({ onChange: renderVoice, onBlocked: showAutoplayBanner })
-  renderVoice(state.voice.getState())
-  window.__MS_VOICE_API__ = {
-    start: (kind = 'morning', opts = {}) => startVoice(kind, opts),
-    stop: () => state.voice.stop(),
-    toggle: toggleVoice,
-    getState: () => state.voice.getState(),
-  }
   bindEvents()
   registerServiceWorker()
-
-  // 푸시 알림 클릭 진입 시나리오: ?autoplay=morning | ?autoplay=lucky
-  const auto = new URLSearchParams(location.search).get('autoplay')
-  if (auto === 'morning' || auto === 'lucky') state.pendingAutoplay = auto
 
   const saved = loadProfile()
   if (saved) {
@@ -1017,7 +818,6 @@ function boot() {
       state.profile = saved
       renderBriefing(briefing)
       showBriefingView()
-      if (state.pendingAutoplay) setTimeout(tryAutoplay, 400)
       return
     } catch {
       /* 저장된 생년월일이 잘못됐으면 셋업부터 다시. */
