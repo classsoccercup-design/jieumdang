@@ -7,7 +7,7 @@
  *  - notificationclick: 이미 열린 탭이 있으면 포커스, 없으면 ./ 열기
  *  - push payload에는 아침 브리핑(tag: jieumdang-morning-*)과 길시 응원(tag: jieumdang-lucky-*)이 옴
  */
-const VERSION = 'jieumdang-morning-v6'
+const VERSION = 'jieumdang-morning-v7'
 
 const APP_SHELL = [
   '/morning/',
