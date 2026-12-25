@@ -578,7 +578,7 @@ function showPushPreview(kind = 'morning') {
   const payload = lucky ? cheerPayload(briefing) : pushPayload(briefing)
   const lh = briefing.luckyHour
   el.pushBanner.classList.toggle('push-banner--lucky', lucky)
-  el.pushTitle.textContent = lucky ? '✨ 오늘의 길시 응원 알림' : '오늘의 아침 브리핑'
+  el.pushTitle.textContent = payload.title
   el.pushBody.textContent = payload.body
   el.pushSub.textContent = payload.sub
   el.pushTime.textContent = lucky ? payload.time : briefing.pushTime

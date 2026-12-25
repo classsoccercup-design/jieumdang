@@ -7,7 +7,7 @@
  *  - notificationclick: 이미 열린 탭이 있으면 포커스, 없으면 ./ 열기
  *  - push payload에는 아침 브리핑(tag: jieumdang-morning-*)과 길시 응원(tag: jieumdang-lucky-*)이 옴
  */
-const VERSION = 'jieumdang-morning-v7'
+const VERSION = 'jieumdang-morning-v8'
 
 const APP_SHELL = [
   '/morning/',
@@ -93,7 +93,7 @@ self.addEventListener('push', (event) => {
   }
   const title = data.title || '지음당 아침 브리핑'
   const options = {
-    body: data.body || '오늘의 아침 브리핑이 도착했어요.',
+    body: data.body || '오늘의 아침 브리핑입니다.',
     icon: abs('./assets/icons/icon-192.png'),
     badge: abs('./assets/icons/icon-192.png'),
     tag: data.tag || 'jieumdang-morning',

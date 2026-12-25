@@ -71,13 +71,17 @@ const ELEMENT_INFO = {
   },
 }
 
-/** 길시(용신 오행의 시진) 응원 한마디 — 오행이 이끄는 일의 종류에 맞춘 문장 */
-const LUCKY_CHEER = {
-  목: '미뤄 둔 시작·기획, 지금 자신 있게 꺼내 보세요.',
-  화: '보여 주고 싶은 연락·발표, 지금 자신 있게 꺼내 보세요.',
-  토: '정리하고 다져 둘 일, 지금 자신 있게 움직여 보세요.',
-  금: '미뤄 둔 연락·결정, 지금 자신 있게 움직여 보세요.',
-  수: '정리해 둘 생각·공부, 지금 차분히 마무리해 보세요.',
+/**
+ * 길시(용신 오행의 시진) 푸시 본문 한 줄 — 오행이 이끄는 일의 종류에 맞춘 담백한 안내문.
+ * 안드로이드 Chrome 온디바이스 스팸 알림 탐지가 광고·홍보 문구로 오탐하지 않도록
+ * 느낌표·이모지·명령형('~하세요')·과장 표현 없이 사실만 적습니다.
+ */
+const LUCKY_NOTE = {
+  목: '미뤄 둔 시작이나 기획을 꺼내 보기 무난한 시간대입니다.',
+  화: '연락이나 발표처럼 사람들 앞에서 보여 주는 일을 하기에 무난한 시간대입니다.',
+  토: '정리하고 다져 둘 일을 하기에 무난한 시간대입니다.',
+  금: '미뤄 둔 연락이나 결정을 정리하기에 무난한 시간대입니다.',
+  수: '생각 정리나 공부를 마무리하기에 무난한 시간대입니다.',
 }
 
 const TEN_GOD_HANJA = {
@@ -90,6 +94,7 @@ const TEN_GOD_TEXT = {
   비견: {
     tag: '나와 같은 기운',
     headline: '나와 같은 기운이 둘이 되는 날 — 내 페이스대로 밀어붙여도 좋아요.',
+    pushLine: '나와 같은 기운이 겹치는 날로, 평소 페이스대로 일정을 진행하기 좋습니다.',
     meet: '나와 비슷한 처지의 동료·친구와 점심을 함께하세요. 서로 정보가 오가요.',
     work: '미뤄 둔 내 일을 끝까지 밀어붙이거나, 새로 시작하는 일에 첫 삽을 뜨기 좋아요.',
     care: '내 고집만 앞세우면 사소한 다툼이 되기 쉬워요. 말은 한 번 더 듣고 하세요.',
@@ -97,6 +102,7 @@ const TEN_GOD_TEXT = {
   겁재: {
     tag: '경쟁과 지출',
     headline: '경쟁과 지출이 스치는 날 — 돈과 약속은 한 번 더 확인하세요.',
+    pushLine: '경쟁과 지출이 겹치기 쉬운 날로, 돈과 약속은 한 번 더 확인하는 편이 좋습니다.',
     meet: '선배·동료처럼 나를 자극하는 사람과 만나 보세요. 단, 돈 이야기는 빼고요.',
     work: '혼자 결정하지 말고, 구독·고정비·지출 내역을 점검하는 데 쓰세요.',
     care: '동업·공동 지출·빌려주는 이야기는 오늘 넘기세요. 손해 보기 쉬워요.',
@@ -104,6 +110,7 @@ const TEN_GOD_TEXT = {
   식신: {
     tag: '먹고 나누는 기운',
     headline: '먹고 나누는 기운이 트이는 날 — 좋아하는 것을 베풀기 좋아요.',
+    pushLine: '먹고 나누는 기운이 있는 날로, 좋아하는 것을 함께 나누기 좋은 날입니다.',
     meet: '오랜만에 보고 싶던 사람에게 먼저 연락해 보세요. 밥 한 끼가 인연을 살려요.',
     work: '글·작업·요리처럼 만들고 표현하는 일에 손을 대면 술술 풀려요.',
     care: '먹고 마시는 데 지나치게 기울면 몸이 무거워요. 과식·과음만 조심하세요.',
@@ -111,6 +118,7 @@ const TEN_GOD_TEXT = {
   상관: {
     tag: '표현과 변화',
     headline: '표현이 살아나는 날 — 아이디어는 내되, 말끝만 부드럽게요.',
+    pushLine: '표현이 살아나는 날로, 아이디어를 내되 말투는 조금 부드럽게 하는 편이 좋습니다.',
     meet: '후배·동생처럼 내가 가르쳐 줄 수 있는 사람을 만나 보세요. 말이 잘 통해요.',
     work: '새 기획안·발표·콘텐츠 작업처럼 내 생각을 밖으로 꺼내기 좋아요.',
     care: '윗사람·고객에게 날카로운 한마디가 나가기 쉬워요. 보내기 전 한 번 읽으세요.',
@@ -118,6 +126,7 @@ const TEN_GOD_TEXT = {
   편재: {
     tag: '넓어지는 바깥 기운',
     headline: '바깥 기운이 넓게 들어오는 날 — 사람과 기회를 만나 보세요.',
+    pushLine: '바깥 기운이 넓어지는 날로, 평소 잘 만나지 않던 사람과도 소식이 오갈 수 있습니다.',
     meet: '업계·모임처럼 평소 잘 안 보던 사람을 만나 보세요. 예상 밖의 소식이 와요.',
     work: '외근·영업·거래처 연락처럼 움직이며 판을 넓히는 일에 좋아요.',
     care: '한탕·충동 결제·도박성 제안은 오늘의 기운을 거꾸로 써요. 넘기세요.',
@@ -125,6 +134,7 @@ const TEN_GOD_TEXT = {
   정재: {
     tag: '차곡차곡 쌓이는 기운',
     headline: '차곡차곡 쌓이는 날 — 수입·계약·저축을 정리하기 좋아요.',
+    pushLine: '차곡차곡 쌓이는 날로, 수입·계약·저축을 정리하기 좋습니다.',
     meet: '오래 믿고 지내는 거래처·가족과 식사하며 안정적인 이야기를 나누세요.',
     work: '급여·고정비·적금을 점검하고, 계약서·견적서를 정리하기 좋아요.',
     care: '쉽게 돈이 된다는 말에 기대지 말고, 지출은 한 번 더 따져 보세요.',
@@ -132,6 +142,7 @@ const TEN_GOD_TEXT = {
   편관: {
     tag: '압박과 도전',
     headline: '압박과 도전이 들어오는 날 — 한 가지에 집중하면 풀려요.',
+    pushLine: '압박과 도전이 들어오기 쉬운 날로, 한 가지에 집중하면 풀리기 쉽습니다.',
     meet: '나보다 강한 상대·선배와 만나 자극을 받아 보세요. 배울 게 있어요.',
     work: '우선순위를 딱 하나만 잡고, 시간을 정해 끝내는 방식이 잘 맞아요.',
     care: '무리한 일정·과속·감정적인 대응은 피하세요. 일단 숨 고르고 답하세요.',
@@ -139,6 +150,7 @@ const TEN_GOD_TEXT = {
   정관: {
     tag: '규칙과 약속',
     headline: '규칙과 약속이 빛나는 날 — 공적인 일에 좋아요.',
+    pushLine: '규칙과 약속이 중요한 날로, 공적인 일을 처리하기 좋습니다.',
     meet: '윗사람·담당자·선생님처럼 공적인 관계를 만나기 좋아요. 품격 있게요.',
     work: '면접·발표·서류 제출·계약처럼 격식 있는 일을 오늘 처리하세요.',
     care: '지각·서류 누락·약속 변경은 감점이 돼요. 일정을 미리 확인하세요.',
@@ -146,6 +158,7 @@ const TEN_GOD_TEXT = {
   편인: {
     tag: '뜻밖의 정보',
     headline: '뜻밖의 정보가 스치는 날 — 공부와 계획 정리에 좋아요.',
+    pushLine: '뜻밖의 정보가 스치는 날로, 공부와 계획 정리에 좋습니다.',
     meet: '전문가·멘토처럼 새로운 시각을 가진 사람과 대화해 보세요.',
     work: '혼자만의 시간을 내어 공부·자료 정리·기획에 집중하기 좋아요.',
     care: '생각이 꼬리에 꼬리를 물면 밤이 깊어져요. 고민은 시간을 정해 두세요.',
@@ -153,6 +166,7 @@ const TEN_GOD_TEXT = {
   정인: {
     tag: '도움과 배움',
     headline: '도움과 배움이 따르는 날 — 문서·학습에 좋아요.',
+    pushLine: '도움과 배움이 따르는 날로, 문서·학습에 좋습니다.',
     meet: '부모·스승·오래된 은인에게 안부 전화를 드려 보세요. 복이 오가요.',
     work: '자격증·강의·서류·신청처럼 배우고 적는 일을 처리하기 좋아요.',
     care: '남의 부탁을 다 떠안으면 지쳐요. 도움은 받되 선은 지키세요.',
@@ -231,15 +245,11 @@ export function luckyHourOf(yongsin) {
   }
 }
 
-/** 길시 응원 문구 본문 (닉네임이 있으면 '○○님'으로 부릅니다) */
+/** 길시 푸시 본문 (닉네임이 있으면 '○○님, '으로 시작하는 담백한 안내문) */
 export function cheerText(luckyHour, nickname) {
   const name = typeof nickname === 'string' ? nickname.trim() : ''
-  const line = LUCKY_CHEER[luckyHour.element] ?? LUCKY_CHEER.금
-  const who = name ? `${name}님의 오늘 최고 길시(${luckyHour.branch}시)` : `오늘 최고 길시(${luckyHour.branch}시, ${luckyHour.short})`
-  const when = name ? luckyHour.short : ''
-  return name
-    ? `✨ 지금 ${when}는 ${who}예요! ${line}`
-    : `✨ 지금은 ${who}예요! ${line}`
+  const line = LUCKY_NOTE[luckyHour.element] ?? LUCKY_NOTE.금
+  return `${name ? `${name}님, ` : ''}오늘 ${luckyHour.short}는 ${line}`
 }
 
 /** 셋업 화면의 '태어난 시' 선택지 25개 (모름 1 + 24시간) */
@@ -540,6 +550,7 @@ function computeBriefing(core, profile, date) {
     score,
     grade,
     headline: tg.headline,
+    pushLine: tg.pushLine,
     headlineTag: tg.tag,
     doList,
     avoidList,
@@ -569,24 +580,29 @@ function computeBriefing(core, profile, date) {
   }
 }
 
-/** 푸시 알림 문구 (브라우저 미리보기·실제 Web Push payload 공용) */
+/**
+ * 푸시 알림 문구 (브라우저 미리보기·실제 Web Push payload 공용).
+ * Chrome 온디바이스 스팸 탐지에 걸리지 않도록 이모지·느낌표·과장·명령형 없이
+ * 날짜·일진과 오늘의 흐름만 담백하게 안내합니다.
+ */
 export function pushPayload(briefing) {
+  const line = briefing.pushLine ?? (TEN_GOD_TEXT[briefing.today.stemTenGod] ?? TEN_GOD_TEXT.비견).pushLine
   return {
-    title: `지음당 아침 브리핑 · ${briefing.dateLabel.replace(/^\d{4}년 /, '')}`,
-    body: briefing.headline,
+    title: `지음당 · ${briefing.dateLabel.replace(/^\d{4}년 /, '')} 아침 브리핑`,
+    body: `오늘은 ${briefing.today.ganjiLabel}입니다. ${line}`,
     sub: `${briefing.today.ganjiLabel} · ${briefing.today.stemTenGod} 날 · 기운 ${briefing.score}(${briefing.grade.label})`,
     url: './',
     tag: `jieumdang-morning-${briefing.dateISO}`,
   }
 }
 
-/** 길시(운 좋은 시간) 응원 푸시 문구 — 슬롯 도달 시 발송, 브라우저 미리보기 공용 */
+/** 길시(용신 오행의 시진) 안내 푸시 문구 — 슬롯 도달 시 발송, 브라우저 미리보기 공용 */
 export function cheerPayload(briefing) {
   const lh = briefing.luckyHour
   return {
-    title: `오늘의 길시 응원 · ${lh.label}`,
+    title: `지음당 · 오늘 ${lh.start}~${lh.end} ${lh.branch}시 안내`,
     body: lh.cheer,
-    sub: `${briefing.today.ganjiLabel} · 용신 ${lh.element}의 시간 · ${lh.start} 시작`,
+    sub: `${briefing.today.ganjiLabel} · ${lh.label} ${lh.range}`,
     time: lh.start,
     url: './',
     tag: `jieumdang-lucky-${briefing.dateISO}`,
