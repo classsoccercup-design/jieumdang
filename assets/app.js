@@ -280,6 +280,7 @@
   var condMoney = document.getElementById('cond-money');
   var condStudy = document.getElementById('cond-study');
   var relSel = document.getElementById('f-rel');
+  var partnerNameInput = document.getElementById('f-partner-name');
   var partnerBirth = document.getElementById('f-partner-birth');
   var partnerLeapWrap = document.getElementById('f-partner-leap-wrap');
   var partnerLeapBox = document.getElementById('f-partner-leap');
@@ -714,6 +715,7 @@
     var resideActive = tid === 'money' && (purpose === '이사' || purpose === '종합') && !!(resideWrap && !resideWrap.hidden);
     var isLove = tid === 'love';
     var partner = {
+      name: isLove && partnerNameInput ? partnerNameInput.value.trim() : '',
       gender: isLove ? ((form.querySelector('input[name="partnerGender"]:checked') || {}).value || '') : '',
       birth: isLove && partnerBirth ? partnerBirth.value.trim() : '',
       calendar: isLove ? ((form.querySelector('input[name="partnerCal"]:checked') || {}).value || 'solar') : 'solar',
@@ -873,9 +875,10 @@
       if (d.relationship) payload['관계유형'] = d.relationship;
       var p = d.partner || {};
       var hasBirth = !!p.birth;
-      var hasAny = hasBirth || !!p.gender || (!!p.time && p.time !== 'unknown');
+      var hasAny = hasBirth || !!p.name || !!p.gender || (!!p.time && p.time !== 'unknown');
       payload['상대방정보여부'] = hasBirth ? '상대방 생년월일시 기재됨'
         : (hasAny ? '일부만 기재 (생년월일 미기재)' : '미기재 (모름 또는 비워 둠)');
+      if (p.name) payload['상대방이름'] = p.name;
       if (hasBirth) {
         payload['상대방성별'] = p.gender === 'male' ? '남성' : (p.gender === 'female' ? '여성' : '미선택');
         payload['상대방생년월일'] = p.birth;
@@ -926,11 +929,14 @@
       '궁금한 점: ' + (d.note || '(적지 않음)')
     ];
     if (d.relationship) lines.push('관계 유형: ' + d.relationship);
-    if (d.partner && d.partner.birth) {
-      if (d.partner.gender) lines.push('상대방 성별: ' + (d.partner.gender === 'male' ? '남성' : '여성'));
-      lines.push('상대방 생년월일: ' + d.partner.birth);
-      lines.push('상대방 양력 / 음력: ' + calLabel(d.partner.calendar, d.partner.leap));
-      lines.push('상대방 태어난 시간: ' + timeLabel(d.partner.time));
+    if (d.partner && (d.partner.name || d.partner.birth)) {
+      if (d.partner.name) lines.push('상대방 이름: ' + d.partner.name);
+      if (d.partner.birth) {
+        if (d.partner.gender) lines.push('상대방 성별: ' + (d.partner.gender === 'male' ? '남성' : '여성'));
+        lines.push('상대방 생년월일: ' + d.partner.birth);
+        lines.push('상대방 양력 / 음력: ' + calLabel(d.partner.calendar, d.partner.leap));
+        lines.push('상대방 태어난 시간: ' + timeLabel(d.partner.time));
+      }
     }
     if (d.purpose) lines.push('세부 목적: ' + d.purpose);
     if (d.company) lines.push('회사/상호명: ' + d.company);
@@ -1141,6 +1147,7 @@
         topic: input.topicId || '',
         gender: input.gender || '',
         partner: partnerSummary(input.partner),
+        partnerName: input.partner ? input.partner.name : '',
         partnerGender: input.partner ? input.partner.gender : '',
         partnerBirth: input.partner ? input.partner.birth : '',
         partnerCalendar: input.partner ? input.partner.calendar : '',

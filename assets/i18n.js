@@ -683,7 +683,6 @@ window.JIEUM_I18N = {
     "t3.name": "関係・二人の相性レポート",
     "t3.desc": "二人の命式を並べ、心地よい点とぶつかる点を読みます。恋人・配偶者はもちろん、友人、職場の上司・同僚、同性同士の相性と呼吸まで。",
     "t3.tag": "恋人・配偶者 · 友人 · 上司・同僚 · 同性",
-    "t3.price": "5,000ウォン · 15,000ウォン",
     "t4.name": "財運・転職・事業・引越し運",
     "t4.desc": "お金が漏れる場所と集まる時期、転職・起業のタイミングとリスク。会社・屋号を反映し、引越しで財運が良くなる方位と地域まで選びます。",
     "t4.tag": "金銭の流れ · 転職/起業のタイミング · 引越しの方位",
@@ -851,7 +850,6 @@ window.JIEUM_I18N = {
     "t3.name": "Relationship · two-person match",
     "t3.desc": "Two charts side by side: where you feel at ease and where you collide — partners, friends, bosses and colleagues, and same-sex pairs alike.",
     "t3.tag": "Partner · friend · boss/colleague · same-sex",
-    "t3.price": "KRW 5,000 · 15,000",
     "t4.name": "Wealth, career, business & moving",
     "t4.desc": "Where money leaks and when it gathers, the timing and risks of a job change or a venture. Your company name is reflected, and we pick the direction and region that favour wealth when you move.",
     "t4.tag": "Money flow · timing · moving direction",
@@ -1483,5 +1481,23 @@ window.JIEUM_I18N = {
     "q.a4": "Delivered as an A4 <b>PDF</b>. New Year: Lite 10–12 pages, Standard 24–25, Premium 35–40. Match: 18–20 pages. Wealth and Study: a one-page summary plus 9–11 pages (10–12 in total). Naming & rename: Deluxe 10–12 pages, Premium 16–20 pages. Every edition includes the summary and chart table, opens on a phone and prints.",
     "q.q9": "Can I order an adult rename? Does the report include the rename procedure?",
     "q.a9": "Yes — both Deluxe and Premium cover adult rename. The end of the report includes a <b>rename procedure and filing guide</b>: the application for permission at the competent family court, the basic documents, the rename report at the city/district office or community service center after permission, and follow-up changes such as resident registration and passport. Jieumdang names and explains the steps; we do not guarantee that permission will be granted or replace legal advice."
+  });
+})();
+
+/* ==========================================================================
+   2026-12-27 — 궁합 입력폼: 상대방 이름(partnerName) 칸 추가 번역
+   ========================================================================== */
+(function () {
+  var ja = window.JIEUM_I18N.ja;
+  var en = window.JIEUM_I18N.en;
+
+  Object.assign(ja, {
+    "cond.partnerName": "相手のお名前・呼び名",
+    "cond.partnerNamePh": "例）キム・ソヨン（レポートに記載する相手のお名前）"
+  });
+
+  Object.assign(en, {
+    "cond.partnerName": "Partner’s name / how you call them",
+    "cond.partnerNamePh": "e.g. Kim Seoyeon (the partner’s name for your report)"
   });
 })();
