@@ -18,11 +18,12 @@
 <meta property="og:description" content="2027 신년운세 · 관계·2인 궁합 · 재물·이직·사업·이사운 · 학업·대학 진학운 · 작명·개명. 절기 기준 만세력 원국 산출 + AI 초안 + 사람 검수.">
 <!-- seo:global:start (2026-12-22 해외 SEO: Korean Saju / 韓国 四柱推命 / K-culture) -->
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="keywords" content="사주 PDF, 사주 궁합, 2027 신년운세, 작명, 개명, Korean Saju, Korean Saju reading, Korean fortune telling, Four Pillars of Destiny, Four Pillars of Destiny 2027, Korean naming, Korean name, Korean compatibility, Gung-hap, K-culture, K-drama, K-pop, 韓国 四柱推命, 四柱推命 鑑定書, 2027年運勢, 相性, 宮合, 名付け, 改名">
+<meta name="keywords" content="사주 PDF, 사주 궁합, 2027 신년운세, 작명, 개명, Korean Saju, Korean Saju reading, Korean fortune telling, Four Pillars of Destiny, Four Pillars of Destiny 2027, Korean naming, Korean name, Korean compatibility, Gung-hap, K-culture, K-drama, K-pop, 韓国 四柱推命, 四柱推命 鑑定書, 2027年運勢, 相性, 宮合, 名付け, 改名, 八字命理, 四柱八字, 2027運勢, 流年運勢, 合婚, 命名, 改名, 繁體中文, 台灣">
 <link rel="canonical" href="https://jieumdang.vercel.app/">
 <link rel="alternate" hreflang="ko" href="https://jieumdang.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://jieumdang.vercel.app/?lang=en">
 <link rel="alternate" hreflang="ja" href="https://jieumdang.vercel.app/?lang=ja">
+<link rel="alternate" hreflang="zh-Hant" href="https://jieumdang.vercel.app/?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://jieumdang.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="지음당 知音堂 · JIEUMDANG">
@@ -30,13 +31,14 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:image" content="https://jieumdang.vercel.app/assets/img/sample-2027-cover.png">
 <meta property="og:image:width" content="1241">
 <meta property="og:image:height" content="1754">
 <meta property="og:image:alt" content="지음당 2027 정미년 사주 PDF 리포트 표지 — Korean Saju Reading PDF · Four Pillars of Destiny 2027">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="지음당 · 사주 PDF 리포트 — 2027 신년운세 · 궁합 · 작명 | Korean Saju Reading PDF">
-<meta name="twitter:description" content="2027 신년운세 · 궁합 · 작명·개명 · 재물 · 학업 — 절기 기준 만세력 원국 위의 맞춤 사주 PDF. English & 日本語 available.">
+<meta name="twitter:description" content="2027 신년운세 · 궁합 · 작명·개명 · 재물 · 학업 — 절기 기준 만세력 원국 위의 맞춤 사주 PDF. English · 日本語 · 繁體中文 available.">
 <meta name="twitter:image" content="https://jieumdang.vercel.app/assets/img/sample-2027-cover.png">
 <script type="application/ld+json">
 {
@@ -63,7 +65,8 @@
       "knowsLanguage": [
         "ko",
         "ja",
-        "en"
+        "en",
+        "zh-Hant"
       ],
       "areaServed": {
         "@type": "Place",
@@ -80,12 +83,14 @@
       "name": "지음당 知音堂 — Korean Saju Reading PDF",
       "alternateName": [
         "知音堂｜韓国 四柱推命 鑑定書",
-        "Jieumdang Korean Saju"
+        "Jieumdang Korean Saju",
+        "知音堂｜八字命理 PDF 報告"
       ],
       "inLanguage": [
         "ko",
         "ja",
-        "en"
+        "en",
+        "zh-Hant"
       ],
       "publisher": {
         "@id": "https://jieumdang.vercel.app/#organization"
@@ -308,7 +313,8 @@
       "inLanguage": [
         "ko",
         "ja",
-        "en"
+        "en",
+        "zh-Hant"
       ],
       "audience": {
         "@type": "PeopleAudience",
@@ -420,6 +426,9 @@ body{
 }
 /* 일본어는 띄어쓰기 없이 이어지는 문장이 길어 keep-all로 두면 카드·그리드를 밀어낸다. */
 html[lang="ja"] body,html[lang="ja"] .topic,html[lang="ja"] .topic *{word-break:normal;overflow-wrap:anywhere;line-break:strict}
+/* 繁體中文(台灣) — 중국어 간체·번체는 띄어쓰기가 없어 keep-all 이면 줄이 안 바뀐다. 폰트도 TC 계열을 우선한다. */
+html[lang="zh-Hant"]{--serif:'Noto Serif TC','Noto Serif KR','Noto Serif JP','PingFang TC','Microsoft JhengHei',serif;--sans:'Noto Sans TC','Noto Sans KR','Noto Sans JP','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
+html[lang="zh-Hant"] body,html[lang="zh-Hant"] .topic,html[lang="zh-Hant"] .topic *{word-break:normal;overflow-wrap:anywhere;line-break:strict}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
@@ -949,8 +958,8 @@ a.paybtn{text-decoration:none}
 /* 무통장 입금(KR) · 해외 PayPal(JP·EN) 결제 안내 */
 .paybank{display:grid;gap:8px;margin-top:10px;padding:12px 14px;background:#F6F1E4;border:1px solid var(--line);border-radius:14px;min-width:0}
 .paybank.paybank--intl{display:none}
-html[lang="ja"] .paybank.paybank--kr,html[lang="en"] .paybank.paybank--kr{display:none}
-html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{display:grid}
+html[lang="ja"] .paybank.paybank--kr,html[lang="en"] .paybank.paybank--kr,html[lang="zh-Hant"] .paybank.paybank--kr{display:none}
+html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl,html[lang="zh-Hant"] .paybank.paybank--intl{display:grid}
 .paybank .paybank__title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.74rem;font-weight:700;color:var(--pine);letter-spacing:-.01em}
 .paybank__badge{font-size:.56rem;font-weight:700;letter-spacing:.06em;color:#FFF6F0;background:var(--clay);padding:2px 6px;border-radius:5px;white-space:nowrap}
 .paybank__list{display:grid;gap:4px;margin:0;font-size:.76rem;line-height:1.6}
@@ -1224,6 +1233,7 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
         <button class="lang__btn is-on" type="button" data-lang-btn="ko" lang="ko" aria-pressed="true">KR</button>
         <button class="lang__btn" type="button" data-lang-btn="ja" lang="ja" aria-pressed="false">JP</button>
         <button class="lang__btn" type="button" data-lang-btn="en" lang="en" aria-pressed="false">EN</button>
+        <button class="lang__btn" type="button" data-lang-btn="zh" lang="zh-Hant" aria-pressed="false" aria-label="繁體中文" title="繁體中文">繁中</button>
       </div>
       <a class="hdr__cta" href="#orderForm"><span class="hdr__cta-full" data-t="nav.cta">리포트 의뢰</span><span class="hdr__cta-short" data-t="nav.ctaShort">의뢰</span><span class="hdr__cta-arrow" aria-hidden="true">→</span></a>
       <button class="burger" id="burger" data-t-aria="nav.menuOpen" aria-expanded="false" aria-controls="mmenu" aria-label="메뉴 열기">
@@ -2334,9 +2344,9 @@ html[lang="ja"] .paybank.paybank--intl,html[lang="en"] .paybank.paybank--intl{di
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261223a"></script>
-<script src="assets/app.js?v=20261222a"></script>
+<script src="assets/i18n.js?v=20261229a"></script>
+<script src="assets/app.js?v=20261229a"></script>
 <script src="assets/hero-video.js?v=20261220a"></script>
-<script src="assets/chat/jieumdang-chat.js?v=20261223a" data-endpoint="/api/chat" defer></script>
+<script src="assets/chat/jieumdang-chat.js?v=20261229a" data-endpoint="/api/chat" defer></script>
 </body>
 </html>

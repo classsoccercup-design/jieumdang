@@ -28,7 +28,7 @@
 const crypto = require('crypto');
 
 const PREFIX = 'jd:';
-const LANGS = new Set(['ko', 'ja', 'en']);
+const LANGS = new Set(['ko', 'ja', 'en', 'zh']);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SID_RE = /^[a-f0-9]{16,40}$/;
 const MAX_LIST = 50;

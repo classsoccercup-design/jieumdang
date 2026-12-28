@@ -3,7 +3,7 @@
  * 외부 의존성 없음. <script src=".../jieumdang-chat.js" data-endpoint="/api/chat" defer></script>
  * - data-endpoint : Vercel Serverless (/api/chat). 비우면 데모 모드로 동작합니다.
  * - data-demo="true" : 강제 데모 모드(서버·네트워크 없이 내장 응답)
- * - 언어는 <html lang="ko|ja|en"> 을 따라가며 언어 버튼 전환 시 자동으로 바뀝니다.
+ * - 언어는 <html lang="ko|ja|en|zh-Hant"> 을 따라가며 언어 버튼 전환 시 자동으로 바뀝니다.
  *   window.JieumdangChat.setLang('ja') 로 직접 바꿀 수도 있습니다.
  */
 (function () {
@@ -484,8 +484,186 @@
         pay: 'In Korea, please transfer to Jeonbuk Bank 1021031370297 (holder: Seokmin Lee). From abroad, use PayPal (https://www.paypal.me/jieumdang).\nCard and quick payment on this site are coming soon; you can also pay on Kmong (https://kmong.com/gig/921398).\nWe start once the payment is confirmed.',
         fallback: "We'll check and get back to you. If you leave your email, we can also send the reply by mail."
       }
+    },
+    zh: {
+      "fab_aria": "開啟知音堂 1 對 1 諮詢",
+      "peek": "有任何問題，歡迎隨時詢問",
+      "title": "知音堂",
+      "subtitle": "1 對 1 諮詢",
+      "status": "確認後回覆 · 平均 1 小時內",
+      "close_aria": "關閉聊天室",
+      "today": "今天",
+      "bot_name": "知音堂",
+      "welcome": "您好，這裡是知音堂。關於八字商品、出生年月日時輸入、報告寄送後的追加問題，歡迎留言，我們確認後回覆您。",
+      "chips": [
+        [
+          "order",
+          "📝 委託八字命理"
+        ],
+        [
+          "price",
+          "價格·時間"
+        ],
+        [
+          "birth",
+          "更正出生資料"
+        ],
+        [
+          "followup",
+          "收件後提問"
+        ],
+        [
+          "pay",
+          "匯款·付款"
+        ]
+      ],
+      "placeholder": "請輸入想問的問題",
+      "input_aria": "輸入訊息",
+      "send_aria": "傳送",
+      "contact_toggle": "留下姓名·Email（選填）",
+      "contact_saved": "回覆對象：",
+      "name_ph": "姓名（選填）",
+      "email_ph": "Email（name@example.com）",
+      "note": "您留下的內容僅用於回覆。營業時間外的問題，將於隔天依序回覆。",
+      "err_send": "傳送失敗，請稍後再試。",
+      "typing": "準備回覆中…",
+      "order_title": "委託八字命理",
+      "order_back": "回到對話",
+      "order_intro": "透過聊天送出委託單，受理後我們會立即引導匯款方式。",
+      "order_product": "主題 · 商品",
+      "order_product_ph": "請選擇商品",
+      "order_name": "姓名",
+      "order_name_ph": "姓名",
+      "order_gender": "性別",
+      "order_male": "男",
+      "order_female": "女",
+      "order_birth": "出生年月日",
+      "order_birth_ph": "例：1992-08-17",
+      "order_cal": "國曆 / 農曆",
+      "order_solar": "國曆",
+      "order_lunar": "農曆",
+      "order_leap": "出生於農曆閏月",
+      "order_leap_short": "閏月",
+      "order_time": "出生時間",
+      "order_time_unknown": "不清楚 — 以三柱解讀",
+      "order_email": "Email",
+      "order_email_ph": "name@example.com",
+      "order_q": "想問的問題",
+      "order_q_ph": "例：今年適合轉職嗎？／3～5 月簽約適合嗎？",
+      "order_love_head": "合婚補充資料",
+      "order_rel": "關係類型",
+      "order_rel_ph": "請選擇關係類型",
+      "order_rel_opts": [
+        "戀人·夫妻",
+        "朋友",
+        "職場上司·同事",
+        "同性友人·伴侶"
+      ],
+      "order_partner_head": "對方資料（選填 · 知道多少寫多少）",
+      "order_pgender": "對方性別",
+      "order_pgender_none": "未選擇",
+      "order_pbirth": "對方出生年月日",
+      "order_pbirth_ph": "例：1993-04-02",
+      "order_pcal": "對方國曆 / 農曆",
+      "order_ptime": "對方出生時間",
+      "order_partner_note": "對方資料全部是選填。不知道出生年月日，留空也沒關係。",
+      "order_money_head": "財運·搬遷補充資料",
+      "order_purpose": "細節目的",
+      "order_purpose_ph": "你最想知道的是什麼",
+      "order_purpose_opts": [
+        "轉職",
+        "創業·開店",
+        "搬遷",
+        "綜合"
+      ],
+      "order_study_head": "學業·升學補充資料",
+      "order_univ": "希望的大學 · 校區",
+      "order_univ_ph": "例：延世大學 新村校區",
+      "order_naming_head": "命名·改名補充資料",
+      "order_naming_type": "類別",
+      "order_naming_type_ph": "請選擇類別",
+      "order_naming_type_opts": [
+        "新生兒命名",
+        "成人改名",
+        "雅號·藝名"
+      ],
+      "order_surname": "姓氏（韓文）",
+      "order_surname_ph": "例：Kim",
+      "order_surname_hanja": "姓氏（漢字）",
+      "order_surname_hanja_ph": "例：金",
+      "order_current_name": "現在的名字（成人改名時 · 選填）",
+      "order_current_name_ph": "例：金瑞妍（可附漢字）",
+      "order_naming_wish": "希望的形象 · 輩分字 · 想避開的字（選填）",
+      "order_naming_wish_ph": "例：溫柔溫暖的感覺／輩分字「Ha」／想避開含「Su」的字",
+      "order_naming_note": "姓氏漢字是計算數理格所需。雅號·藝名可將姓氏漢字留空。選擇成人改名時，報告最後也會附上改名程序·申報說明。",
+      "order_agree": "我同意個人資料的蒐集·使用 — 名字·性別·出生年月日時·Email 僅用於撰寫與交付報告，完成後即銷毀。",
+      "order_submit": "送出委託單",
+      "order_submitting": "傳送中…",
+      "order_err_product": "請選擇商品。",
+      "order_err_name": "請填寫姓名。",
+      "order_err_gender": "請選擇性別。（計算大運時需要）",
+      "order_err_birth_req": "請填寫出生年月日。",
+      "order_err_birth_fmt": "請以 1992-08-17 的格式填寫。",
+      "order_err_birth_invalid": "日曆上不存在的日期，請再確認出生年月日。",
+      "order_err_birth_future": "那是還沒到來的日期，請再確認出生年月日。",
+      "order_err_pbirth": "請以 1993-04-02 的格式填寫對方出生年月日。",
+      "order_err_email_req": "請填寫 Email。",
+      "order_err_email_fmt": "請確認 Email 格式，例：name@example.com",
+      "order_err_q": "最想知道的問題，請至少寫一行。",
+      "order_err_rel": "請選擇關係類型。",
+      "order_err_naming_type": "請選擇類別。",
+      "order_err_surname": "請填寫姓氏。",
+      "order_err_surname_hanja": "請填寫姓氏的漢字。（例：金）",
+      "order_err_agree": "請同意個人資料的蒐集·使用。",
+      "order_err_send": "未能受理。請稍後再試，或寄至 jieumdang@gmail.com。",
+      "order_ok_head": "[委託受理完成]",
+      "order_ok_pay": "委託已受理！請匯款至下方帳戶，我們確認後即開始製作。\n· 全北銀行 1021031370297（戶名：Lee Seokmin）\n· 海外顧客請使用 PayPal: https://www.paypal.me/jieumdang\n匯款人名義請與姓名相同，確認會更快。報告於確認匯款後，輕量版 12 小時內、其他方案 1 天內以 Email 寄出。",
+      "order_label_topic": "主題",
+      "order_label_product": "商品",
+      "order_label_name": "姓名",
+      "order_label_gender": "性別",
+      "order_label_birth": "出生年月日",
+      "order_label_time": "出生時間",
+      "order_label_email": "Email",
+      "order_label_q": "問題",
+      "order_label_rel": "關係類型",
+      "order_label_purpose": "細節目的",
+      "order_label_univ": "希望的大學·校區",
+      "order_label_partner": "對方",
+      "order_label_naming_type": "命名類別",
+      "order_label_surname": "姓氏",
+      "order_label_current_name": "現在的名字",
+      "order_label_wish": "希望形象·輩分字·避開的字",
+      "order_topics": {
+        "newyear": "2027 新年運勢",
+        "love": "關係·雙人合婚",
+        "money": "財運·轉職·創業·搬遷運",
+        "study": "學業·大學升學運",
+        "naming": "命名·改名"
+      },
+      "order_products": {
+        "ny_lite": "2027 新年運勢 · 輕量版（10–12 頁）— 9,900韓元",
+        "ny_standard": "2027 新年運勢 · 標準版（24–25 頁）— 24,900韓元",
+        "ny_premium": "2027 新年運勢 · 尊榮版（35–40 頁）— 49,000韓元",
+        "mt_single": "關係·雙人合婚 · 單一（18–20 頁）— 15,000韓元",
+        "wm_single": "財運·轉職·創業·搬遷運 · 單一（10–12 頁）— 9,900韓元",
+        "st_single": "學業·大學升學運 · 單一（10–12 頁）— 9,900韓元",
+        "nm_deluxe": "命名·改名 · 豪華版（推薦名字 2 案 — 29,000韓元）",
+        "nm_premium": "命名·改名 · 尊榮版（推薦名字 5 案 — 59,000韓元）"
+      },
+      "demo": {
+        "price": "2027 新年運勢：輕量版 9,900韓元（10–12 頁）· 標準版 24,900韓元（24–25 頁）· 尊榮版 49,000韓元（35–40 頁）。\n關係·雙人合婚 18–20 頁 15,000韓元；財運·轉職·創業·搬遷運與學業·大學升學運各 10–12 頁 9,900韓元；命名·改名（取個好名字）豪華版（推薦名字 2 案）10–12 頁 29,000韓元 · 尊榮版（推薦名字 5 案）16–20 頁 59,000韓元。\n送出委託單後，輕量版 12 小時內、其他方案 1 天內，會以 PDF 報告寄給你。",
+        "birth": "是的，如果報告還沒開始製作，出生年月日與出生時間都可以馬上更正。\n請留下委託的名字與要修改的內容，我們確認後會為你處理。",
+        "followup": "收到報告後，若有任何疑問，歡迎在這裡留言，我們確認後回覆。\n一併寫下問題內容與報告上的名字，我們能更快確認。",
+        "pay": "韓國國內請匯款至全北銀行 1021031370297（戶名：Lee Seokmin），海外顧客請使用 PayPal（https://www.paypal.me/jieumdang）。\n官網信用卡·快速付款準備中，Kmong 也可以付款（https://kmong.com/gig/921398）。\n確認匯款後開始製作。",
+        "fallback": "我們確認後會回覆您。留下 Email 的話，回覆也會寄到信箱。"
+      }
     }
   };
+  I18N.ko.foot_brand = '지음당 · 知音堂';
+  I18N.ja.foot_brand = '지음당 · 知音堂';
+  I18N.en.foot_brand = '지음당 · 知音堂';
+  I18N.zh.foot_brand = '知音堂 · JIEUMDANG';
 
   /* -------------------------------------------------------------- utilities */
   function t(key) {
@@ -502,7 +680,7 @@
   }
   function detectLang() {
     var l = (document.documentElement.getAttribute('lang') || 'ko').slice(0, 2).toLowerCase();
-    return (l === 'ja' || l === 'en') ? l : 'ko';
+    return (l === 'ja' || l === 'en' || l === 'zh') ? l : 'ko';
   }
   function safeParse(raw) {
     try { return JSON.parse(raw); } catch (e) { return null; }
@@ -719,7 +897,7 @@
     '    </div>',
     '    <p class="jdc-note" data-jdc="note"></p>',
     '  </form>',
-    '  <footer class="jdc-foot"><img data-jdc="seal" alt=""><span>지음당 · 知音堂</span></footer>',
+    '  <footer class="jdc-foot"><img data-jdc="seal" alt=""><span data-jdc="foot-brand">지음당 · 知音堂</span></footer>',
     '</section>'
   ].join('\n');
 
@@ -758,7 +936,7 @@
 
   /* ----------------------------------------------------------- 언어 적용 */
   function applyLang(next) {
-    lang = (next === 'ja' || next === 'en') ? next : 'ko';
+    lang = (next === 'ja' || next === 'en' || next === 'zh') ? next : 'ko';
     root.setAttribute('data-lang', lang);
     $('peek-text').textContent = t('peek');
     $('title').textContent = t('title');
@@ -775,6 +953,7 @@
     els.email.setAttribute('placeholder', t('email_ph'));
     els.email.setAttribute('aria-label', t('email_ph'));
     $('note').textContent = t('note');
+    $('foot-brand').textContent = t('foot_brand');
     updateContactToggle();
     renderChips();
     applyOrderLang();
@@ -917,10 +1096,10 @@
     var d = t('demo');
     if (topic && d[topic]) return d[topic];
     var low = (text || '').toLowerCase();
-    if (/가격|비용|얼마|기간|며칠|언제|price|cost|how long|turnaround|料金|値段|期間|いくら/.test(low + ' ' + (text || ''))) return d.price;
-    if (/생년|출생|시간|날짜|수정|고치|correct|birth|fix|生年月日|時刻|直/.test(low + ' ' + (text || ''))) return d.birth;
-    if (/입금|계좌|결제|페이팔|paypal|bank|payment|transfer|振込|入金|支払/.test(low + ' ' + (text || ''))) return d.pay;
-    if (/추가|질문|발송|받았|리포트|follow|question|received|追加|質問|届/.test(low + ' ' + (text || ''))) return d.followup;
+    if (/가격|비용|얼마|기간|며칠|언제|price|cost|how long|turnaround|料金|値段|期間|いくら|價格|價錢|費用|多少|期間|多久|幾頁/.test(low + ' ' + (text || ''))) return d.price;
+    if (/생년|출생|시간|날짜|수정|고치|correct|birth|fix|生年月日|時刻|直|生日|出生|日期|修改|更正/.test(low + ' ' + (text || ''))) return d.birth;
+    if (/입금|계좌|결제|페이팔|paypal|bank|payment|transfer|振込|入金|支払|匯款|轉帳|付款|銀行|支付/.test(low + ' ' + (text || ''))) return d.pay;
+    if (/추가|질문|발송|받았|리포트|follow|question|received|追加|質問|届|追加問題|收到|報告|提問|寄送/.test(low + ' ' + (text || ''))) return d.followup;
     return d.fallback;
   }
 
@@ -1241,7 +1420,7 @@
   /* 홈페이지 의뢰 폼(app.js requestPayload)과 같은 필드 이름 — 메일 파이프라인이 그대로 읽습니다. */
   function buildOrderPayload(d) {
     var pr = productById(d.productId);
-    var langName = { ko: '한국어 (ko)', ja: '日本語 (ja)', en: 'English (en)' }[lang] || '한국어 (ko)';
+    var langName = { ko: '한국어 (ko)', ja: '日本語 (ja)', en: 'English (en)', zh: '繁體中文 (zh-TW)' }[lang] || '한국어 (ko)';
     var payload = {
       '접수경로': '지음당 채팅 주문 (채팅창 주문 카드)',
       '이름': d.name,

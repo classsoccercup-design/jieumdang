@@ -185,6 +185,7 @@ function normalizeOrderInput(body) {
   let lang = 'ko';
   if (langIn === 'ja' || /\(ja\)|日本語|일본/.test(langRaw)) lang = 'ja';
   else if (langIn === 'en' || /\(en\)|english|영어/.test(langRaw)) lang = 'en';
+  else if (langIn === 'zh' || /\(zh\)|繁體|繁体|中文|대만|台湾/.test(langRaw)) lang = 'zh';
 
   /* 저장할 필드 — 언더스코어로 시작하는 폼 제어용 키(_honey, _subject 등)는 뺍니다. */
   const storedFields = {};

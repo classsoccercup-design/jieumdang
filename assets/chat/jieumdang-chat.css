@@ -35,7 +35,8 @@
   word-break:keep-all;
   overflow-wrap:break-word;
 }
-.jdc[data-lang="ja"],.jdc[data-lang="en"]{word-break:normal;overflow-wrap:anywhere;line-break:strict}
+.jdc[data-lang="ja"],.jdc[data-lang="en"],.jdc[data-lang="zh"]{word-break:normal;overflow-wrap:anywhere;line-break:strict}
+.jdc[data-lang="zh"]{--jdc-serif:'Noto Serif TC','Noto Serif KR','PingFang TC','Microsoft JhengHei',serif;--jdc-sans:'Noto Sans TC','Noto Sans KR','PingFang TC','Microsoft JhengHei',system-ui,-apple-system,sans-serif}
 .jdc,.jdc *{box-sizing:border-box}
 /* :where() 로 특이도를 0으로 낮춰 아래 컴포넌트 스타일이 항상 이깁니다 */
 .jdc :where(img){display:block;max-width:100%;height:auto}

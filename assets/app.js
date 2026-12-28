@@ -1,7 +1,7 @@
 /* ==========================================================================
    지음당 (知音堂 · JIEUMDANG) — 화면 동작
    --------------------------------------------------------------------------
-   1. 다국어(KR/JP/EN) 엔진        2. 헤더·메뉴·등장 애니메이션
+   1. 다국어(KR/JP/EN/ZH) 엔진     2. 헤더·메뉴·등장 애니메이션
    3. 샘플 라이트박스               4. 의뢰 폼 검증
    5. 결제(PG 연동 준비)            6. 약관·개인정보·환불 모달
    ========================================================================== */
@@ -10,12 +10,12 @@
 
   /* ==========================================================================
      1. 다국어 엔진
-     - 한국어는 HTML 원문을 그대로 캡처해 두고, JP/EN 만 사전(assets/i18n.js)에서 가져옵니다.
+     - 한국어는 HTML 원문을 그대로 캡처해 두고, JP/EN/ZH(繁體中文) 만 사전(assets/i18n.js)에서 가져옵니다.
      - 키가 없으면 한국어로 되돌아가고 window.JIEUM.state().missing 에 기록합니다.
      ========================================================================== */
   var DICT = window.JIEUM_I18N || {};
   var STORE_KEY = 'jieumdang.lang';
-  var LANGS = ['ko', 'ja', 'en'];
+  var LANGS = ['ko', 'ja', 'en', 'zh'];
   var entries = [];
   var koMeta = { title: document.title, desc: '', ogTitle: '', ogDesc: '' };
   var current = 'ko';
@@ -64,7 +64,7 @@
 
   /* 해외 SEO(hreflang)용 언어별 주소 — ko 는 기본 주소, en/ja 는 ?lang= 쿼리 주소 */
   var SITE_URL = 'https://jieumdang.vercel.app/';
-  var OG_LOCALE = { ko: 'ko_KR', ja: 'ja_JP', en: 'en_US' };
+  var OG_LOCALE = { ko: 'ko_KR', ja: 'ja_JP', en: 'en_US', zh: 'zh_TW' };
   function langUrl(lang) {
     return lang === 'ko' ? SITE_URL : SITE_URL + '?lang=' + lang;
   }
@@ -88,7 +88,7 @@
       else e.el.setAttribute(e.attr, v);
     });
 
-    document.documentElement.setAttribute('lang', lang === 'ja' ? 'ja' : (lang === 'en' ? 'en' : 'ko'));
+    document.documentElement.setAttribute('lang', lang === 'ja' ? 'ja' : (lang === 'en' ? 'en' : (lang === 'zh' ? 'zh-Hant' : 'ko')));
 
     var title = lang === 'ko' ? koMeta.title : (tr('meta.title', lang) || koMeta.title);
     var desc = lang === 'ko' ? koMeta.desc : (tr('meta.desc', lang) || koMeta.desc);
@@ -121,7 +121,7 @@
   }
 
   function initLang() {
-    /* 언어 정하기: ① ?lang=en|ja|ko 주소(검색엔진 hreflang) ② 저장된 선택 ③ 기본 한국어.
+    /* 언어 정하기: ① ?lang=en|ja|zh|ko 주소(검색엔진 hreflang, ?lang=zh-TW 도 zh 로 인식) ② 저장된 선택 ③ 기본 한국어.
        브라우저 언어 자동 감지는 쓰지 않는다 — 검색 로봇(영문 로케일)이 기본 주소 / 를 영어로 렌더해
        ?lang=en 과 같은 내용이 겹쳐 색인되기 때문. 언어 버튼으로 고른 값은 저장되어 그대로 유지된다. */
     var q = null;
@@ -814,11 +814,11 @@
     naming: '작명·개명'
   };
   var TOPIC_LABEL = {
-    newyear: { ko: '2027 정미년 신년운세', ja: '2027年 丁未 新年の運勢', en: '2027 Jeongmi New Year' },
-    love: { ko: '관계·2인 궁합 리포트', ja: '関係・二人の相性レポート', en: 'Relationship & two-person match' },
-    money: { ko: '재물·이직·사업·이사운', ja: '財運・転職・事業・引越し運', en: 'Wealth, career & move' },
-    study: { ko: '학업·대학 진학운', ja: '学業・大学進学運', en: 'Study & university admission' },
-    naming: { ko: '작명·개명 (좋은 이름 짓기)', ja: '名付け・改名（良い名前づくり）', en: 'Naming & rename (good name)' }
+    newyear: { ko: '2027 정미년 신년운세', ja: '2027年 丁未 新年の運勢', en: '2027 Jeongmi New Year', zh: '2027 丁未年新年運勢' },
+    love: { ko: '관계·2인 궁합 리포트', ja: '関係・二人の相性レポート', en: 'Relationship & two-person match', zh: '關係・雙人合婚報告' },
+    money: { ko: '재물·이직·사업·이사운', ja: '財運・転職・事業・引越し運', en: 'Wealth, career & move', zh: '財運・轉職・創業・搬遷運' },
+    study: { ko: '학업·대학 진학운', ja: '学業・大学進学運', en: 'Study & university admission', zh: '學業・大學升學運' },
+    naming: { ko: '작명·개명 (좋은 이름 짓기)', ja: '名付け・改名（良い名前づくり）', en: 'Naming & rename (good name)', zh: '命名・改名（取個好名字）' }
   };
 
   function planLabel(planId) {
@@ -833,7 +833,7 @@
 
   function calLabel(cal, leap) {
     if (cal === 'lunar') {
-      return current === 'ko' ? (leap ? '음력 (윤달)' : '음력') : messageFor('form.lunar', '음력') + (leap ? (current === 'ja' ? '（閏月）' : ' (leap month)') : '');
+      return current === 'ko' ? (leap ? '음력 (윤달)' : '음력') : messageFor('form.lunar', '음력') + (leap ? ((current === 'ja' || current === 'zh') ? '（閏月）' : ' (leap month)') : '');
     }
     return messageFor('form.solar', '양력');
   }
@@ -851,7 +851,7 @@
   }
 
   function requestPayload(d) {
-    var langName = { ko: '한국어 (ko)', ja: '日本語 (ja)', en: 'English (en)' }[current] || current;
+    var langName = { ko: '한국어 (ko)', ja: '日本語 (ja)', en: 'English (en)', zh: '繁體中文 (zh-TW)' }[current] || current;
     var topicName = TOPIC_LABEL[d.topicId] ? (current === 'ko' ? TOPIC_LABEL[d.topicId].ko : (TOPIC_LABEL[d.topicId][current] || TOPIC_LABEL[d.topicId].ko)) : '(선택 안 함)';
     var plan = PLANS[d.planId] || PLANS.ny_standard;
     var payload = {
@@ -1091,22 +1091,22 @@
      buildPaymentRequest() 에서 만들어 둡니다.)
      ========================================================================== */
   var PLANS = {
-    ny_lite:     { topic: 'newyear', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
-                   name: { ko: '라이트', ja: 'ライト', en: 'Lite' } },
-    ny_standard: { topic: 'newyear', amount: 24900, pages: { ko: '총 24~25쪽', ja: '全24〜25ページ', en: '24–25 pages' },
-                   name: { ko: '스탠다드', ja: 'スタンダード', en: 'Standard' } },
-    ny_premium:  { topic: 'newyear', amount: 49000, pages: { ko: '총 35~40쪽', ja: '全35〜40ページ', en: '35–40 pages' },
-                   name: { ko: '프리미엄', ja: 'プレミアム', en: 'Premium' } },
-    mt_single:   { topic: 'love', amount: 15000, pages: { ko: '총 18~20쪽', ja: '全18〜20ページ', en: '18–20 pages' },
-                   name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan' } },
-    wm_single:   { topic: 'money', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
-                   name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan' } },
-    st_single:   { topic: 'study', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
-                   name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan' } },
-    nm_deluxe:   { topic: 'naming', amount: 29000, pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages' },
-                   name: { ko: '디럭스', ja: 'デラックス', en: 'Deluxe' } },
-    nm_premium:  { topic: 'naming', amount: 59000, pages: { ko: '총 16~20쪽', ja: '全16〜20ページ', en: '16–20 pages' },
-                   name: { ko: '프리미엄', ja: 'プレミアム', en: 'Premium' } }
+    ny_lite:     { topic: 'newyear', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages', zh: '共 10–12 頁' },
+                   name: { ko: '라이트', ja: 'ライト', en: 'Lite', zh: '輕量版' } },
+    ny_standard: { topic: 'newyear', amount: 24900, pages: { ko: '총 24~25쪽', ja: '全24〜25ページ', en: '24–25 pages', zh: '共 24–25 頁' },
+                   name: { ko: '스탠다드', ja: 'スタンダード', en: 'Standard', zh: '標準版' } },
+    ny_premium:  { topic: 'newyear', amount: 49000, pages: { ko: '총 35~40쪽', ja: '全35〜40ページ', en: '35–40 pages', zh: '共 35–40 頁' },
+                   name: { ko: '프리미엄', ja: 'プレミアム', en: 'Premium', zh: '尊榮版' } },
+    mt_single:   { topic: 'love', amount: 15000, pages: { ko: '총 18~20쪽', ja: '全18〜20ページ', en: '18–20 pages', zh: '共 18–20 頁' },
+                   name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan', zh: '單一方案' } },
+    wm_single:   { topic: 'money', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages', zh: '共 10–12 頁' },
+                   name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan', zh: '單一方案' } },
+    st_single:   { topic: 'study', amount: 9900,  pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages', zh: '共 10–12 頁' },
+                   name: { ko: '단일 구성', ja: '単一プラン', en: 'One plan', zh: '單一方案' } },
+    nm_deluxe:   { topic: 'naming', amount: 29000, pages: { ko: '총 10~12쪽', ja: '全10〜12ページ', en: '10–12 pages', zh: '共 10–12 頁' },
+                   name: { ko: '디럭스', ja: 'デラックス', en: 'Deluxe', zh: '豪華版' } },
+    nm_premium:  { topic: 'naming', amount: 59000, pages: { ko: '총 16~20쪽', ja: '全16〜20ページ', en: '16–20 pages', zh: '共 16–20 頁' },
+                   name: { ko: '프리미엄', ja: 'プレミアム', en: 'Premium', zh: '尊榮版' } }
   };
 
   var PG = {
@@ -1129,6 +1129,7 @@
     var n = Number(amount).toLocaleString('en-US');
     if (current === 'ja') return n + 'ウォン';
     if (current === 'en') return 'KRW ' + n;
+    if (current === 'zh') return n + '韓元';
     return n + '원';
   }
 
@@ -1208,6 +1209,7 @@
   function methodLabel() {
     if (current === 'ja') return 'カード・かんたん決済';
     if (current === 'en') return 'Card · quick pay';
+    if (current === 'zh') return '信用卡 · 快速付款';
     return '카드 · 간편결제';
   }
 
